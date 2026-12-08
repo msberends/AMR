@@ -124,7 +124,7 @@ eucast_rules(data, overwrite = TRUE)
 
 | mo                     | VAN | AMX | COL | CAZ | CXM | PEN | FOX |
 |:-----------------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Staphylococcus aureus  | \-  |  S  |  R  |  R  |  S  |  S  |  S  |
+| Staphylococcus aureus  | \-  |  S  |  R  |  R  |  I  |  S  |  S  |
 | Enterococcus faecalis  | \-  | \-  |  R  |  R  |  R  |  S  |  R  |
 | Escherichia coli       |  R  | \-  | \-  | \-  | \-  |  R  |  S  |
 | Klebsiella pneumoniae  |  R  |  R  | \-  | \-  | \-  |  R  |  S  |

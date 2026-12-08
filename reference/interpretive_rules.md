@@ -330,7 +330,7 @@ b <- eucast_rules(a, overwrite = TRUE)
 
 head(b)
 #>                       mo VAN AMX COL CAZ CXM PEN FOX
-#> 1  Staphylococcus aureus   -   S   R   R   S   S   S
+#> 1  Staphylococcus aureus   -   S   R   R   I   S   S
 #> 2  Enterococcus faecalis   -   -   R   R   R   S   R
 #> 3       Escherichia coli   R   -   -   -   -   R   S
 #> 4  Klebsiella pneumoniae   R   R   -   -   -   R   S
@@ -352,21 +352,21 @@ head(c)
 #>   row col           mo_fullname old new rule          rule_group
 #> 1   1 AMX Staphylococcus aureus   -   S              Breakpoints
 #> 2   1 CXM Staphylococcus aureus   -   I              Breakpoints
-#> 3   1 CXM Staphylococcus aureus   I   S              Breakpoints
-#> 4   1 CAZ Staphylococcus aureus   -   R      Expected phenotypes
-#> 5   1 COL Staphylococcus aureus   -   R      Expected phenotypes
-#> 6   2 CAZ Enterococcus faecalis   -   R      Expected phenotypes
+#> 3   1 CAZ Staphylococcus aureus   -   R      Expected phenotypes
+#> 4   1 COL Staphylococcus aureus   -   R      Expected phenotypes
+#> 5   2 CAZ Enterococcus faecalis   -   R      Expected phenotypes
+#> 6   2 COL Enterococcus faecalis   -   R      Expected phenotypes
 #>                                                         rule_name
 #> 1                                                  Staphylococcus
 #> 2                                                  Staphylococcus
-#> 3                                                  Staphylococcus
+#> 3 Table 4: Expected resistant phenotype in gram-positive bacteria
 #> 4 Table 4: Expected resistant phenotype in gram-positive bacteria
 #> 5 Table 4: Expected resistant phenotype in gram-positive bacteria
 #> 6 Table 4: Expected resistant phenotype in gram-positive bacteria
 #>                                         rule_source
 #> 1   'EUCAST Clinical Breakpoint Tables' v16.0, 2026
 #> 2   'EUCAST Clinical Breakpoint Tables' v16.0, 2026
-#> 3   'EUCAST Clinical Breakpoint Tables' v16.0, 2026
+#> 3 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
 #> 4 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
 #> 5 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
 #> 6 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
