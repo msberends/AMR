@@ -70,7 +70,15 @@ test_that("test-interpretive_rules.R", {
     colnames(suppressWarnings(interpretive_rules(example_isolates, info = FALSE)))
   )
 
-  expect_output(suppressMessages(interpretive_rules(example_isolates, info = TRUE)))
+  # example_isolates contains values that differ from the rules (e.g. S for cefazolin in staphylococci, which EUCAST v16 reports as I), hence the warning
+  expect_output(suppressWarnings(suppressMessages(interpretive_rules(example_isolates, info = TRUE))))
+
+  # the warning about values not overwritten is only thrown if a rule would have changed an existing value
+  staph <- data.frame(mo = as.mo("Staphylococcus aureus"), `FOX-S` = as.sir("S"), CPT = as.sir("S"), check.names = FALSE)
+  expect_silent(interpretive_rules(staph, info = FALSE))
+  staph$CZO <- as.sir("S")
+  expect_warning(interpretive_rules(staph, info = FALSE), "overwritten")
+  expect_identical(as.character(interpretive_rules(staph, info = FALSE, overwrite = TRUE)$CZO), "I")
 
   a <- data.frame(
     mo = c(

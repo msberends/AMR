@@ -1167,7 +1167,8 @@ edit_sir <- function(x,
     )
     isSIR <- !is.na(current) & current %in% VALID_SIR_LEVELS
     # the warning about this is thrown once by interpretive_rules(), as message_not_thrown_before() is too slow to call for every rule
-    track_changes$overwrite_skipped <- isFALSE(overwrite) && any(isSIR)
+    # only cells whose existing value differs from the outcome of the rule were actually left unchanged
+    track_changes$overwrite_skipped <- isFALSE(overwrite) && any(isSIR & (is.na(to) | current != to))
     # determine which cells to modify based on overwrite and add_if_missing
     if (isTRUE(overwrite)) {
       if (isTRUE(add_if_missing)) {
