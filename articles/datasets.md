@@ -46,7 +46,7 @@ here](https://amr-for-r.org/reference/microorganisms.html).
   (11.6 MB)  
 - Download as [Apache Parquet
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/microorganisms.parquet)
-  (4.9 MB)  
+  (4.8 MB)  
 - Download as [IBM SPSS Statistics data
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/microorganisms.sav)
   (39.7 MB)  
