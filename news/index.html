@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9033</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9034</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,86 +49,96 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.0.9033" id="amr-3109033">AMR 3.1.0.9033<a class="anchor" aria-label="anchor" href="#amr-3109033"></a></h2>
-<p>This version fixes a critical bug in WISCA that biased all coverage estimates of <code><a href="../reference/antibiogram.html">wisca()</a></code> and <code>antibiogram(..., wisca = TRUE)</code> downwards since AMR 3.0.0. Users are strongly advised to re-run their WISCA analyses.</p>
+<h2 class="pkg-version" data-toc-text="3.1.0.9034" id="amr-3109034">AMR 3.1.0.9034<a class="anchor" aria-label="anchor" href="#amr-3109034"></a></h2>
+<p>This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.</p>
 <div class="section level4">
-<h4 id="breaking-3-1-0-9033">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9033"></a></h4>
+<h4 id="breaking-3-1-0-9034">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9034"></a></h4>
 <ul><li>
-<code><a href="../reference/mo_property.html">mo_shortname()</a></code> now returns the serovar for <em>Salmonella</em> serovars, e.g., <code>"S. Typhi"</code> and <code>"S. Goldcoast"</code> instead of <code>"S. enterica"</code>. As this is the default for <code><a href="../reference/bug_drug_combinations.html">bug_drug_combinations()</a></code> and short names in <code><a href="../reference/antibiogram.html">antibiogram()</a></code>, serovars are no longer merged in their results. Use <code>FUN = function(x) paste(mo_genus(x), mo_species(x))</code> in <code><a href="../reference/bug_drug_combinations.html">bug_drug_combinations()</a></code> to group them by species (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
+<code><a href="../reference/mo_property.html">mo_shortname()</a></code> now returns <em>Salmonella</em> serovars, e.g., <code>"S. Typhi"</code> instead of <code>"S. enterica"</code>, so these are no longer merged in <code><a href="../reference/bug_drug_combinations.html">bug_drug_combinations()</a></code> and <code><a href="../reference/antibiogram.html">antibiogram()</a></code> (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
 <li>
-<code><a href="../reference/mo_property.html">mo_shortname()</a></code> now returns e.g. <code>"S. Group B"</code> for <em>Salmonella</em> groups instead of the abbreviations of streptococci, such as <code>"GBS"</code>, so that they are no longer merged with streptococci in <code><a href="../reference/bug_drug_combinations.html">bug_drug_combinations()</a></code> and <code><a href="../reference/antibiogram.html">antibiogram()</a></code>. <em>Streptococcus</em> groups E, I, J and L are now also abbreviated, e.g., <code>"GES"</code>, and <code>"B_STRPT_ABCG"</code> now returns <code>"S. Group A, B, C, G"</code> instead of the malformed <code>"GA, B, C, GS"</code> (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
+<code><a href="../reference/mo_property.html">mo_shortname()</a></code> now returns e.g. <code>"S. Group B"</code> for <em>Salmonella</em> groups instead of <code>"GBS"</code>, and abbreviates <em>Streptococcus</em> groups E, I, J and L (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
+<li>Added <em>Salmonella</em> serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (<a href="https://github.com/msberends/AMR/issues/343" class="external-link">#343</a>)</li>
 <li>
-<code><a href="../reference/mdro.html">mdro()</a></code> now applies the rule for <em>Salmonella</em> Typhi in the EUCAST guidelines, i.e., resistance to carbapenems (and fluoroquinolones in <code>"EUCAST3.1"</code>). This rule never applied before, so these isolates were wrongly classified as negative (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
+<code><a href="../reference/mdro.html">mdro()</a></code> now applies the EUCAST rule for <em>Salmonella</em> Typhi (<a href="https://github.com/msberends/AMR/issues/341" class="external-link">#341</a>)</li>
 </ul></div>
 <div class="section level4">
-<h4 id="new-3-1-0-9033">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9033"></a></h4>
+<h4 id="new-3-1-0-9034">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9034"></a></h4>
 <ul><li>
 <strong>Taxonomic names in plots</strong>
-<ul><li>New function <code><a href="../reference/plot.html">labels_taxonomy()</a></code> to print taxonomic names in axis and legend labels in italics, which can directly be used as labeller in <code>ggplot2</code> (e.g., <code>scale_x_discrete(labels = labels_taxonomy)</code>) and in base R plots</li>
+<ul><li>New function <code><a href="../reference/plot.html">labels_taxonomy()</a></code> for italic taxonomic names in plot labels, e.g., <code>scale_x_discrete(labels = labels_taxonomy)</code>
+</li>
 <li>
-<code><a href="../reference/italicise_taxonomy.html">italicise_taxonomy()</a></code> gained <code>type = "plotmath"</code>, which returns an expression vector for titles, axes and legends in plots</li>
-<li>All plotting functions now print taxonomic names in italics using <code><a href="../reference/plot.html">labels_taxonomy()</a></code>: the facets and titles of <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> and <code><a href="../reference/plot.html">plot()</a></code> for antibiograms, the legend of <code><a href="../reference/antibiogram.html">wisca_plot()</a></code> (which previously italicised all its entries, including e.g. “CoNS”), the axes, legends and facets of <code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code> and <code><a href="../reference/plot.html">facet_sir()</a></code>, the labels and legend of <code><a href="../reference/ggplot_pca.html">ggplot_pca()</a></code>, and the subtitles of <code><a href="../reference/plot.html">plot()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> for MIC and disk diffusion values (which previously italicised the whole name, e.g. “Coagulase-negative Staphylococcus (CoNS)”)</li>
+<code><a href="../reference/italicise_taxonomy.html">italicise_taxonomy()</a></code> gained <code>type = "plotmath"</code>
+</li>
+<li>All plotting functions now print taxonomic names in italics</li>
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="changed-3-1-0-9033">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9033"></a></h4>
+<h4 id="changed-3-1-0-9034">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9034"></a></h4>
 <ul><li>
 <code><a href="../reference/italicise_taxonomy.html">italicise_taxonomy()</a></code>
-<ul><li>Species and subspecies names are now only italicised after a genus, an abbreviated genus, or another species or subspecies name, so that ordinary words such as “coli” or “major” stay upright. <em>Salmonella</em> serovars (such as Typhimurium) and groups are no longer italicised, and “subsp.”, “ssp.” and “var.” stay upright between italicised names</li>
-<li>Fixed punctuation being italicised along with taxonomic names, e.g., <code>"(S. aureus)"</code> now gives <code>"(*S. aureus*)"</code> instead of <code>"(S. *aureus)*"</code>
-</li>
+<ul><li>Epithets are only italicised after a genus, so words such as “coli” stay upright, as do serovars and “subsp.”</li>
+<li>Fixed punctuation being italicised</li>
 <li>
-<code>NA</code> values now return <code>NA</code> instead of <code>"NA"</code>
+<code>NA</code> now returns <code>NA</code> instead of <code>"NA"</code>
 </li>
-<li>Taxonomic names are now looked up once per session, making the function considerably faster for long vectors</li>
+<li>Considerably faster for long vectors</li>
 </ul></li>
 <li>
 <code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code>, <code><a href="../reference/ggplot_sir.html">geom_sir()</a></code> and <code><a href="../reference/ggplot_sir.html">labels_sir_count()</a></code>
-<ul><li>Fixed the data labels being placed on the wrong bars with <code>position = "dodge"</code> or <code>position = "stack"</code>. They are now grouped like the bars, using the new <code>fill</code> argument of <code><a href="../reference/ggplot_sir.html">labels_sir_count()</a></code>, which <code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code> sets automatically</li>
-<li>If the interpretation is not shown in the plot, e.g., with <code>fill = "species"</code>, only the susceptible proportion is now plotted, following the guideline: S+SDD+I for EUCAST, S+SDD for CLSI, and S with <code>guideline = NULL</code>. Previously, the bars of all interpretations were drawn on top of each other. The y axis title of <code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code> then states the category, e.g., “Proportion SI”, and the data labels show the number of tested isolates</li>
+<ul><li>Fixed data labels on the wrong bars with <code>position = "dodge"</code> or <code>"stack"</code>
+</li>
+<li>Without the interpretation in the plot, e.g., <code>fill = "species"</code>, only the susceptible proportion is plotted, following the guideline</li>
 <li>
-<code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code> now splits the plot by antimicrobial if there is more than one and the antimicrobial is not shown in the plot, e.g., with <code>x = "species"</code>, as their bars were previously stacked on top of each other. This uses <code>facet = "antibiotic"</code> if <code>facet</code> is not set, and otherwise a grid of <code>facet</code> by antimicrobial</li>
+<code><a href="../reference/ggplot_sir.html">ggplot_sir()</a></code> now facets by antimicrobial instead of stacking their bars</li>
 </ul></li>
 <li>
 <code><a href="../reference/ggplot_pca.html">ggplot_pca()</a></code>
-<ul><li>Fixed an error when setting <code>groups</code> together with <code>labels</code>, and setting <code>groups</code> without <code>labels</code> now colours the points by these groups instead of using them as labels, as documented</li>
+<ul><li>Fixed an error with <code>groups</code> and <code>labels</code> together, and <code>groups</code> alone now colours the points</li>
 </ul></li>
 <li>WISCA (<code><a href="../reference/antibiogram.html">wisca()</a></code> and <code>antibiogram(..., wisca = TRUE)</code>)
-<ul><li>Fixed a critical bug that systematically underestimated the coverage of every WISCA since AMR 3.0.0. Pathogens absent from a syndromic group, and pathogens without any test result for a regimen, were still included in the model with only prior information: each added a prior weight of 1 to the pathogen incidence, and untested pathogens kept their full incidence weight while counting as about 50% susceptible. The bias was largest for stratified analyses (e.g., up to 14 percentage points for meropenem in random strata of <code>example_isolates</code>). Now, only pathogens that occur in a group and have at least one test result for the regimen are included. Please re-run all WISCA analyses (<a href="https://github.com/msberends/AMR/issues/337" class="external-link">#337</a>)</li>
+<ul><li>Fixed a critical bug that underestimated all coverages since AMR 3.0.0 (up to 14 percentage points), as pathogens without data in a group or for a regimen were still included (<a href="https://github.com/msberends/AMR/issues/337" class="external-link">#337</a>)</li>
 <li>
-<code><a href="../reference/antibiogram.html">retrieve_wisca_parameters()</a></code> now returns only the parameters actually used in the model, and <code>n_total</code> in the <code>long_numeric</code> attribute now counts only isolates of the pathogens included for that regimen</li>
-<li>A new warning is given when the prior weight of 1 per pathogen (Bielicki <em>et al.</em>, 2016) accounts for more than 5% of the pathogen incidence, i.e., with rare pathogens or small groups, as this can strongly lower the estimated coverage; consider <code><a href="../reference/top_n_microorganisms.html">top_n_microorganisms()</a></code> or fewer and larger groups in that case</li>
+<code><a href="../reference/antibiogram.html">retrieve_wisca_parameters()</a></code> now returns only the parameters used in the model</li>
+<li>New warning if the prior weight accounts for more than 5% of the pathogen incidence</li>
 </ul></li>
 <li>Microorganism coercion (<code><a href="../reference/as.mo.html">as.mo()</a></code>)
-<ul><li>Fixed the misaligned arrows in the message on taxonomically renamed microorganisms in colour-supporting consoles, for old names whose author reference lacks “<em>et al.</em>” (<a href="https://github.com/msberends/AMR/issues/336" class="external-link">#336</a>)</li>
+<ul><li>Fixed misaligned arrows in the message on renamed taxa (<a href="https://github.com/msberends/AMR/issues/336" class="external-link">#336</a>)</li>
+<li>Full names are now first matched case-sensitively, e.g., <em>Salmonella</em> Enteritidis and <em>S. enteritidis</em> (<a href="https://github.com/msberends/AMR/issues/343" class="external-link">#343</a>)</li>
+</ul></li>
+<li>
+<code>microorganisms</code> data set
+<ul><li>Added SNOMED CT codes to 1,398 <em>Salmonella</em> serovars and some other species (<a href="https://github.com/msberends/AMR/issues/343" class="external-link">#343</a>)</li>
+<li>Fixed the SNOMED CT code of <em>Salmonella</em> Bulgaria being given to the fungal genus <em>Bulgaria</em> (<a href="https://github.com/msberends/AMR/issues/343" class="external-link">#343</a>)</li>
 </ul></li>
 <li>
 <code>intrinsic_resistant</code> data set
-<ul><li>Species groups and complexes are now listed for every antimicrobial to which all their species are intrinsically resistant. This adds 62 bug-drug combinations for the <em>Burkholderia cepacia</em> complex, coryneform bacteria, the <em>Enterobacter cloacae</em> complex (e.g., amoxicillin and amoxicillin/clavulanic acid), the <em>Klebsiella pneumoniae</em> complex, and coagulase-negative staphylococci, which affects <code><a href="../reference/mo_property.html">mo_is_intrinsic_resistant()</a></code>, <code><a href="../reference/antimicrobial_selectors.html">not_intrinsic_resistant()</a></code>, and the priors of <code><a href="../reference/antibiogram.html">wisca()</a></code> (<a href="https://github.com/msberends/AMR/issues/338" class="external-link">#338</a>)</li>
+<ul><li>Added 62 bug-drug combinations for species groups and complexes, e.g., the <em>Enterobacter cloacae</em> complex (<a href="https://github.com/msberends/AMR/issues/338" class="external-link">#338</a>)</li>
 </ul></li>
 <li>Interpretive rules (<code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code>, <code><a href="../reference/interpretive_rules.html">eucast_rules()</a></code>)
-<ul><li>Fixed conflicting inferences from the cefoxitin and oxacillin screening tests in staphylococci in EUCAST Breakpoints v10 to v16. The genus-wide cefoxitin rules no longer apply to the species for which EUCAST uses the oxacillin screening test: <em>S. pseudintermedius</em>, <em>S. schleiferi</em> and <em>S. coagulans</em> (v10 and later), and <em>S. intermedius</em> (v14 and later). <em>S. coagulans</em> is included for v10 and v11 following current taxonomy, as EUCAST then included it as <em>S. schleiferi</em> subsp. <em>coagulans</em>. Oxacillin screening rules were added for v10 and v11, <em>S. intermedius</em> was added to the oxacillin screening rules of v14 to v16, and the v16 rule that infers I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime from a negative oxacillin screening test now only applies to these species.</li>
-<li>The staphylococcal rules of EUCAST Breakpoints v10 and v11 now use the cefoxitin screening test (<code>FOX-S</code>) instead of cefoxitin (<code>FOX</code>), as in later versions. A column of cefoxitin is still used if the screening column is missing.</li>
-<li>Fixed the EUCAST Breakpoints v10 to v16 rules for streptococci of groups A, B, C and G, which inferred the result of benzylpenicillin for all cephalosporins. They now only apply to the cephalosporins for which EUCAST infers susceptibility from benzylpenicillin, i.e., no longer to ceftazidime, ceftazidime-avibactam, cefixime, cefoxitin, ceftobiprole, ceftolozane-tazobactam and cefiderocol. Previously, e.g., ceftazidime was reported S for a benzylpenicillin-susceptible <em>S. pyogenes</em>, contradicting the EUCAST Expected Resistant Phenotypes.</li>
-<li>Fixed the EUCAST Breakpoints v12 to v16 rule for <em>S. pneumoniae</em> that inferred resistance to benzylpenicillin from a positive oxacillin screening test. Following the flowchart in the breakpoint tables, this now only infers resistance to phenoxymethylpenicillin, as benzylpenicillin is only reported resistant in meningitis (and endocarditis) and must otherwise be interpreted from its own test result. A benzylpenicillin result of I now also infers resistance to phenoxymethylpenicillin, as its MIC is then above the screening breakpoint of 0.06 mg/L.</li>
-<li>The <em>S. pneumoniae</em> rules for the oxacillin screening test (<code>OXA-S</code>) and benzylpenicillin were added to EUCAST Breakpoints v10 and v11, as in later versions. These replace the former rule that only inferred susceptibility to ampicillin, amoxicillin and piperacillin (without and with inhibitor) from benzylpenicillin.</li>
-<li>The <em>S. pneumoniae</em> rules for a negative oxacillin screening test now follow the breakpoint table of each version, which adds ceftobiprole for v12 to v16 and no longer sets oxacillin itself to S for v12</li>
-<li>Fixed the EUCAST Expert Rules v3.3 rule for <em>S. pneumoniae</em> with a negative oxacillin screening test, which reported cefaclor as S, while the breakpoint tables report it as I. The rule now applies to all beta-lactam agents with breakpoints in EUCAST Breakpoints v11 (current when these expert rules were published), which adds phenoxymethylpenicillin, ceftobiprole, ampicillin-sulbactam, piperacillin, piperacillin-tazobactam, imipenem-relebactam and meropenem-vaborbactam.</li>
-<li>The warning that values were not overwritten (with <code>overwrite = FALSE</code>) is now only thrown if a rule would actually have changed an existing value, and no longer if the existing value equals the outcome of the rule</li>
-<li>Fixed the EUCAST Breakpoints v16 rules that inferred S for all cephalosporins from a negative cefoxitin or oxacillin screening test in staphylococci, which overwrote the I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime</li>
-<li>The <em>S. aureus</em> and <em>S. pneumoniae</em> rules of EUCAST Expert Rules v3.3 now use the cefoxitin and oxacillin screening tests (<code>FOX-S</code>, <code>OXA-S</code>), so that they also apply when the data contain only the screening column. A column of cefoxitin or oxacillin is still used if the screening column is missing.</li>
+<ul><li>Staphylococci: cefoxitin rules no longer apply to the species screened with oxacillin (<em>S. pseudintermedius</em>, <em>S. schleiferi</em>, <em>S. coagulans</em>, and <em>S. intermedius</em> since v14)</li>
+<li>Staphylococci: v10 and v11 now use <code>FOX-S</code> and have oxacillin screening rules</li>
+<li>Staphylococci: fixed v16 reporting S instead of I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime</li>
+<li>Streptococci of groups A, B, C and G: benzylpenicillin no longer infers ceftazidime and other cephalosporins that EUCAST does not infer</li>
+<li>
+<em>S. pneumoniae</em>: a positive oxacillin screen now infers resistance to phenoxymethylpenicillin only, not benzylpenicillin</li>
+<li>
+<em>S. pneumoniae</em>: added oxacillin screening rules to v10 and v11, and ceftobiprole to v12 to v16</li>
+<li>Expert Rules v3.3 now use <code>FOX-S</code> and <code>OXA-S</code>, and no longer report cefaclor S in <em>S. pneumoniae</em>
+</li>
+<li>The warning on values not overwritten now only appears if a value would have changed</li>
 </ul></li>
 <li>
 <code><a href="../reference/age.html">age()</a></code>
-<ul><li>Fixed <code>exact = TRUE</code> returning <code>NA</code> for dates of birth on 29 February when the reference date is in a non-leap year. The birthday now falls on 1 March in those years, as it already did for ages in whole years.</li>
+<ul><li>Fixed <code>exact = TRUE</code> for dates of birth on 29 February</li>
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="other-3-1-0-9033">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9033"></a></h4>
-<ul><li>The documentation of <code><a href="../reference/first_isolate.html">first_isolate()</a></code> now explains how to determine first isolates per any additional variable using <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">dplyr::group_by()</a></code>, and the bias this introduces when that variable is related to resistance (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
-<li>The manual index on the website was rewritten to improve findability, with sections ordered by task and a filter field</li>
-<li>Fixed the link to the copyright section and added MycoBank as a taxonomy source in the <em>Welcome to AMR</em> vignette (<a href="https://github.com/msberends/AMR/issues/325" class="external-link">#325</a>)</li>
-<li>The AMR for R Assistant is now available at <a href="https://amr-for-r.org/articles/chat.html" class="uri">https://amr-for-r.org/articles/chat.html</a> and in the sidebar of the website. It opens Claude or ChatGPT with instructions to answer from the documentation of the installed package version, published for every release at <code>https://amr-for-r.org/release/&lt;version&gt;/</code>, and replaces the former custom GPT in ChatGPT.</li>
+<h4 id="other-3-1-0-9034">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9034"></a></h4>
+<ul><li>The <code><a href="../reference/first_isolate.html">first_isolate()</a></code> documentation now explains first isolates per additional variable (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
+<li>Rewrote the manual index on the website</li>
+<li>Fixed a link and added MycoBank in the <em>Welcome to AMR</em> vignette (<a href="https://github.com/msberends/AMR/issues/325" class="external-link">#325</a>)</li>
+<li>The AMR for R Assistant is now available at <a href="https://amr-for-r.org/articles/chat.html" class="uri">https://amr-for-r.org/articles/chat.html</a>, replacing the custom GPT</li>
 </ul></div>
 </div>
     <div class="section level2">

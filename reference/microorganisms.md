@@ -290,7 +290,7 @@ Furthermore, these sources were used for additional details:
 
 ``` r
 microorganisms
-#> # A tibble: 103,222 × 28
+#> # A tibble: 103,225 × 28
 #>    mo          fullname    status domain kingdom phylum class order family genus
 #>    <mo>        <chr>       <chr>  <chr>  <chr>   <chr>  <chr> <chr> <chr>  <chr>
 #>  1 B_GRAMN     (unknown G… unkno… Bacte… (unkno… (unkn… (unk… (unk… "(unk… (unk…
@@ -303,7 +303,7 @@ microorganisms
 #>  8 P_PROTOZOAN (unknown p… unkno… Proto… Protoz… (unkn… (unk… (unk… "(unk… (unk…
 #>  9 F_YEAST     (unknown y… unkno… Fungi  Fungi   (unkn… (unk… (unk… "(unk… (unk…
 #> 10 F_AABRN     Aabaarnia   unkno… Fungi  Fungi   Ascom… Leca… Ostr… ""     Aaba…
-#> # ℹ 103,212 more rows
+#> # ℹ 103,215 more rows
 #> # ℹ 18 more variables: species <chr>, subspecies <chr>, rank <chr>, ref <chr>,
 #> #   oxygen_tolerance <chr>, morphology <chr>, source <chr>, lpsn <chr>,
 #> #   lpsn_parent <chr>, lpsn_renamed_to <chr>, mycobank <chr>,

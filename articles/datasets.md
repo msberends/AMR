@@ -15,7 +15,7 @@ laboratory information systems.
 
 ## `microorganisms`: Full Microbial Taxonomy
 
-A data set with 103 222 rows and 28 columns, containing the following
+A data set with 103 225 rows and 28 columns, containing the following
 column names:  
 *mo*, *fullname*, *status*, *domain*, *kingdom*, *phylum*, *class*,
 *order*, *family*, *genus*, *species*, *subspecies*, *rank*, *ref*,
@@ -26,8 +26,8 @@ column names:
 This data set is in R available as `microorganisms`, after you load the
 `AMR` package.
 
-It was last updated on 7 October 2026 10:55:12 UTC. Find more info about
-the contents, (scientific) source, and structure of this [data set
+It was last updated on 8 December 2026 13:19:04 UTC. Find more info
+about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/microorganisms.html).
 
 **Direct download links:**
@@ -52,7 +52,7 @@ here](https://amr-for-r.org/reference/microorganisms.html).
   (39.7 MB)  
 - Download as [Stata DTA
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/microorganisms.dta)
-  (72.7 MB)
+  (72.9 MB)
 
 **NOTE: The exported files for SPSS and Stata contain only the first 50
 SNOMED codes per record, as their file size would otherwise exceed 100
