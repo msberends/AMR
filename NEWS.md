@@ -2,15 +2,15 @@
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
-It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exactly as published, stores all screening breakpoints under screening agents, removes EUCAST's breakpoints in brackets, and only keeps blocking rows that have an effect.
+It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.
 
 ### Breaking
-* All explicit screening breakpoints in `clinical_breakpoints` moved to screening agents, e.g., from `FOX` to `FOX-S`, including the high-level aminoglycoside tests (`GEH` and `STH` to `GEN-S` and `STR1-S`), the topical cut-off values of EUCAST, and the CLSI surrogate tests of cefoxitin for staphylococci and pefloxacin for *Salmonella*. Use `as.sir(..., include_screening = TRUE)` to interpret a regular agent with these breakpoints; `GEH` and `STH` stay valid input (#328)
-* `include_screening` in `as.sir()` now defaults to `NULL`, using screening breakpoints for screening agents only. `include_screening = FALSE` now also returns `NA`, with a note, for a screening agent (#328)
-* EUCAST's breakpoints in brackets are no longer in `clinical_breakpoints`. They were blocking rows, so `as.sir()` can now use PK/PD breakpoints or the breakpoints of a broader taxon instead, e.g., for aminoglycosides in EUCAST 2020-2023. They stay available in [`data-raw/breakpoints_eucast_raw.csv`](https://github.com/msberends/AMR/blob/main/data-raw/breakpoints_eucast_raw.csv) (#327)
-* EUCAST breakpoints of *Vibrio* now apply only to the species that EUCAST states: *V. alginolyticus*, *V. cholerae*, *V. fluvialis*, *V. parahaemolyticus* and *V. vulnificus*. Other species and isolates identified at genus level now give `NA`, or use PK/PD breakpoints in EUCAST 2022-2023
-* With unknown `uti`, a blocking row without UTI status no longer overrides a UTI breakpoint at the same taxonomic level, e.g., amikacin in *Acinetobacter* now gives S or R instead of `NA`, which is noted in `sir_interpretation_history()`. Use `uti = FALSE` to prevent this
-* If several breakpoints fit and no `site` is set, `as.sir()` now takes the one for the most systemic site, instead of the first one in the data set. This means, e.g., that a meningitis breakpoint now precedes a non-meningitis breakpoint, such as for benzylpenicillin in *S. pneumoniae*. Use `site` to choose another one
+* Screening breakpoints in `clinical_breakpoints` moved to screening agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEN-S`; use `include_screening = TRUE` for the old behaviour (#328)
+* `include_screening` in `as.sir()` now defaults to `NULL`, i.e., screening breakpoints for screening agents only (#328)
+* EUCAST breakpoints in brackets were removed from `clinical_breakpoints`, so `as.sir()` can now use broader or PK/PD breakpoints (#327)
+* EUCAST breakpoints of *Vibrio* now only apply to the five species that EUCAST states
+* With unknown `uti`, a UTI breakpoint is no longer blocked by a blocking row at the same level; use `uti = FALSE` to prevent this
+* Without `site`, `as.sir()` now takes the breakpoint of the most systemic site, e.g., meningitis
 * `mo_shortname()` now returns *Salmonella* serovars, e.g., `"S. Typhi"` instead of `"S. enterica"`, so these are no longer merged in `bug_drug_combinations()` and `antibiogram()` (#341)
 * `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of `"GBS"`, and abbreviates *Streptococcus* groups E, I, J and L (#341)
 * Added *Salmonella* serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (#343)
@@ -18,15 +18,15 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
 
 ### New
 * **Site of infection**
-  * `as.sir()` gained the argument `site`, in fixed codes such as `"meningitis"`, `"iv"`, `"uti"` and, for animals, `"mastitis"` and `"respiratory"`, which can also be a column name. A breakpoint for a contradicting site is left out, a breakpoint without a site still applies, and the result is `NA` if only contradicting sites are available, without using PK/PD breakpoints. `"other"` takes a breakpoint for other infections or without a site, and leaves out those limited to an indication. `uti = TRUE` stays available and equals `site = "uti"`
-  * `sir_interpretation_history()` now holds the site of the breakpoint used, and notes every assumption about sites
+  * `as.sir()` gained the argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`, `"mastitis"` or a column name
+  * `sir_interpretation_history()` now holds the site used and notes all assumptions on sites
 * **Screening agents**
-  * 13 screening agents in the `antimicrobials` data set: `CHL-S`, `CIP-S`, `COL-S`, `ERY-S`, `FUS-S`, `GEN-S`, `LVX-S`, `MUP-S`, `NEO-S`, `OFX-S`, `RTP-S`, `STR1-S` and `TOB-S` (#328)
-  * EUCAST clinical breakpoints that can also be used as a screening test, e.g., erythromycin for staphylococci, have a copy under the screening agent (#328)
+  * 13 new screening agents in `antimicrobials`, e.g., `ERY-S`, `GEN-S` and `MUP-S` (#328)
+  * EUCAST breakpoints that can also be used for screening are copied to the screening agent (#328)
 * **EUCAST breakpoints stated in the Notes** (#329)
-  * Oxacillin disk for *S. pseudintermedius* and related species, and oxacillin MIC for coagulase-negative staphylococci, under `OXA-S`
+  * Oxacillin screening for *S. pseudintermedius* and related species, and for coagulase-negative staphylococci
   * Mupirocin for nasal decolonisation of *S. aureus*
-  * Meropenem in other infections than meningitis for *N. meningitidis* in EUCAST 2021
+  * Meropenem for *N. meningitidis* in other infections than meningitis (EUCAST 2021)
 * **Taxonomic names in plots**
   * New function `labels_taxonomy()` for italic taxonomic names in plot labels, e.g., `scale_x_discrete(labels = labels_taxonomy)`
   * `italicise_taxonomy()` gained `type = "plotmath"`
@@ -34,12 +34,12 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
 
 ### Changed
 * SIR interpretation (`as.sir()`)
-  * MIC breakpoints are compared as dilutions, so that e.g. an MIC of 0.032 and a breakpoint of 0.03 mg/L are the same (#331)
-  * A `uti` vector mixing `NA` with `TRUE` or `FALSE` no longer gives an error
+  * MIC breakpoints are compared as dilutions, e.g., 0.032 equals 0.03 mg/L (#331)
+  * Fixed an error for a `uti` vector mixing `NA` with `TRUE` or `FALSE`
 * `clinical_breakpoints` data set
-  * EUCAST MIC breakpoints are stored exactly as published, e.g., 0.03 instead of 0.032, and 0.001 instead of 0.0001 (#331)
-  * Blocking rows of EUCAST 2019-2026 that have no effect on `as.sir()` were removed, 12 243 in total (#326)
-  * The breakpoints of *Bacteroides* now also apply to zone diameters of *Parabacteroides*, *Phocaeicola dorei* and *Phocaeicola vulgatus* (#329)
+  * EUCAST MIC breakpoints are stored exactly as published, e.g., 0.03 instead of 0.032 (#331)
+  * Removed 12,243 EUCAST blocking rows without effect on `as.sir()` (#326)
+  * *Bacteroides* breakpoints now also apply to zone diameters of *Parabacteroides* and *Phocaeicola* (#329)
 * `italicise_taxonomy()`
   * Epithets are only italicised after a genus, so words such as "coli" stay upright, as do serovars and "subsp."
   * Fixed punctuation being italicised
@@ -51,7 +51,6 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
   * `ggplot_sir()` now facets by antimicrobial instead of stacking their bars
 * `ggplot_pca()`
   * Fixed an error with `groups` and `labels` together, and `groups` alone now colours the points
-* *Morganella* is interpreted as reported, with the breakpoints of Enterobacterales or Morganellaceae and not of *M. morganii*, which is now tested (#330)
 * WISCA (`wisca()` and `antibiogram(..., wisca = TRUE)`)
   * Fixed a critical bug that underestimated all coverages since AMR 3.0.0 (up to 14 percentage points), as pathogens without data in a group or for a regimen were still included (#337)
   * `retrieve_wisca_parameters()` now returns only the parameters used in the model
@@ -75,6 +74,7 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
   * The warning on values not overwritten now only appears if a value would have changed
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
+* *Morganella* now uses the breakpoints of Enterobacterales or Morganellaceae, not of *M. morganii* (#330)
 
 ### Other
 * The `first_isolate()` documentation now explains first isolates per additional variable (#345)
