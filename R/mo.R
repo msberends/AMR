@@ -244,6 +244,9 @@ as.mo <- function(x,
   # From MO code ----
   out[is.na(out) & toupper(x) %in% AMR_env$MO_lookup$mo] <- toupper(x[is.na(out) & toupper(x) %in% AMR_env$MO_lookup$mo])
   # From full name ----
+  # first case-sensitive, as some names only differ in case, e.g. the serovar Salmonella Enteritidis and its old
+  # species name Salmonella enteritidis (#343)
+  out[is.na(out) & x %in% AMR_env$MO_lookup$fullname] <- AMR_env$MO_lookup$mo[match(x[is.na(out) & x %in% AMR_env$MO_lookup$fullname], AMR_env$MO_lookup$fullname)]
   out[is.na(out) & x_lower %in% AMR_env$MO_lookup$fullname_lower] <- AMR_env$MO_lookup$mo[match(x_lower[is.na(out) & x_lower %in% AMR_env$MO_lookup$fullname_lower], AMR_env$MO_lookup$fullname_lower)]
   # one exception: "Fungi" matches the domain, but instead it should return the 'unknown' code for fungi
   out[out == "F_[KNG]_FUNGI"] <- "F_FUNGUS"

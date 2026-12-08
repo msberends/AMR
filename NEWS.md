@@ -1,6 +1,6 @@
-# AMR 3.1.0.9034
+# AMR 3.1.0.9036
 
-This version fixes a critical bug in WISCA that biased all coverage estimates of `wisca()` and `antibiogram(..., wisca = TRUE)` downwards since AMR 3.0.0. Users are strongly advised to re-run their WISCA analyses.
+This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
 It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exactly as published, stores all screening breakpoints under screening agents, removes EUCAST's breakpoints in brackets, and only keeps blocking rows that have an effect.
 
@@ -11,9 +11,10 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
 * EUCAST breakpoints of *Vibrio* now apply only to the species that EUCAST states: *V. alginolyticus*, *V. cholerae*, *V. fluvialis*, *V. parahaemolyticus* and *V. vulnificus*. Other species and isolates identified at genus level now give `NA`, or use PK/PD breakpoints in EUCAST 2022-2023
 * With unknown `uti`, a blocking row without UTI status no longer overrides a UTI breakpoint at the same taxonomic level, e.g., amikacin in *Acinetobacter* now gives S or R instead of `NA`, which is noted in `sir_interpretation_history()`. Use `uti = FALSE` to prevent this
 * If several breakpoints fit and no `site` is set, `as.sir()` now takes the one for the most systemic site, instead of the first one in the data set. This means, e.g., that a meningitis breakpoint now precedes a non-meningitis breakpoint, such as for benzylpenicillin in *S. pneumoniae*. Use `site` to choose another one
-* `mo_shortname()` now returns the serovar for *Salmonella* serovars, e.g., `"S. Typhi"` and `"S. Goldcoast"` instead of `"S. enterica"`. As this is the default for `bug_drug_combinations()` and short names in `antibiogram()`, serovars are no longer merged in their results. Use `FUN = function(x) paste(mo_genus(x), mo_species(x))` in `bug_drug_combinations()` to group them by species (#341)
-* `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of the abbreviations of streptococci, such as `"GBS"`, so that they are no longer merged with streptococci in `bug_drug_combinations()` and `antibiogram()`. *Streptococcus* groups E, I, J and L are now also abbreviated, e.g., `"GES"`, and `"B_STRPT_ABCG"` now returns `"S. Group A, B, C, G"` instead of the malformed `"GA, B, C, GS"` (#341)
-* `mdro()` now applies the rule for *Salmonella* Typhi in the EUCAST guidelines, i.e., resistance to carbapenems (and fluoroquinolones in `"EUCAST3.1"`). This rule never applied before, so these isolates were wrongly classified as negative (#341)
+* `mo_shortname()` now returns *Salmonella* serovars, e.g., `"S. Typhi"` instead of `"S. enterica"`, so these are no longer merged in `bug_drug_combinations()` and `antibiogram()` (#341)
+* `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of `"GBS"`, and abbreviates *Streptococcus* groups E, I, J and L (#341)
+* Added *Salmonella* serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (#343)
+* `mdro()` now applies the EUCAST rule for *Salmonella* Typhi (#341)
 
 ### New
 * **Site of infection**
@@ -27,9 +28,9 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
   * Mupirocin for nasal decolonisation of *S. aureus*
   * Meropenem in other infections than meningitis for *N. meningitidis* in EUCAST 2021
 * **Taxonomic names in plots**
-  * New function `labels_taxonomy()` to print taxonomic names in axis and legend labels in italics, which can directly be used as labeller in `ggplot2` (e.g., `scale_x_discrete(labels = labels_taxonomy)`) and in base R plots
-  * `italicise_taxonomy()` gained `type = "plotmath"`, which returns an expression vector for titles, axes and legends in plots
-  * All plotting functions now print taxonomic names in italics using `labels_taxonomy()`: the facets and titles of `autoplot()` and `plot()` for antibiograms, the legend of `wisca_plot()` (which previously italicised all its entries, including e.g. "CoNS"), the axes, legends and facets of `ggplot_sir()` and `facet_sir()`, the labels and legend of `ggplot_pca()`, and the subtitles of `plot()` and `autoplot()` for MIC and disk diffusion values (which previously italicised the whole name, e.g. "Coagulase-negative Staphylococcus (CoNS)")
+  * New function `labels_taxonomy()` for italic taxonomic names in plot labels, e.g., `scale_x_discrete(labels = labels_taxonomy)`
+  * `italicise_taxonomy()` gained `type = "plotmath"`
+  * All plotting functions now print taxonomic names in italics
 
 ### Changed
 * SIR interpretation (`as.sir()`)
@@ -40,44 +41,46 @@ It also adds a `site` argument to `as.sir()`, stores EUCAST MIC breakpoints exac
   * Blocking rows of EUCAST 2019-2026 that have no effect on `as.sir()` were removed, 12 243 in total (#326)
   * The breakpoints of *Bacteroides* now also apply to zone diameters of *Parabacteroides*, *Phocaeicola dorei* and *Phocaeicola vulgatus* (#329)
 * `italicise_taxonomy()`
-  * Species and subspecies names are now only italicised after a genus, an abbreviated genus, or another species or subspecies name, so that ordinary words such as "coli" or "major" stay upright. *Salmonella* serovars (such as Typhimurium) and groups are no longer italicised, and "subsp.", "ssp." and "var." stay upright between italicised names
-  * Fixed punctuation being italicised along with taxonomic names, e.g., `"(S. aureus)"` now gives `"(*S. aureus*)"` instead of `"(S. *aureus)*"`
-  * `NA` values now return `NA` instead of `"NA"`
-  * Taxonomic names are now looked up once per session, making the function considerably faster for long vectors
+  * Epithets are only italicised after a genus, so words such as "coli" stay upright, as do serovars and "subsp."
+  * Fixed punctuation being italicised
+  * `NA` now returns `NA` instead of `"NA"`
+  * Considerably faster for long vectors
 * `ggplot_sir()`, `geom_sir()` and `labels_sir_count()`
-  * Fixed the data labels being placed on the wrong bars with `position = "dodge"` or `position = "stack"`. They are now grouped like the bars, using the new `fill` argument of `labels_sir_count()`, which `ggplot_sir()` sets automatically
-  * If the interpretation is not shown in the plot, e.g., with `fill = "species"`, only the susceptible proportion is now plotted, following the guideline: S+SDD+I for EUCAST, S+SDD for CLSI, and S with `guideline = NULL`. Previously, the bars of all interpretations were drawn on top of each other. The y axis title of `ggplot_sir()` then states the category, e.g., "Proportion SI", and the data labels show the number of tested isolates
-  * `ggplot_sir()` now splits the plot by antimicrobial if there is more than one and the antimicrobial is not shown in the plot, e.g., with `x = "species"`, as their bars were previously stacked on top of each other. This uses `facet = "antibiotic"` if `facet` is not set, and otherwise a grid of `facet` by antimicrobial
+  * Fixed data labels on the wrong bars with `position = "dodge"` or `"stack"`
+  * Without the interpretation in the plot, e.g., `fill = "species"`, only the susceptible proportion is plotted, following the guideline
+  * `ggplot_sir()` now facets by antimicrobial instead of stacking their bars
 * `ggplot_pca()`
-  * Fixed an error when setting `groups` together with `labels`, and setting `groups` without `labels` now colours the points by these groups instead of using them as labels, as documented
+  * Fixed an error with `groups` and `labels` together, and `groups` alone now colours the points
 * *Morganella* is interpreted as reported, with the breakpoints of Enterobacterales or Morganellaceae and not of *M. morganii*, which is now tested (#330)
 * WISCA (`wisca()` and `antibiogram(..., wisca = TRUE)`)
-  * Fixed a critical bug that systematically underestimated the coverage of every WISCA since AMR 3.0.0. Pathogens absent from a syndromic group, and pathogens without any test result for a regimen, were still included in the model with only prior information: each added a prior weight of 1 to the pathogen incidence, and untested pathogens kept their full incidence weight while counting as about 50% susceptible. The bias was largest for stratified analyses (e.g., up to 14 percentage points for meropenem in random strata of `example_isolates`). Now, only pathogens that occur in a group and have at least one test result for the regimen are included. Please re-run all WISCA analyses (#337)
-  * `retrieve_wisca_parameters()` now returns only the parameters actually used in the model, and `n_total` in the `long_numeric` attribute now counts only isolates of the pathogens included for that regimen
-  * A new warning is given when the prior weight of 1 per pathogen (Bielicki *et al.*, 2016) accounts for more than 5% of the pathogen incidence, i.e., with rare pathogens or small groups, as this can strongly lower the estimated coverage; consider `top_n_microorganisms()` or fewer and larger groups in that case
+  * Fixed a critical bug that underestimated all coverages since AMR 3.0.0 (up to 14 percentage points), as pathogens without data in a group or for a regimen were still included (#337)
+  * `retrieve_wisca_parameters()` now returns only the parameters used in the model
+  * New warning if the prior weight accounts for more than 5% of the pathogen incidence
 * Microorganism coercion (`as.mo()`)
-  * Fixed the misaligned arrows in the message on taxonomically renamed microorganisms in colour-supporting consoles, for old names whose author reference lacks "*et al.*" (#336)
+  * Fixed misaligned arrows in the message on renamed taxa (#336)
+  * Full names are now first matched case-sensitively, e.g., *Salmonella* Enteritidis and *S. enteritidis* (#343)
+* `microorganisms` data set
+  * Added SNOMED CT codes to 1,398 *Salmonella* serovars and some other species (#343)
+  * Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the fungal genus *Bulgaria* (#343)
 * `intrinsic_resistant` data set
-  * Species groups and complexes are now listed for every antimicrobial to which all their species are intrinsically resistant. This adds 62 bug-drug combinations for the *Burkholderia cepacia* complex, coryneform bacteria, the *Enterobacter cloacae* complex (e.g., amoxicillin and amoxicillin/clavulanic acid), the *Klebsiella pneumoniae* complex, and coagulase-negative staphylococci, which affects `mo_is_intrinsic_resistant()`, `not_intrinsic_resistant()`, and the priors of `wisca()` (#338)
+  * Added 62 bug-drug combinations for species groups and complexes, e.g., the *Enterobacter cloacae* complex (#338)
 * Interpretive rules (`interpretive_rules()`, `eucast_rules()`)
-  * Fixed conflicting inferences from the cefoxitin and oxacillin screening tests in staphylococci in EUCAST Breakpoints v10 to v16. The genus-wide cefoxitin rules no longer apply to the species for which EUCAST uses the oxacillin screening test: *S. pseudintermedius*, *S. schleiferi* and *S. coagulans* (v10 and later), and *S. intermedius* (v14 and later). *S. coagulans* is included for v10 and v11 following current taxonomy, as EUCAST then included it as *S. schleiferi* subsp. *coagulans*. Oxacillin screening rules were added for v10 and v11, *S. intermedius* was added to the oxacillin screening rules of v14 to v16, and the v16 rule that infers I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime from a negative oxacillin screening test now only applies to these species.
-  * The staphylococcal rules of EUCAST Breakpoints v10 and v11 now use the cefoxitin screening test (`FOX-S`) instead of cefoxitin (`FOX`), as in later versions. A column of cefoxitin is still used if the screening column is missing.
-  * Fixed the EUCAST Breakpoints v10 to v16 rules for streptococci of groups A, B, C and G, which inferred the result of benzylpenicillin for all cephalosporins. They now only apply to the cephalosporins for which EUCAST infers susceptibility from benzylpenicillin, i.e., no longer to ceftazidime, ceftazidime-avibactam, cefixime, cefoxitin, ceftobiprole, ceftolozane-tazobactam and cefiderocol. Previously, e.g., ceftazidime was reported S for a benzylpenicillin-susceptible *S. pyogenes*, contradicting the EUCAST Expected Resistant Phenotypes.
-  * Fixed the EUCAST Breakpoints v12 to v16 rule for *S. pneumoniae* that inferred resistance to benzylpenicillin from a positive oxacillin screening test. Following the flowchart in the breakpoint tables, this now only infers resistance to phenoxymethylpenicillin, as benzylpenicillin is only reported resistant in meningitis (and endocarditis) and must otherwise be interpreted from its own test result. A benzylpenicillin result of I now also infers resistance to phenoxymethylpenicillin, as its MIC is then above the screening breakpoint of 0.06 mg/L.
-  * The *S. pneumoniae* rules for the oxacillin screening test (`OXA-S`) and benzylpenicillin were added to EUCAST Breakpoints v10 and v11, as in later versions. These replace the former rule that only inferred susceptibility to ampicillin, amoxicillin and piperacillin (without and with inhibitor) from benzylpenicillin.
-  * The *S. pneumoniae* rules for a negative oxacillin screening test now follow the breakpoint table of each version, which adds ceftobiprole for v12 to v16 and no longer sets oxacillin itself to S for v12
-  * Fixed the EUCAST Expert Rules v3.3 rule for *S. pneumoniae* with a negative oxacillin screening test, which reported cefaclor as S, while the breakpoint tables report it as I. The rule now applies to all beta-lactam agents with breakpoints in EUCAST Breakpoints v11 (current when these expert rules were published), which adds phenoxymethylpenicillin, ceftobiprole, ampicillin-sulbactam, piperacillin, piperacillin-tazobactam, imipenem-relebactam and meropenem-vaborbactam.
-  * The warning that values were not overwritten (with `overwrite = FALSE`) is now only thrown if a rule would actually have changed an existing value, and no longer if the existing value equals the outcome of the rule
-  * Fixed the EUCAST Breakpoints v16 rules that inferred S for all cephalosporins from a negative cefoxitin or oxacillin screening test in staphylococci, which overwrote the I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime
-  * The *S. aureus* and *S. pneumoniae* rules of EUCAST Expert Rules v3.3 now use the cefoxitin and oxacillin screening tests (`FOX-S`, `OXA-S`), so that they also apply when the data contain only the screening column. A column of cefoxitin or oxacillin is still used if the screening column is missing.
+  * Staphylococci: cefoxitin rules no longer apply to the species screened with oxacillin (*S. pseudintermedius*, *S. schleiferi*, *S. coagulans*, and *S. intermedius* since v14)
+  * Staphylococci: v10 and v11 now use `FOX-S` and have oxacillin screening rules
+  * Staphylococci: fixed v16 reporting S instead of I for cefazolin, cefepime, cefotaxime, ceftriaxone and cefuroxime
+  * Streptococci of groups A, B, C and G: benzylpenicillin no longer infers ceftazidime and other cephalosporins that EUCAST does not infer
+  * *S. pneumoniae*: a positive oxacillin screen now infers resistance to phenoxymethylpenicillin only, not benzylpenicillin
+  * *S. pneumoniae*: added oxacillin screening rules to v10 and v11, and ceftobiprole to v12 to v16
+  * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*
+  * The warning on values not overwritten now only appears if a value would have changed
 * `age()`
-  * Fixed `exact = TRUE` returning `NA` for dates of birth on 29 February when the reference date is in a non-leap year. The birthday now falls on 1 March in those years, as it already did for ages in whole years.
+  * Fixed `exact = TRUE` for dates of birth on 29 February
 
 ### Other
-* The documentation of `first_isolate()` now explains how to determine first isolates per any additional variable using `dplyr::group_by()`, and the bias this introduces when that variable is related to resistance (#345)
-* The manual index on the website was rewritten to improve findability, with sections ordered by task and a filter field
-* Fixed the link to the copyright section and added MycoBank as a taxonomy source in the *Welcome to AMR* vignette (#325)
-* The AMR for R Assistant is now available at <https://amr-for-r.org/articles/chat.html> and in the sidebar of the website. It opens Claude or ChatGPT with instructions to answer from the documentation of the installed package version, published for every release at `https://amr-for-r.org/release/<version>/`, and replaces the former custom GPT in ChatGPT.
+* The `first_isolate()` documentation now explains first isolates per additional variable (#345)
+* Rewrote the manual index on the website
+* Fixed a link and added MycoBank in the *Welcome to AMR* vignette (#325)
+* The AMR for R Assistant is now available at <https://amr-for-r.org/articles/chat.html>, replacing the custom GPT
 
 # AMR 3.1.0
 

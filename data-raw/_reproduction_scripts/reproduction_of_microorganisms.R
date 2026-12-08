@@ -2053,6 +2053,40 @@ manually_added <- microorganisms_old %>%
   ) %>%
   select(fullname:subspecies, ref, source, rank, status)
 
+# Salmonella serovars Choleraesuis, Enteritidis and Panama (issue #343). Their 4-character codes would equal the codes
+# of the species S. choleraesuis (CHLR), S. enterica (ENTR) and S. panama (PANM), so until 2026 they were removed as
+# duplicate MO codes and could not return from a previous release. They get their own codes, chosen by Matthijs S.
+# Berends on 8 December 2026. Neither LPSN nor the GBIF Backbone has serovars: LPSN and the GBIF Backbone link
+# S. choleraesuis and S. enteritidis to S. enterica, and the GBIF Backbone even has S. panama as an accepted species.
+# NCBI Taxonomy (as published in GBIF, dataset fab88965-e69d-4491-a04d-e3198b626e52) has them as serovars of
+# S. enterica subsp. enterica, with the old species names as synonyms, so their GBIF keys of that dataset are used
+# (see also PMID 31262982 for S. Panama). The old species records stay, as synonyms of these serovars.
+# (a resume block, as later chunks need this table when the build is resumed from a later checkpoint)
+# @resume-block salmonella_serovars after=taxonomy1
+salmonella_ncbi_serovars <- tibble::tribble(
+  ~subspecies, ~mo, ~gbif, ~ncbi_taxid, ~synonym,
+  "Choleraesuis", "B_SLMNL_CHLS", "102831066", "119912", "Salmonella choleraesuis",
+  "Enteritidis", "B_SLMNL_ENTD", "102831167", "149539", "Salmonella enteritidis",
+  "Panama", "B_SLMNL_PNMA", "102833064", "29472", "Salmonella panama"
+) %>%
+  mutate(fullname = paste("Salmonella", subspecies))
+# @end-resume-block
+manually_added <- manually_added %>%
+  bind_rows(
+    salmonella_ncbi_serovars %>%
+      filter(!fullname %in% manually_added$fullname) %>%
+      transmute(
+        fullname,
+        domain = "Bacteria",
+        genus = "Salmonella",
+        species = "enterica",
+        subspecies,
+        source = "manually added",
+        rank = "subspecies",
+        status = "accepted"
+      )
+  )
+
 # Build a lookup for each child->parent rank pair, preferring LPSN > MycoBank > any
 fill_from_parent <- function(data, taxonomy, child_rank, parent_rank) {
   lookup <- taxonomy %>%
@@ -4029,6 +4063,19 @@ manual_mos <- as.character(existing_mo_tbl$mo)[match(
   paste(existing_mo_tbl$domain, existing_mo_tbl$fullname)
 )]
 taxonomy$mo[taxonomy$source == "manually added"][!is.na(manual_mos)] <- manual_mos[!is.na(manual_mos)]
+rm(manual_mos)
+
+# the chosen codes of the Salmonella serovars from NCBI Taxonomy (see above), which must never belong to another taxon
+salmonella_code_taken <- salmonella_ncbi_serovars$mo %in% mo_registry$mo &
+  mo_registry$fullname[match(salmonella_ncbi_serovars$mo, mo_registry$mo)] != salmonella_ncbi_serovars$fullname
+if (any(salmonella_code_taken)) {
+  stop("Registered to another taxon: ", toString(salmonella_ncbi_serovars$mo[salmonella_code_taken]), call. = FALSE)
+}
+rm(salmonella_code_taken)
+if (!all(salmonella_ncbi_serovars$fullname %in% taxonomy$fullname)) {
+  stop("Salmonella serovars lost in the build: ", toString(setdiff(salmonella_ncbi_serovars$fullname, taxonomy$fullname)), call. = FALSE)
+}
+taxonomy$mo[match(salmonella_ncbi_serovars$fullname, taxonomy$fullname)] <- salmonella_ncbi_serovars$mo
 
 # remove the manually added ones that are now ghosts
 # MB 2026-05-09/ not needed anymore; 0 rows
@@ -4061,7 +4108,9 @@ saveRDS(taxonomy, "data-raw/taxonomy2c.rds")
 # their old species names as synonyms (e.g. 'Salmonella typhi'). These would make as.mo("S. typhi") return
 # Salmonella enterica instead of Salmonella Typhi, so they are removed (until 2026, they were removed as duplicate
 # MO codes, since they got the same code as the serovar).
+# (not the old species names that are linked to their serovar below, see `salmonella_ncbi_serovars`)
 salmonella_serovars <- tolower(taxonomy$fullname[taxonomy$genus == "Salmonella" & taxonomy$rank == "subspecies"])
+salmonella_serovars <- setdiff(salmonella_serovars, tolower(salmonella_ncbi_serovars$synonym))
 taxonomy %>%
   filter(genus == "Salmonella", rank == "species", status != "accepted", tolower(fullname) %in% salmonella_serovars) %>%
   select(mo, fullname, status, source) %>%
@@ -4288,10 +4337,19 @@ snomed <- vroom("data-raw/SNOMED_PHVS_Microorganism_CDC_V12.txt", skip = 3, gues
   mutate(snomed = as.character(snomed))
 
 # try to get name of MO
+# (a term that is exactly a full name in the data set is taken as is: the patterns below only recognise lowercase
+# epithets, so until 2026 all Salmonella serovars, such as 'Salmonella Enteritidis (organism)', were given to the genus)
 snomed <- snomed %>%
-  mutate(mo = gsub("(ss[.]|subspecies) ", "", mo)) %>%
+  mutate(
+    term = sub(" [(]organism[)]$", "", mo),
+    # serovars are also written in full, e.g. 'Salmonella enterica subspecies enterica serovar Typhi'
+    term_serovar = sub("^Salmonella enterica (subspecies|subsp[.]) enterica serovar ", "Salmonella ", term),
+    mo = gsub("(ss[.]|subspecies) ", "", mo)
+  ) %>%
   mutate(
     fullname = case_when(
+      term %in% taxonomy$fullname ~ term,
+      term_serovar != term & term_serovar %in% taxonomy$fullname ~ term_serovar,
       mo %like_case% "[A-Z][a-z]+ [a-z]+ [a-z]{4,} " ~
         gsub("(^|.*)([A-Z][a-z]+ [a-z]+ [a-z]{4,}) .*", "\\2", mo),
       mo %like_case% "[A-Z][a-z]+ [a-z]{4,} " ~
@@ -4761,6 +4819,27 @@ review(
   "Records whose higher taxonomy was harmonised with the record of their parent"
 )
 rm(taxonomy_before, changed)
+
+
+# Link old Salmonella species names to their serovar ----------------------------------------------
+
+# (see `salmonella_ncbi_serovars` above) the serovars get the GBIF key of NCBI Taxonomy, and the old species names
+# become synonyms that point to it. LPSN links S. choleraesuis and S. enteritidis to S. enterica, which as.mo() would
+# follow first, so that link is replaced; their own LPSN identifier stays.
+serovar_rows <- match(salmonella_ncbi_serovars$fullname, taxonomy$fullname)
+synonym_rows <- match(salmonella_ncbi_serovars$synonym, taxonomy$fullname)
+if (anyNA(serovar_rows) || anyNA(synonym_rows)) {
+  stop("Salmonella serovars or their old species names missing: ",
+    toString(c(salmonella_ncbi_serovars$fullname[is.na(serovar_rows)], salmonella_ncbi_serovars$synonym[is.na(synonym_rows)])),
+    call. = FALSE
+  )
+}
+taxonomy$gbif[serovar_rows] <- salmonella_ncbi_serovars$gbif
+taxonomy$status[synonym_rows] <- "synonym"
+taxonomy$lpsn_renamed_to[synonym_rows] <- NA_character_
+taxonomy$mycobank_renamed_to[synonym_rows] <- NA_character_
+taxonomy$gbif_renamed_to[synonym_rows] <- salmonella_ncbi_serovars$gbif
+rm(serovar_rows, synonym_rows)
 
 
 # Some final checks -------------------------------------------------------------------------------

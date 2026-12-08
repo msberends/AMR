@@ -369,10 +369,42 @@ test_that("test-mo.R", {
   )
   expect_identical(as.character(as.mo("Salmonella enterica arizonae", info = FALSE)), "B_SLMNL_ENTR_ARZN")
 
+  # Salmonella serovars Choleraesuis, Enteritidis and Panama have their own records, and their old species names and
+  # codes are synonyms of them (issue #343; until 2026, these serovars were missing and merged with S. enterica)
+  serovars_343 <- microorganisms[match(c("B_SLMNL_CHLS", "B_SLMNL_ENTD", "B_SLMNL_PNMA"), microorganisms$mo), ]
+  expect_identical(serovars_343$fullname, c("Salmonella Choleraesuis", "Salmonella Enteritidis", "Salmonella Panama"))
+  expect_identical(serovars_343$status, rep("accepted", 3))
+  expect_identical(serovars_343$gbif, c("102831066", "102831167", "102833064"))
+  expect_identical(
+    as.character(as.mo(c(
+      "Salmonella Enteritidis", "Salmonella enterica serovar Enteritidis", "Salmonella enteritidis", "B_SLMNL_RTDS",
+      "Salmonella Choleraesuis", "Salmonella choleraesuis", "B_SLMNL_CHLR",
+      "Salmonella Panama", "Salmonella panama", "B_SLMNL_PANM"
+    ), info = FALSE)),
+    c(rep("B_SLMNL_ENTD", 4), rep("B_SLMNL_CHLS", 3), rep("B_SLMNL_PNMA", 3))
+  )
+  expect_identical(
+    microorganisms$status[match(c("B_SLMNL_CHLR", "B_SLMNL_RTDS", "B_SLMNL_PANM"), microorganisms$mo)],
+    rep("synonym", 3)
+  )
+  # serovars have their own SNOMED CT codes, also when SNOMED CT writes them in full ('Salmonella enterica subspecies
+  # enterica serovar Typhi'), and these do not end up at another organism (until 2026, the code of 'Salmonella
+  # Bulgaria' was given to the fungal genus Bulgaria)
+  expect_identical(
+    unname(unlist(mo_snomed(c("B_SLMNL_CHLS", "B_SLMNL_ENTD", "B_SLMNL_PNMA", "B_SLMNL_TYPH"), language = NULL))),
+    c("80232006", "73525009", "40114001", "5595000")
+  )
+  expect_identical(
+    as.character(as.mo(c("80232006", "73525009", "40114001", "5595000", "21164005"), info = FALSE)),
+    c("B_SLMNL_CHLS", "B_SLMNL_ENTD", "B_SLMNL_PNMA", "B_SLMNL_TYPH", "B_SLMNL_BLGR")
+  )
+  expect_false("21164005" %in% unlist(mo_snomed("Bulgaria", language = NULL)))
+
   # translated names, such as the output of mo_name() in the set language
   translated_mos <- c("B_STPHY_CONS", "B_STPHY_COPS", "B_STRPT_HAEM", "B_STRPT_GRPA", "B_STRPT_GRPB", "B_STRPT_ABCG", "B_STRPT_MILL", "B_STRPT_VIRI", "B_SLMNL_GRPB", "B_GRAMN", "B_GRAMP", "F_YEAST", "F_FUNGUS", "P_PROTOZOAN", "UNKNOWN")
   for (lang in setdiff(AMR:::LANGUAGES_SUPPORTED, "en")) {
-    expect_identical(as.character(as.mo(mo_name(translated_mos, language = lang), language = lang, info = FALSE)), translated_mos, info = lang)
+    # (the translated name of UNKNOWN returns UNKNOWN as it should, but with a warning that it could not be coerced)
+    expect_identical(suppressWarnings(as.character(as.mo(mo_name(translated_mos, language = lang), language = lang, info = FALSE))), translated_mos, info = lang)
   }
   expect_identical(
     as.character(as.mo(c("Staphylocoque à coagulase négative", "Streptocoque Bêta-hémolytique", "streptocoque beta-hemolytique", "Streptococcus groupe A"), language = "fr", info = FALSE)),
