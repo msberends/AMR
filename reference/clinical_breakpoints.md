@@ -25,8 +25,8 @@ clinical_breakpoints
 
 ## Format
 
-A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 62
-705 observations and 15 variables:
+A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 63
+350 observations and 15 variables:
 
 - `guideline`  
   Name of the guideline
@@ -122,7 +122,7 @@ included as "blocking rows": rows in which `breakpoint_S` and
 `breakpoint_R` are both `NA` and the `note` starts with
 `"[No breakpoint]"` followed by the reason.
 [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) returns `NA` for
-these. This currently applies to 16 933 rows. Remove them with
+these. This currently applies to 17 549 rows. Remove them with
 `subset(clinical_breakpoints, !is.na(breakpoint_S))` if only actual
 breakpoints are needed.
 
@@ -203,7 +203,7 @@ repository](https://github.com/msberends/AMR/tree/main/data-raw/datasets).
 
 ``` r
 clinical_breakpoints
-#> # A tibble: 62,705 × 15
+#> # A tibble: 63,350 × 15
 #>    guideline   type  host  method site  mo            rank_index ab   ref_tbl   
 #>    <chr>       <chr> <chr> <chr>  <chr> <mo>               <dbl> <ab> <chr>     
 #>  1 EUCAST 2026 human human DISK   NA    B_ACHRMB_XYLS        2.1 FDC  A.xylosox…
@@ -216,7 +216,7 @@ clinical_breakpoints
 #>  8 EUCAST 2026 human human MIC    NA    B_ACHRMB_XYLS        2   TZP  A.xylosox…
 #>  9 EUCAST 2026 human human DISK   NA    B_ACNTB              3.1 AMC  Acinetoba…
 #> 10 EUCAST 2026 human human MIC    NA    B_ACNTB              3.1 AMC  Acinetoba…
-#> # ℹ 62,695 more rows
+#> # ℹ 63,340 more rows
 #> # ℹ 6 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
 #> #   uti <lgl>, is_SDD <lgl>, note <chr>
 ```
