@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9036
+## AMR 3.1.0.9038
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -106,7 +106,9 @@ coverages since AMR 3.0.0. Please re-run your WISCA analyses.
   - Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report
     cefaclor S in *S. pneumoniae*
   - The warning on values not overwritten now only appears if a value
-    would have changed
+    would have changed, and in every call, also in repeated calls from
+    the same function such as in
+    [`lapply()`](https://rdrr.io/r/base/lapply.html)
 - [`age()`](https://amr-for-r.org/reference/age.md)
   - Fixed `exact = TRUE` for dates of birth on 29 February
 
