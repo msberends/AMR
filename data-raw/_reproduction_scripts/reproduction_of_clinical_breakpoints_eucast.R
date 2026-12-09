@@ -2452,7 +2452,8 @@ for (g in unique(breakpoints_eucast$guideline[grepl(cons_rule, breakpoints_eucas
   if (length(m) != 3 || m[2] != m[3]) stop("unexpected cefoxitin rule for unidentified CoNS in ", g)
   own_rows <- unique(as.character(breakpoints_eucast$mo[breakpoints_eucast$guideline == g & breakpoints_eucast$ab == "FOX" &
     breakpoints_eucast$method == "DISK" & breakpoints_eucast$mo != "B_STPHY_CONS"]))
-  members <- setdiff(as.character(AMR::microorganisms.groups$mo[AMR::microorganisms.groups$mo_group == "B_STPHY_CONS"]), own_rows)
+  # (not S. saccharolyticus, to which the Staphylococcus table does not apply, see below)
+  members <- setdiff(as.character(AMR::microorganisms.groups$mo[AMR::microorganisms.groups$mo_group == "B_STPHY_CONS"]), c(own_rows, "B_STPHY_SCCH"))
   species_rows <- breakpoints_eucast[rep(rows, length(members)), ]
   species_rows$mo <- as.mo(members)
   breakpoints_eucast$breakpoint_S[rows] <- m[2]
@@ -2460,6 +2461,53 @@ for (g in unique(breakpoints_eucast$guideline[grepl(cons_rule, breakpoints_eucas
   breakpoints_eucast$note[rows] <- paste0("[Scope] EUCAST: '", m[1], "' | ", breakpoints_eucast$note[rows])
   breakpoints_eucast <- bind_rows(breakpoints_eucast, species_rows)
 }
+
+# Staphylococcus saccharolyticus ----
+# The general notes of the Staphylococcus table exclude S. saccharolyticus:
+# "S. saccharolyticus should be tested as a Gram-positive anaerobe" (v9.0,
+# v10.0), "For S. saccharolyticus, use methodology and breakpoints for
+# Gram-positive anaerobic bacteria" (v11.0, v12.0) and "For S.
+# saccharolyticus, use methodology for anaerobic bacteria and consult EUCAST
+# Guidance Document on how to interpret results when there are no
+# breakpoints" (since v13.1). The breakpoints of the Staphylococcus table, i.e.
+# of the genus and of coagulase-negative staphylococci, therefore do not apply
+# to it. Where the table for Gram-positive anaerobes gives breakpoints for the
+# group as a whole (B_ANAER-POS, v9.0-v11.0), these become the breakpoints of
+# S. saccharolyticus itself, since as.sir() applies B_ANAER-POS only to
+# organisms recorded as strict anaerobes, which S. saccharolyticus is not
+# (its oxygen tolerance is 'anaerobe/microaerophile'). From
+# v12.0 on, the table for anaerobic bacteria only has breakpoints for specific
+# genera and species. Every other agent and method of the Staphylococcus table
+# gets a blocking row for S. saccharolyticus, so that it falls back neither to
+# Staphylococcus nor to coagulase-negative staphylococci.
+for (f in breakpoint_files) {
+  if (!"Staphylococcus" %in% tidyxl::xlsx_sheet_names(f)) next
+  if (!any(grepl("saccharolyticus", tidyxl::xlsx_cells(f, sheets = "Staphylococcus")$character, fixed = TRUE))) {
+    stop("the Staphylococcus table in ", basename(f), " does not mention S. saccharolyticus, review its handling")
+  }
+}
+sacch_mo <- as.mo("B_STPHY_SCCH")
+sacch_reason <- "EUCAST: S. saccharolyticus is not covered by the Staphylococcus table and is to be tested with the methodology for anaerobic bacteria"
+breakpoints_eucast <- breakpoints_eucast |>
+  filter(!(mo == sacch_mo & sheet == "Staphylococcus"))
+sacch_anaerobes <- breakpoints_eucast |>
+  filter(mo == "B_ANAER-POS", guideline %in% breakpoints_eucast$guideline[breakpoints_eucast$sheet == "Staphylococcus"]) |>
+  mutate(
+    mo = sacch_mo,
+    # (a blocking row must keep its reason first)
+    note = case_when(
+      is.na(note) ~ "[Scope] EUCAST gives this breakpoint for Gram-positive anaerobes, which includes S. saccharolyticus",
+      is_blocker ~ paste(note, "[Scope] EUCAST gives this for Gram-positive anaerobes, which includes S. saccharolyticus", sep = " | "),
+      TRUE ~ paste("[Scope] EUCAST gives this breakpoint for Gram-positive anaerobes, which includes S. saccharolyticus", note, sep = " | ")
+    )
+  )
+sacch_blockers <- breakpoints_eucast |>
+  filter(sheet == "Staphylococcus") |>
+  distinct(guideline, type, host, ab, method, .keep_all = TRUE) |>
+  anti_join(sacch_anaerobes, by = c("guideline", "type", "host", "ab", "method")) |>
+  to_blocker(sacch_reason) |>
+  mutate(mo = sacch_mo, disk_dose = NA_character_, note = blocking_note(sacch_reason, NA_character_))
+breakpoints_eucast <- bind_rows(breakpoints_eucast, sacch_anaerobes, sacch_blockers)
 
 # Organism scope of each table ----
 # For every agent and method listed in a table, the organism of the table

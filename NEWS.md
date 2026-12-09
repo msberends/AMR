@@ -1,4 +1,4 @@
-# AMR 3.1.0.9038
+# AMR 3.1.0.9039
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
@@ -7,6 +7,7 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
 * `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of `"GBS"`, and abbreviates *Streptococcus* groups E, I, J and L (#341)
 * Added *Salmonella* serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (#343)
 * `mdro()` now applies the EUCAST rule for *Salmonella* Typhi (#341)
+* The EUCAST 2026 breakpoint rules of `interpretive_rules()` are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the `clinical_breakpoints` data set follow, so the default of `version_breakpoints` is now `16.1` and `version_breakpoints = 16.0` is no longer accepted
 
 ### New
 * **Taxonomic names in plots**
@@ -46,8 +47,11 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
   * Streptococci of groups A, B, C and G: benzylpenicillin no longer infers ceftazidime and other cephalosporins that EUCAST does not infer
   * *S. pneumoniae*: a positive oxacillin screen now infers resistance to phenoxymethylpenicillin only, not benzylpenicillin
   * *S. pneumoniae*: added oxacillin screening rules to v10 and v11, and ceftobiprole to v12 to v16
+  * Enterobacterales: susceptibility to cefadroxil or cefalexin now only infers cefazolin I in *E. coli* and *Klebsiella* spp. (except *K. aerogenes*), the organisms for which EUCAST gives cefazolin breakpoints (v12 to v16), instead of in all Enterobacterales
   * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*
   * The warning on values not overwritten now only appears if a value would have changed, and in every call, also in repeated calls from the same function such as in `lapply()`
+* `clinical_breakpoints` data set
+  * *Staphylococcus saccharolyticus* no longer falls back to the EUCAST breakpoints for *Staphylococcus* or coagulase-negative staphylococci, as EUCAST excludes it from that table: it now has the breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and no breakpoints from EUCAST 2022 on
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
 

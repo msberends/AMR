@@ -30,8 +30,8 @@
 # add new version numbers here, and add the rules themselves to "data-raw/interpretive_rules.tsv" and clinical_breakpoints
 # (sourcing "data-raw/_pre_commit_checks.R" will process the TSV file)
 EUCAST_VERSION_BREAKPOINTS <- list(
-  "16.0" = list(
-    version_txt = "v16.0",
+  "16.1" = list(
+    version_txt = "v16.1",
     year = 2026,
     title = "'EUCAST Clinical Breakpoint Tables'",
     url = "https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/clinical-breakpoint-tables/"
