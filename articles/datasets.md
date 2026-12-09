@@ -249,14 +249,14 @@ here](https://amr-for-r.org/reference/microorganisms.groups.html).
 
 ## `intrinsic_resistant`: Intrinsic Bacterial Resistance
 
-A data set with 307 746 rows and 3 columns, containing the following
+A data set with 307 902 rows and 3 columns, containing the following
 column names:  
 *mo*, *ab*, and *version*.
 
 This data set is in R available as `intrinsic_resistant`, after you load
 the `AMR` package.
 
-It was last updated on 30 October 2026 12:37:25 UTC. Find more info
+It was last updated on 9 December 2026 07:59:43 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/intrinsic_resistant.html).
 
@@ -276,7 +276,7 @@ here](https://amr-for-r.org/reference/intrinsic_resistant.html).
   (2.6 MB)  
 - Download as [Apache Parquet
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/intrinsic_resistant.parquet)
-  (0.4 MB)  
+  (0.3 MB)  
 - Download as [IBM SPSS Statistics data
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/intrinsic_resistant.sav)
   (16.7 MB)  

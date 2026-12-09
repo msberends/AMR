@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9035
+## AMR 3.1.0.9036
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -82,6 +82,10 @@ coverages since AMR 3.0.0. Please re-run your WISCA analyses.
   - Added 62 bug-drug combinations for species groups and complexes,
     e.g., the *Enterobacter cloacae* complex
     ([\#338](https://github.com/msberends/AMR/issues/338))
+  - Added the expected resistant phenotypes of the new *Salmonella*
+    serovars Choleraesuis, Enteritidis and Panama, which were already
+    present for their former species names
+    ([\#343](https://github.com/msberends/AMR/issues/343))
 - Interpretive rules
   ([`interpretive_rules()`](https://amr-for-r.org/reference/interpretive_rules.md),
   [`eucast_rules()`](https://amr-for-r.org/reference/interpretive_rules.md))
