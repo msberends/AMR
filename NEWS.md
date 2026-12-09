@@ -1,4 +1,4 @@
-# AMR 3.1.0.9035
+# AMR 3.1.0.9036
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
@@ -38,6 +38,7 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
   * Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the fungal genus *Bulgaria* (#343)
 * `intrinsic_resistant` data set
   * Added 62 bug-drug combinations for species groups and complexes, e.g., the *Enterobacter cloacae* complex (#338)
+  * Added the expected resistant phenotypes of the new *Salmonella* serovars Choleraesuis, Enteritidis and Panama, which were already present for their former species names (#343)
 * Interpretive rules (`interpretive_rules()`, `eucast_rules()`)
   * Staphylococci: cefoxitin rules no longer apply to the species screened with oxacillin (*S. pseudintermedius*, *S. schleiferi*, *S. coagulans*, and *S. intermedius* since v14)
   * Staphylococci: v10 and v11 now use `FOX-S` and have oxacillin screening rules
