@@ -1178,16 +1178,6 @@ EUCAST	Breakpoints	13.1	Viridans group streptococci	genus_species	one_of	Viridan
 EUCAST	Breakpoints	13.1	Viridans group streptococci	genus_species	one_of	Viridans Group Streptococcus (VGS)	AMP	S	AMX, AMC, SAM, PIP, TZP	S	will be expanded in eucast_rules()
 EUCAST	Breakpoints	13.1	Viridans group streptococci	genus_species	one_of	Viridans Group Streptococcus (VGS)	AMP	I	AMX, AMC, SAM, PIP, TZP	I	will be expanded in eucast_rules()
 EUCAST	Breakpoints	13.1	Viridans group streptococci	genus_species	one_of	Viridans Group Streptococcus (VGS)	AMP	R	AMX, AMC, SAM, PIP, TZP	R	will be expanded in eucast_rules()
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	I	AMX	S	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	R	AMX	R	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	S	CTX	S	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	I	CTX	I	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	R	CTX	R	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	I	MEM	S	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	PEN	R	MEM	R	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	TCY	S	DOX	S	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	TCY	I	DOX	I	
-EUCAST	Breakpoints		Corynebacterium diphtheriae/ulcerans	genus_species	one_of	Corynebacterium diphtheriae, Corynebacterium ulcerans	TCY	R	DOX	R	
 EUCAST	Expected phenotypes	1.2	Table 1: Expected resistant phenotype in Enterobacterales and Aeromonas spp.	order	is	Enterobacterales			PEN, glycopeptides, lipoglycopeptides, FUS, macrolides, lincosamides, streptogramins, RIF, oxazolidinones	R	
 EUCAST	Expected phenotypes	1.2	Table 1: Expected resistant phenotype in Enterobacterales and Aeromonas spp.	genus_species	one_of	Citrobacter koseri, Citrobacter amalonaticus			AMP, AMX, TIC	R	
 EUCAST	Expected phenotypes	1.2	Table 1: Expected resistant phenotype in Enterobacterales and Aeromonas spp.	genus_species	is	Citrobacter freundii			AMP, AMX, AMC, SAM, CZO, CEP, LEX, CFR, FOX	R	
