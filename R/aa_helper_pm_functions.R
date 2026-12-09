@@ -44,8 +44,8 @@
 # distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software
 # is furnished to do so', given that a copyright notice is given in the software.
 #
-# Copyright notice on 19 September 2020, the day this code was downloaded, as found on
-# https://github.com/nathaneastwood/poorman/blob/52eb6947e0b4430cd588976ed8820013eddf955f/LICENSE:
+# Copyright notice on 19 September 2020, the day this code was downloaded, as found on the following page:
+# https://github.com/nathaneastwood/poorman/blob/52eb6947e0b4430cd588976ed8820013eddf955f/LICENSE
 # YEAR: 2020
 # COPYRIGHT HOLDER: Nathan Eastwood
 

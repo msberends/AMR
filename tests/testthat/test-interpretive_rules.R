@@ -78,6 +78,9 @@ test_that("test-interpretive_rules.R", {
   expect_silent(interpretive_rules(staph, info = FALSE))
   staph$CZO <- as.sir("S")
   expect_warning(interpretive_rules(staph, info = FALSE), "overwritten")
+  # also in every later call from the same function, e.g., in lapply()
+  warned <- lapply(1:2, function(i) tryCatch(is.null(interpretive_rules(staph, info = FALSE)), warning = function(w) TRUE))
+  expect_identical(unlist(warned), c(TRUE, TRUE))
   expect_identical(as.character(interpretive_rules(staph, info = FALSE, overwrite = TRUE)$CZO), "I")
 
   a <- data.frame(

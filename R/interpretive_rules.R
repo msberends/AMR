@@ -1059,7 +1059,9 @@ interpretive_rules <- function(x,
     }
   }
 
-  if (isTRUE(overwrite_skipped) && message_not_thrown_before("edit_sir.warning_overwrite")) {
+  # (thrown once per call: not via message_not_thrown_before(), which would hide it in later calls from the same
+  # function, such as in lapply() or R CMD check)
+  if (isTRUE(overwrite_skipped)) {
     warning_("in {.help [{.fun interpretive_rules}](AMR::interpretive_rules)}: some columns had SIR values which were not overwritten, since {.code overwrite = FALSE}.")
   }
 

@@ -1,4 +1,4 @@
-# AMR 3.1.0.9036
+# AMR 3.1.0.9037
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
@@ -47,7 +47,7 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
   * *S. pneumoniae*: a positive oxacillin screen now infers resistance to phenoxymethylpenicillin only, not benzylpenicillin
   * *S. pneumoniae*: added oxacillin screening rules to v10 and v11, and ceftobiprole to v12 to v16
   * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*
-  * The warning on values not overwritten now only appears if a value would have changed
+  * The warning on values not overwritten now only appears if a value would have changed, and in every call, also in repeated calls from the same function such as in `lapply()`
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
 
