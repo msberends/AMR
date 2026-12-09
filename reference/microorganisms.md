@@ -1,4 +1,4 @@
-# Data Set with 103 222 Taxonomic Records of Microorganisms
+# Data Set with 103 225 Taxonomic Records of Microorganisms
 
 A data set containing the full microbial taxonomy (**last updated: 5th
 of October, 2026**) of seven domains. This data set is the backbone of
@@ -23,7 +23,7 @@ microorganisms
 ## Format
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 103
-222 observations and 28 variables:
+225 observations and 28 variables:
 
 - `mo`  
   ID of microorganism as used by this package. ***This is a unique

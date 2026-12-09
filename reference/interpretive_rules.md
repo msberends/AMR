@@ -23,7 +23,7 @@ interpretive_rules(
     "expected_phenotypes")),
   guideline = getOption("AMR_guideline", "EUCAST"),
   verbose = FALSE,
-  version_breakpoints = 16,
+  version_breakpoints = 16.1,
   version_expected_phenotypes = 1.2,
   version_expertrules = 3.3,
   ampc_cephalosporin_resistance = NA,
@@ -107,7 +107,7 @@ eucast_dosage(ab, administration = "iv", version_breakpoints = 15)
 - version_breakpoints:
 
   The version number to use for the EUCAST Clinical Breakpoints
-  guideline. Can be `"16.0"`, `"15.0"`, `"14.0"`, `"13.1"`, `"12.0"`,
+  guideline. Can be `"16.1"`, `"15.0"`, `"14.0"`, `"13.1"`, `"12.0"`,
   `"11.0"`, or `"10.0"`.
 
 - version_expected_phenotypes:
@@ -364,8 +364,8 @@ head(c)
 #> 5 Table 4: Expected resistant phenotype in gram-positive bacteria
 #> 6 Table 4: Expected resistant phenotype in gram-positive bacteria
 #>                                         rule_source
-#> 1   'EUCAST Clinical Breakpoint Tables' v16.0, 2026
-#> 2   'EUCAST Clinical Breakpoint Tables' v16.0, 2026
+#> 1   'EUCAST Clinical Breakpoint Tables' v16.1, 2026
+#> 2   'EUCAST Clinical Breakpoint Tables' v16.1, 2026
 #> 3 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
 #> 4 'EUCAST Expected Resistant Phenotypes' v1.2, 2023
 #> 5 'EUCAST Expected Resistant Phenotypes' v1.2, 2023

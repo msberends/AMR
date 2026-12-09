@@ -913,7 +913,7 @@ formats](https://amr-for-r.org/articles/datasets.md).
 
 ### Microorganisms
 
-[Data Set with 103 222 Taxonomic Records of Microorganisms](https://amr-for-r.org/reference/microorganisms.md)
+[Data Set with 103 225 Taxonomic Records of Microorganisms](https://amr-for-r.org/reference/microorganisms.md)
 :   [`microorganisms`](https://amr-for-r.org/reference/microorganisms.md)
 
 [Data Set with 6 293 Common Microorganism Codes](https://amr-for-r.org/reference/microorganisms.codes.md)

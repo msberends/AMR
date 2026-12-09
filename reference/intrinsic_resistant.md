@@ -15,7 +15,7 @@ intrinsic_resistant
 ## Format
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 307
-746 observations and 3 variables:
+902 observations and 3 variables:
 
 - `mo`  
   Microorganism ID which occurs in

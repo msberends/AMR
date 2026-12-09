@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9038
+## AMR 3.1.0.9039
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -23,6 +23,12 @@ coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 - [`mdro()`](https://amr-for-r.org/reference/mdro.md) now applies the
   EUCAST rule for *Salmonella* Typhi
   ([\#341](https://github.com/msberends/AMR/issues/341))
+- The EUCAST 2026 breakpoint rules of
+  [`interpretive_rules()`](https://amr-for-r.org/reference/interpretive_rules.md)
+  are now version 16.1 instead of 16.0, the version of the Clinical
+  Breakpoint Tables they and the `clinical_breakpoints` data set follow,
+  so the default of `version_breakpoints` is now `16.1` and
+  `version_breakpoints = 16.0` is no longer accepted
 
 #### New
 
@@ -103,12 +109,22 @@ coverages since AMR 3.0.0. Please re-run your WISCA analyses.
     to phenoxymethylpenicillin only, not benzylpenicillin
   - *S. pneumoniae*: added oxacillin screening rules to v10 and v11, and
     ceftobiprole to v12 to v16
+  - Enterobacterales: susceptibility to cefadroxil or cefalexin now only
+    infers cefazolin I in *E. coli* and *Klebsiella* spp. (except *K.
+    aerogenes*), the organisms for which EUCAST gives cefazolin
+    breakpoints (v12 to v16), instead of in all Enterobacterales
   - Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report
     cefaclor S in *S. pneumoniae*
   - The warning on values not overwritten now only appears if a value
     would have changed, and in every call, also in repeated calls from
     the same function such as in
     [`lapply()`](https://rdrr.io/r/base/lapply.html)
+- `clinical_breakpoints` data set
+  - *Staphylococcus saccharolyticus* no longer falls back to the EUCAST
+    breakpoints for *Staphylococcus* or coagulase-negative
+    staphylococci, as EUCAST excludes it from that table: it now has the
+    breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and
+    no breakpoints from EUCAST 2022 on
 - [`age()`](https://amr-for-r.org/reference/age.md)
   - Fixed `exact = TRUE` for dates of birth on 29 February
 
