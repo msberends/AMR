@@ -1236,8 +1236,8 @@ EUCAST	Expected phenotypes	1.2	Table 4: Expected resistant phenotype in gram-pos
 EUCAST	Expected phenotypes	1.2	Table 4: Expected resistant phenotype in gram-positive bacteria	genus_species	is	Lactobacillus casei			VAN, FOS	R	
 EUCAST	Expected phenotypes	1.2	Table 4: Expected resistant phenotype in gram-positive bacteria	fullname	is	Lactobacillus casei rhamnosus			VAN, FOS	R	
 EUCAST	Expected phenotypes	1.2	Table 5: Expected resistant phenotype in anaerobes	genus_species	one_of	Clostridium ramosum, Clostridium innocuum			VAN	R	
-EUCAST	Expert Rules	3.3	Expert Rules on Campylobacter	genus	is	Campylobacter	ERY	S	CLR, AZM	S	
-EUCAST	Expert Rules	3.3	Expert Rules on Campylobacter	genus	is	Campylobacter	ERY	R	CLR, AZM	R	
+EUCAST	Expert Rules	3.3	Expert Rules on Campylobacter	genus_species	one_of	Campylobacter jejuni, Campylobacter coli	ERY	S	CLR, AZM	S	Only C. jejuni and C. coli, the species to which this rule applies.
+EUCAST	Expert Rules	3.3	Expert Rules on Campylobacter	genus_species	one_of	Campylobacter jejuni, Campylobacter coli	ERY	R	CLR, AZM	R	Only C. jejuni and C. coli, the species to which this rule applies.
 EUCAST	Expert Rules	3.3	Expert Rules on Enterobacterales	genus_species	one_of	Escherichia coli, Proteus mirabilis	AMP	R	PIP	R	
 EUCAST	Expert Rules	3.3	Expert Rules on Enterobacterales	genus_species	one_of	Escherichia coli, Proteus mirabilis	AMP	S	PIP	S	
 EUCAST	Expert Rules	3.3	Expert Rules on Enterobacterales	fullname	like	^(Klebsiella(?! aerogenes)|Raoultella)			PIP	R	Regex means that K. aerogenes is not matched.
