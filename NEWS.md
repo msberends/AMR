@@ -1,8 +1,16 @@
-# AMR 3.1.0.9042
+# AMR 3.1.0.9043
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
+It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.
+
 ### Breaking
+* Screening breakpoints in `clinical_breakpoints` moved to screening agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEN-S`; use `include_screening = TRUE` for the old behaviour (#328)
+* `include_screening` in `as.sir()` now defaults to `NULL`, i.e., screening breakpoints for screening agents only (#328)
+* EUCAST breakpoints in brackets were removed from `clinical_breakpoints`, so `as.sir()` can now use broader or PK/PD breakpoints (#327)
+* EUCAST breakpoints of *Vibrio* now only apply to the five species that EUCAST states
+* With unknown `uti`, a UTI breakpoint is no longer blocked by a blocking row at the same level; use `uti = FALSE` to prevent this
+* Without `site`, `as.sir()` now takes the breakpoint of the most systemic site, e.g., meningitis
 * `mo_shortname()` now returns *Salmonella* serovars, e.g., `"S. Typhi"` instead of `"S. enterica"`, so these are no longer merged in `bug_drug_combinations()` and `antibiogram()` (#341)
 * `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of `"GBS"`, and abbreviates *Streptococcus* groups E, I, J and L (#341)
 * Added *Salmonella* serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (#343)
@@ -10,12 +18,34 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
 * The EUCAST 2026 breakpoint rules of `interpretive_rules()` are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the `clinical_breakpoints` data set follow, so the default of `version_breakpoints` is now `16.1` and `version_breakpoints = 16.0` is no longer accepted
 
 ### New
+* **Site of infection**
+  * `as.sir()` gained the argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`, `"mastitis"` or a column name
+  * `sir_interpretation_history()` now holds the site used and notes all assumptions on sites
+* **Screening agents**
+  * 13 new screening agents in `antimicrobials`, e.g., `ERY-S`, `GEN-S` and `MUP-S` (#328)
+  * EUCAST breakpoints that can also be used for screening are copied to the screening agent (#328)
+* **EUCAST breakpoints stated in the Notes** (#329)
+  * Oxacillin screening for *S. pseudintermedius* and related species, and for coagulase-negative staphylococci
+  * Mupirocin for nasal decolonisation of *S. aureus*
+  * Meropenem for *N. meningitidis* in other infections than meningitis (EUCAST 2021)
 * **Taxonomic names in plots**
   * New function `labels_taxonomy()` for italic taxonomic names in plot labels, e.g., `scale_x_discrete(labels = labels_taxonomy)`
   * `italicise_taxonomy()` gained `type = "plotmath"`
   * All plotting functions now print taxonomic names in italics
 
 ### Changed
+* SIR interpretation (`as.sir()`)
+  * `sir_interpretation_history()` now shows the agent that holds the breakpoint used, e.g., `FOX-S` when `FOX` is interpreted with `include_screening = TRUE`
+  * A screening test for systemic use now precedes a topical screening cut-off value of the same agent, e.g., for norfloxacin in streptococci
+  * Fixed an error for a `uti` vector mixing `NA` with `TRUE` or `FALSE`
+* `clinical_breakpoints` data set
+  * EUCAST MIC breakpoints are now stored as the common MIC values of the dilutions EUCAST means, following its note on MIC notation, e.g., 0.064 for 0.06 mg/L, so that `as.sir()` compares MICs literally; these rows have a note starting with or containing `[MIC notation]` (#331)
+  * EUCAST's off-scale S breakpoint of 0.001 mg/L is now stored as the lowest MIC level of this package (0.0001 mg/L), with a note `[Off-scale breakpoint]` (#331)
+  * EUCAST's topical screening cut-off values now have the site `"Topical, Screen"` instead of `"Topical"`
+  * Removed 13,764 EUCAST blocking rows without effect on `as.sir()` (#326)
+  * *Bacteroides* breakpoints now also apply to zone diameters of *Parabacteroides* and *Phocaeicola* (#329)
+  * EUCAST antifungal breakpoints for 2018 to 2026 are now taken from the EUCAST antifungal breakpoint tables v9.0 to v12.1, and a version applies to every guideline year until a later version replaces it, e.g., v10.0 to EUCAST 2020 to 2023; the non-species related breakpoints of v9.0 to v11.0 for *Aspergillus* now apply to that genus only, while those for *Candida* remain the last resort for all organisms
+  * *Staphylococcus saccharolyticus* no longer falls back to the EUCAST breakpoints for *Staphylococcus* or coagulase-negative staphylococci, as EUCAST excludes it from that table: it now has the breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and no breakpoints from EUCAST 2022 on
 * `italicise_taxonomy()`
   * Epithets are only italicised after a genus, so words such as "coli" stay upright, as do serovars and "subsp."
   * Fixed punctuation being italicised
@@ -51,11 +81,9 @@ This version fixes a critical bug in WISCA that underestimated all coverages sin
   * Enterobacterales: susceptibility to cefadroxil or cefalexin now only infers cefazolin I in *E. coli* and *Klebsiella* spp. (except *K. aerogenes*), the organisms for which EUCAST gives cefazolin breakpoints (v12 to v16), instead of in all Enterobacterales
   * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*, and apply the rule inferring azithromycin and clarithromycin from erythromycin only to *C. jejuni* and *C. coli* instead of all *Campylobacter* spp.
   * The warning on values not overwritten now only appears if a value would have changed, and in every call, also in repeated calls from the same function such as in `lapply()`
-* `clinical_breakpoints` data set
-  * EUCAST antifungal breakpoints for 2018 to 2026 are now taken from the EUCAST antifungal breakpoint tables v9.0 to v12.1, and a version applies to every guideline year until a later version replaces it, e.g., v10.0 to EUCAST 2020 to 2023; the non-species related breakpoints of v9.0 to v11.0 for *Aspergillus* now apply to that genus only, while those for *Candida* remain the last resort for all organisms
-  * *Staphylococcus saccharolyticus* no longer falls back to the EUCAST breakpoints for *Staphylococcus* or coagulase-negative staphylococci, as EUCAST excludes it from that table: it now has the breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and no breakpoints from EUCAST 2022 on
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
+* *Morganella* now uses the breakpoints of Enterobacterales or Morganellaceae, not of *M. morganii* (#330)
 
 ### Other
 * The `first_isolate()` documentation now explains first isolates per additional variable (#345)
