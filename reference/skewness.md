@@ -45,5 +45,5 @@ skewness(x, na.rm = FALSE)
 
 ``` r
 skewness(runif(1000))
-#> [1] -0.04597954
+#> [1] -0.05147539
 ```

@@ -7,7 +7,7 @@
 - Generates **antibiograms** - WISCA for empiric coverage estimates, or
   traditional/syndromic for AMR surveillance
 - Provides the **full microbiological taxonomy** of ~103 000 distinct
-  species and extensive info of ~630 antimicrobial drugs
+  species and extensive info of ~640 antimicrobial drugs
 - Applies **CLSI 2011-2026** and **EUCAST 2011-2026** clinical and
   veterinary breakpoints, and ECOFFs, for MIC and disk zone
   interpretation
@@ -50,7 +50,7 @@ in scientific research.
 
 After installing this package, R knows [**~103 000 distinct microbial
 species**](https://amr-for-r.org/reference/microorganisms.md) (updated
-October 2026) and all [**~630 antimicrobial and antiviral
+October 2026) and all [**~640 antimicrobial and antiviral
 drugs**](https://amr-for-r.org/reference/antimicrobials.md) by name and
 code (including ATC, EARS-Net, ASIARS-Net, PubChem, LOINC and SNOMED
 CT), and knows all about valid SIR and MIC values. The integral clinical

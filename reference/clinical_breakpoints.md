@@ -25,8 +25,8 @@ clinical_breakpoints
 
 ## Format
 
-A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 63
-350 observations and 15 variables:
+A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 49
+298 observations and 15 variables:
 
 - `guideline`  
   Name of the guideline
@@ -44,7 +44,8 @@ A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 63
 
 - `site`  
   Body site for which the breakpoint must be applied, e.g. "Oral" or
-  "Respiratory"
+  "Respiratory". Screening tests have the site "Screen", and EUCAST's
+  topical screening cut-off values have "Topical, Screen"
 
 - `mo`  
   Microbial ID, see
@@ -54,11 +55,11 @@ A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 63
   Taxonomic rank index of `mo`, used to choose the most specific
   breakpoint (the lowest index): 1 for subspecies and infraspecies, 2
   for species, 2.5 for species groups (e.g., *Streptococcus* group A), 3
-  for genus, 4 for family, 5 for order, 6 for other groups (e.g.,
-  Gram-negative or anaerobic bacteria), and 7 for non-species related
-  (PK-PD) breakpoints. Blocking rows (see *Details*) have the rank index
-  of their organism + 0.1, e.g., 2.6 for a species group, so that a
-  breakpoint for the same organism always takes precedence.
+  for genus, 4 for family, 5 for order, 5.5 for anaerobic bacteria, 6
+  for other groups (e.g., Gram-negative bacteria), and 7 for non-species
+  related (PK-PD) breakpoints. Blocking rows (see *Details*) have the
+  rank index of their organism + 0.1, e.g., 2.6 for a species group, so
+  that a breakpoint for the same organism always takes precedence.
 
 - `ab`  
   Antimicrobial code as used by this package, EARS-Net and WHONET, see
@@ -72,9 +73,10 @@ A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 63
 
 - `breakpoint_S`  
   Lowest MIC value or highest number of millimetres that leads to "S",
-  is `NA` for blocking rows (see *Details*). EUCAST's off-scale MIC
-  breakpoint of 0.001 mg/L, which indicates that there is no S category,
-  is stored as 0.0001 to keep all isolates out of "S".
+  is `NA` for blocking rows (see *Details*). EUCAST MIC breakpoints are
+  stored as the common MIC values of the dilutions that EUCAST means,
+  e.g., 0.064 for 0.06 mg/L, and EUCAST's off-scale breakpoint of 0.001
+  mg/L as the lowest MIC level of this package (see *Details*).
 
 - `breakpoint_R`  
   Highest MIC value or lowest number of millimetres that leads to "R",
@@ -113,8 +115,8 @@ to interpret raw data using a specific breakpoint type, e.g.
 ### Blocking Rows
 
 Where EUCAST lists an organism but gives no breakpoint for it (e.g.
-"IE", "-", "Note", breakpoints in brackets, an organism excluded with
-"except", or no S category for a zone diameter),
+"IE", "-", "Note", an organism excluded with "except", or no S category
+for a zone diameter),
 [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) must not fall
 back to the breakpoint of a broader taxon, such as the breakpoint for
 *Vibrio* spp. where EUCAST gives "IE" for *V. fluvialis*. Such cases are
@@ -122,9 +124,41 @@ included as "blocking rows": rows in which `breakpoint_S` and
 `breakpoint_R` are both `NA` and the `note` starts with
 `"[No breakpoint]"` followed by the reason.
 [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) returns `NA` for
-these. This currently applies to 17 549 rows. Remove them with
+these. This currently applies to 2 860 rows. Remove them with
 `subset(clinical_breakpoints, !is.na(breakpoint_S))` if only actual
 breakpoints are needed.
+
+**EUCAST's breakpoints in brackets** are not in this data set. EUCAST
+bases these on ECOFFs, and states that reporting S or I should be
+avoided. [`as.sir()`](https://amr-for-r.org/reference/as.sir.md)
+therefore treats them as absent, and can use PK/PD breakpoints or, for
+unknown UTI status, UTI breakpoints instead. All bracketed values are
+kept in the [raw import of the EUCAST
+tables](https://github.com/msberends/AMR/blob/main/data-raw/breakpoints_eucast_raw.csv)
+(column `is_bracketed`).
+
+### EUCAST MIC Notation
+
+EUCAST shortens the twofold MIC dilutions below 0.25 mg/L in its tables,
+e.g., 0.06 mg/L for the dilution 0.0625 mg/L, as explained in the Notes
+of the EUCAST Clinical Breakpoint Tables. A breakpoint printed as 0.06
+mg/L is thus higher than 0.06 mg/L. This data set holds each dilution
+that EUCAST means as its common MIC value, i.e., 0.125, 0.064, 0.032,
+0.016, 0.008, 0.004 and 0.002 mg/L. The exact dilutions, e.g., 0.0625
+mg/L, are also valid MIC values (see
+[`as.mic()`](https://amr-for-r.org/reference/as.mic.md)), but the common
+value is at least as high as every notation of its dilution, e.g., 0.06,
+0.0625 and 0.064 mg/L, so that
+[`as.sir()`](https://amr-for-r.org/reference/as.sir.md) can compare MICs
+literally, whichever notation a laboratory reports. Of EUCAST's
+notations, only 0.06 and 0.03 mg/L are therefore stored differently, as
+0.064 and 0.032 mg/L. The `note` of these rows starts with or contains
+`"[MIC notation]"`. EUCAST's off-scale breakpoint S \<= 0.001 mg/L,
+which categorises wild-type isolates as "Susceptible, increased
+exposure" (I), is stored as the lowest MIC level of this package, 0.0001
+mg/L, with the note `"[Off-scale breakpoint]"`. The values as printed by
+EUCAST are kept in the [raw import of the EUCAST
+tables](https://github.com/msberends/AMR/blob/main/data-raw/breakpoints_eucast_raw.csv).
 
 Where another guideline has no S category for a zone diameter, such as
 CLSI for fluconazole in *C. glabrata* (SDD and R only), only
@@ -203,20 +237,20 @@ repository](https://github.com/msberends/AMR/tree/main/data-raw/datasets).
 
 ``` r
 clinical_breakpoints
-#> # A tibble: 63,350 × 15
-#>    guideline   type  host  method site  mo            rank_index ab   ref_tbl   
-#>    <chr>       <chr> <chr> <chr>  <chr> <mo>               <dbl> <ab> <chr>     
-#>  1 EUCAST 2026 human human DISK   NA    B_ACHRMB_XYLS        2.1 FDC  A.xylosox…
-#>  2 EUCAST 2026 human human MIC    NA    B_ACHRMB_XYLS        2.1 FDC  A.xylosox…
-#>  3 EUCAST 2026 human human DISK   NA    B_ACHRMB_XYLS        2   MEM  A.xylosox…
-#>  4 EUCAST 2026 human human MIC    NA    B_ACHRMB_XYLS        2   MEM  A.xylosox…
-#>  5 EUCAST 2026 human human DISK   NA    B_ACHRMB_XYLS        2   SXT  A.xylosox…
-#>  6 EUCAST 2026 human human MIC    NA    B_ACHRMB_XYLS        2   SXT  A.xylosox…
-#>  7 EUCAST 2026 human human DISK   NA    B_ACHRMB_XYLS        2   TZP  A.xylosox…
-#>  8 EUCAST 2026 human human MIC    NA    B_ACHRMB_XYLS        2   TZP  A.xylosox…
-#>  9 EUCAST 2026 human human DISK   NA    B_ACNTB              3.1 AMC  Acinetoba…
-#> 10 EUCAST 2026 human human MIC    NA    B_ACNTB              3.1 AMC  Acinetoba…
-#> # ℹ 63,340 more rows
+#> # A tibble: 49,298 × 15
+#>    guideline   type  host  method site    mo            rank_index ab   ref_tbl 
+#>    <chr>       <chr> <chr> <chr>  <chr>   <mo>               <dbl> <ab> <chr>   
+#>  1 EUCAST 2026 human human DISK   NA      B_ACHRMB_XYLS          2 MEM  A.xylos…
+#>  2 EUCAST 2026 human human MIC    NA      B_ACHRMB_XYLS          2 MEM  A.xylos…
+#>  3 EUCAST 2026 human human DISK   NA      B_ACHRMB_XYLS          2 SXT  A.xylos…
+#>  4 EUCAST 2026 human human MIC    NA      B_ACHRMB_XYLS          2 SXT  A.xylos…
+#>  5 EUCAST 2026 human human DISK   NA      B_ACHRMB_XYLS          2 TZP  A.xylos…
+#>  6 EUCAST 2026 human human MIC    NA      B_ACHRMB_XYLS          2 TZP  A.xylos…
+#>  7 EUCAST 2026 human human DISK   Infect… B_ACNTB                3 AMK  Acineto…
+#>  8 EUCAST 2026 human human MIC    Infect… B_ACNTB                3 AMK  Acineto…
+#>  9 EUCAST 2026 human human DISK   NA      B_ACNTB                3 CIP  Acineto…
+#> 10 EUCAST 2026 human human MIC    NA      B_ACNTB                3 CIP  Acineto…
+#> # ℹ 49,288 more rows
 #> # ℹ 6 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
 #> #   uti <lgl>, is_SDD <lgl>, note <chr>
 ```

@@ -131,12 +131,13 @@ All 43 antimicrobial selectors are supported for use in the rules:
 - [`aminoglycosides()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
   amikacin, amikacin/fosfomycin, apramycin, arbekacin, astromicin,
-  bekanamycin, dibekacin, framycetin, gentamicin, gentamicin-high,
-  habekacin, hygromycin, isepamicin, kanamycin, kanamycin-high,
-  kanamycin/cephalexin, kasugamycin, micronomicin, neomycin, netilmicin,
-  pentisomicin, plazomicin, propikacin, ribostamycin, sisomicin,
-  streptoduocin, streptomycin, streptomycin-high, tobramycin, and
-  tobramycin-high
+  bekanamycin, dibekacin, framycetin, gentamicin, gentamicin screening
+  test, gentamicin-high, habekacin, hygromycin, isepamicin, kanamycin,
+  kanamycin-high, kanamycin/cephalexin, kasugamycin, micronomicin,
+  neomycin, neomycin screening test, netilmicin, pentisomicin,
+  plazomicin, propikacin, ribostamycin, sisomicin, streptoduocin,
+  streptomycin, streptomycin screening test, streptomycin-high,
+  tobramycin, tobramycin screening test, and tobramycin-high
 
 - [`aminopenicillins()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
@@ -292,19 +293,20 @@ All 43 antimicrobial selectors are supported for use in the rules:
 
 - [`fluoroquinolones()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
-  besifloxacin, ciprofloxacin, ciprofloxacin/metronidazole,
-  ciprofloxacin/ornidazole, ciprofloxacin/tinidazole, clinafloxacin,
-  danofloxacin, delafloxacin, difloxacin, enoxacin, enrofloxacin,
-  finafloxacin, fleroxacin, garenoxacin, gatifloxacin, gemifloxacin,
-  grepafloxacin, lascufloxacin, levofloxacin, levofloxacin/ornidazole,
+  besifloxacin, ciprofloxacin, ciprofloxacin screening test,
+  ciprofloxacin/metronidazole, ciprofloxacin/ornidazole,
+  ciprofloxacin/tinidazole, clinafloxacin, danofloxacin, delafloxacin,
+  difloxacin, enoxacin, enrofloxacin, finafloxacin, fleroxacin,
+  garenoxacin, gatifloxacin, gemifloxacin, grepafloxacin, lascufloxacin,
+  levofloxacin, levofloxacin screening test, levofloxacin/ornidazole,
   levonadifloxacin, lomefloxacin, marbofloxacin, metioxate, miloxacin,
   moxifloxacin, nadifloxacin, nemonoxacin, nifuroquine, nitroxoline,
   norfloxacin, norfloxacin screening test, norfloxacin/metronidazole,
-  norfloxacin/tinidazole, ofloxacin, ofloxacin/ornidazole, orbifloxacin,
-  pazufloxacin, pefloxacin, pefloxacin screening test, pradofloxacin,
-  premafloxacin, prulifloxacin, rufloxacin, sarafloxacin, sitafloxacin,
-  sparfloxacin, temafloxacin, tilbroquinol, tioxacin, tosufloxacin, and
-  trovafloxacin
+  norfloxacin/tinidazole, ofloxacin, ofloxacin screening test,
+  ofloxacin/ornidazole, orbifloxacin, pazufloxacin, pefloxacin,
+  pefloxacin screening test, pradofloxacin, premafloxacin,
+  prulifloxacin, rufloxacin, sarafloxacin, sitafloxacin, sparfloxacin,
+  temafloxacin, tilbroquinol, tioxacin, tosufloxacin, and trovafloxacin
 
 - [`glycopeptides()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
@@ -334,11 +336,11 @@ All 43 antimicrobial selectors are supported for use in the rules:
   can select:  
   acetylmidecamycin, acetylspiramycin, azithromycin, clarithromycin,
   clindamycin inducible screening test, dirithromycin, erythromycin,
-  flurithromycin, gamithromycin, josamycin, kitasamycin, meleumycin,
-  midecamycin, miocamycin, nafithromycin, oleandomycin, pirlimycin,
-  primycin, rokitamycin, roxithromycin, solithromycin, spiramycin,
-  telithromycin, tildipirosin, tilmicosin, troleandomycin,
-  tulathromycin, tylosin, and tylvalosin
+  erythromycin screening test, flurithromycin, gamithromycin, josamycin,
+  kitasamycin, meleumycin, midecamycin, miocamycin, nafithromycin,
+  oleandomycin, pirlimycin, primycin, rokitamycin, roxithromycin,
+  solithromycin, spiramycin, telithromycin, tildipirosin, tilmicosin,
+  troleandomycin, tulathromycin, tylosin, and tylvalosin
 
 - [`monobactams()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
@@ -381,7 +383,8 @@ All 43 antimicrobial selectors are supported for use in the rules:
 
 - [`phenicols()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
-  chloramphenicol, florfenicol, and thiamphenicol
+  chloramphenicol, chloramphenicol screening test, florfenicol, and
+  thiamphenicol
 
 - [`phosphonics()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
@@ -389,25 +392,28 @@ All 43 antimicrobial selectors are supported for use in the rules:
 
 - [`polymyxins()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
-  colistin, polymyxin B, and polymyxin B/polysorbate 80
+  colistin, colistin screening test, polymyxin B, and polymyxin
+  B/polysorbate 80
 
 - [`quinolones()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  
-  besifloxacin, cinoxacin, ciprofloxacin, ciprofloxacin/metronidazole,
-  ciprofloxacin/ornidazole, ciprofloxacin/tinidazole, clinafloxacin,
-  danofloxacin, delafloxacin, difloxacin, enoxacin, enrofloxacin,
-  finafloxacin, fleroxacin, flumequine, garenoxacin, gatifloxacin,
-  gemifloxacin, grepafloxacin, lascufloxacin, levofloxacin,
+  besifloxacin, cinoxacin, ciprofloxacin, ciprofloxacin screening test,
+  ciprofloxacin/metronidazole, ciprofloxacin/ornidazole,
+  ciprofloxacin/tinidazole, clinafloxacin, danofloxacin, delafloxacin,
+  difloxacin, enoxacin, enrofloxacin, finafloxacin, fleroxacin,
+  flumequine, garenoxacin, gatifloxacin, gemifloxacin, grepafloxacin,
+  lascufloxacin, levofloxacin, levofloxacin screening test,
   levofloxacin/ornidazole, levonadifloxacin, lomefloxacin,
   marbofloxacin, metioxate, miloxacin, moxifloxacin, nadifloxacin,
   nalidixic acid, nalidixic acid screening test, nemonoxacin,
   nifuroquine, nitroxoline, norfloxacin, norfloxacin screening test,
   norfloxacin/metronidazole, norfloxacin/tinidazole, ofloxacin,
-  ofloxacin/ornidazole, orbifloxacin, oxolinic acid, ozenoxacin,
-  pazufloxacin, pefloxacin, pefloxacin screening test, pipemidic acid,
-  piromidic acid, pradofloxacin, premafloxacin, prulifloxacin,
-  rosoxacin, rufloxacin, sarafloxacin, sitafloxacin, sparfloxacin,
-  temafloxacin, tilbroquinol, tioxacin, tosufloxacin, and trovafloxacin
+  ofloxacin screening test, ofloxacin/ornidazole, orbifloxacin, oxolinic
+  acid, ozenoxacin, pazufloxacin, pefloxacin, pefloxacin screening test,
+  pipemidic acid, piromidic acid, pradofloxacin, premafloxacin,
+  prulifloxacin, rosoxacin, rufloxacin, sarafloxacin, sitafloxacin,
+  sparfloxacin, temafloxacin, tilbroquinol, tioxacin, tosufloxacin, and
+  trovafloxacin
 
 - [`rifamycins()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
   can select:  

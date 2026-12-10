@@ -52,7 +52,7 @@ as.sir(
   reference_data = AMR::clinical_breakpoints,
   substitute_missing_r_breakpoint = getOption("AMR_substitute_missing_r_breakpoint",
     FALSE),
-  include_screening = getOption("AMR_include_screening", FALSE),
+  include_screening = getOption("AMR_include_screening", NULL),
   include_PKPD = getOption("AMR_include_PKPD", TRUE),
   breakpoint_type = getOption("AMR_breakpoint_type", "human"),
   host = NULL,
@@ -60,6 +60,7 @@ as.sir(
   verbose = FALSE,
   info = interactive(),
   conserve_capped_values = NULL,
+  site = NULL,
   ...
 )
 
@@ -75,13 +76,14 @@ as.sir(
   reference_data = AMR::clinical_breakpoints,
   substitute_missing_r_breakpoint = getOption("AMR_substitute_missing_r_breakpoint",
     FALSE),
-  include_screening = getOption("AMR_include_screening", FALSE),
+  include_screening = getOption("AMR_include_screening", NULL),
   include_PKPD = getOption("AMR_include_PKPD", TRUE),
   breakpoint_type = getOption("AMR_breakpoint_type", "human"),
   host = NULL,
   language = get_AMR_locale(),
   verbose = FALSE,
   info = interactive(),
+  site = NULL,
   ...
 )
 
@@ -98,7 +100,7 @@ as.sir(
   reference_data = AMR::clinical_breakpoints,
   substitute_missing_r_breakpoint = getOption("AMR_substitute_missing_r_breakpoint",
     FALSE),
-  include_screening = getOption("AMR_include_screening", FALSE),
+  include_screening = getOption("AMR_include_screening", NULL),
   include_PKPD = getOption("AMR_include_PKPD", TRUE),
   breakpoint_type = getOption("AMR_breakpoint_type", "human"),
   host = NULL,
@@ -106,7 +108,8 @@ as.sir(
   verbose = FALSE,
   info = interactive(),
   parallel = FALSE,
-  conserve_capped_values = NULL
+  conserve_capped_values = NULL,
+  site = NULL
 )
 
 sir_interpretation_history(clean = FALSE)
@@ -311,9 +314,14 @@ sir_interpretation_history(clean = FALSE)
 - include_screening:
 
   A [logical](https://rdrr.io/r/base/logical.html) to indicate that
-  clinical breakpoints for screening are allowed - the default is
-  `FALSE`. Can also be set with the package option
-  [`AMR_include_screening`](https://amr-for-r.org/reference/AMR-options.md).
+  clinical breakpoints for screening are allowed. At default (`NULL`,
+  can be set with the package option
+  [`AMR_include_screening`](https://amr-for-r.org/reference/AMR-options.md)),
+  these are only used for screening agents, e.g. `FOX-S`, but not for
+  regular agents, e.g. `FOX`. Use `TRUE` to also use them for regular
+  agents (with `FOX` then taking the breakpoints of `FOX-S`), and
+  `FALSE` to never use them, which gives `NA` with a note for a
+  screening agent.
 
 - include_PKPD:
 
@@ -364,6 +372,35 @@ sir_interpretation_history(clean = FALSE)
 - conserve_capped_values:
 
   Deprecated, use `capped_mic_handling` instead.
+
+- site:
+
+  The site or route that the isolate is interpreted for: a
+  [character](https://rdrr.io/r/base/character.html) vector or a column
+  name, in the fixed codes `"systemic"`, `"iv"`, `"meningitis"`,
+  `"endocarditis"`, `"pneumonia"`, `"mastitis"`, `"respiratory"`,
+  `"metritis"`, `"genital"`, `"intestinal"`, `"other"`,
+  `"non-meningitis"`, `"non-endocarditis"`, `"non-pneumonia"`,
+  `"extraintestinal"`, `"soft tissue"`, `"skin"`, `"wounds"`,
+  `"inhaled"`, `"oral"`, `"prophylaxis"`, `"uti"` and `"topical"`, which
+  can be combined with a comma, e.g. `"iv, meningitis"`. If `site` is
+  `NA` (default), any breakpoint matching all other criteria can apply,
+  taken from most to least systemic site in the order just given; a
+  breakpoint without a site takes the position of `"other"`, as both
+  mean any site that is not listed next to it. If `site` is set, a
+  breakpoint for a contradicting site is left out, e.g. `"meningitis"`
+  leaves out `Non-meningitis`, while a breakpoint without a site still
+  applies. `"other"` leaves out every breakpoint limited to an
+  indication, and prefers a breakpoint without a site. Related sites do
+  not contradict each other: `"pneumonia"` and `"respiratory"`,
+  `"metritis"` and `"genital"`, and `"soft tissue"`, `"skin"` and
+  `"wounds"`. The code `"mastitis"` includes `Mammary gland`, and
+  `"wounds"` includes `Abscesses`. The result is `NA` if only
+  contradicting sites are available, also when PK/PD breakpoints exist.
+  Of the screening breakpoints, a screening test for systemic use (site
+  `Screen`) precedes a topical screening cut-off value (site
+  `Topical, Screen`). All choices are noted in
+  `sir_interpretation_history()`.
 
 - col_mo:
 
@@ -783,18 +820,18 @@ x <- sir_interpretation_history(clean = TRUE)
 # most basic application:
 as.sir(df_wide)
 #>      microorganism amoxicillin cipro tobra genta ERY
-#> 1 Escherichia coli           S     I  <NA>  <NA>   R
+#> 1 Escherichia coli           S     R     S     S   R
 
 # return a 'logbook' about the results:
 sir_interpretation_history()
 #> # A tibble: 4 × 18
 #>   datetime            index method ab_given    mo_given   host_given input_given
 #>   <dttm>              <int> <chr>  <chr>       <chr>      <chr>      <chr>      
-#> 1 2026-12-10 10:14:46     1 MIC    amoxicillin Escherich… human      8          
-#> 2 2026-12-10 10:14:46     1 MIC    cipro       Escherich… human      0.256      
-#> 3 2026-12-10 10:14:46     1 DISK   tobra       Escherich… human      16         
-#> 4 2026-12-10 10:14:46     1 DISK   genta       Escherich… human      18         
-#> # ℹ 11 more variables: ab <ab>, mo <mo>, host <chr>, input <chr>,
+#> 1 2026-12-10 15:30:19     1 MIC    amoxicillin Escherich… human      8          
+#> 2 2026-12-10 15:30:19     1 MIC    cipro       Escherich… human      0.256      
+#> 3 2026-12-10 15:30:19     1 DISK   tobra       Escherich… human      16         
+#> 4 2026-12-10 15:30:19     1 DISK   genta       Escherich… human      18         
+#> # ℹ 11 more variables: ab <chr>, mo <mo>, host <chr>, input <chr>,
 #> #   outcome <sir>, notes <chr>, guideline <chr>, ref_table <chr>, uti <lgl>,
 #> #   breakpoint_S_R <chr>, site <chr>
 

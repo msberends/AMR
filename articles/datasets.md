@@ -91,7 +91,7 @@ First 6 rows when filtering on genus *Escherichia*:
 
 ## `antimicrobials`: Antibiotic and Antifungal Drugs
 
-A data set with 506 rows and 14 columns, containing the following column
+A data set with 519 rows and 14 columns, containing the following column
 names:  
 *ab*, *cid*, *name*, *group*, *atc*, *atc_group1*, *atc_group2*,
 *abbreviations*, *synonyms*, *oral_ddd*, *oral_units*, *iv_ddd*,
@@ -100,7 +100,7 @@ names:
 This data set is in R available as `antimicrobials`, after you load the
 `AMR` package.
 
-It was last updated on 9 November 2026 19:45:07 UTC. Find more info
+It was last updated on 10 December 2026 15:24:00 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/antimicrobials.html).
 
@@ -108,13 +108,13 @@ here](https://amr-for-r.org/reference/antimicrobials.html).
 
 - Download as [original R Data Structure (RDS)
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.rds)
-  (44 kB)  
+  (45 kB)  
 - Download as [tab-separated text
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.txt)
   (0.1 MB)  
 - Download as [Microsoft Excel
   workbook](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.xlsx)
-  (79 kB)  
+  (80 kB)  
 - Download as [Apache Feather
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.feather)
   (0.1 MB)  
@@ -147,7 +147,7 @@ as comma separated values.
 
 ## `clinical_breakpoints`: Interpretation from MIC values & disk diameters to SIR
 
-A data set with 63 350 rows and 15 columns, containing the following
+A data set with 49 298 rows and 15 columns, containing the following
 column names:  
 *guideline*, *type*, *host*, *method*, *site*, *mo*, *rank_index*, *ab*,
 *ref_tbl*, *disk_dose*, *breakpoint_S*, *breakpoint_R*, *uti*, *is_SDD*,
@@ -156,7 +156,7 @@ and *note*.
 This data set is in R available as `clinical_breakpoints`, after you
 load the `AMR` package.
 
-It was last updated on 9 December 2026 17:21:38 UTC. Find more info
+It was last updated on 10 December 2026 15:24:00 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/clinical_breakpoints.html).
 
@@ -164,36 +164,36 @@ here](https://amr-for-r.org/reference/clinical_breakpoints.html).
 
 - Download as [original R Data Structure (RDS)
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.rds)
-  (0.2 MB)  
+  (0.1 MB)  
 - Download as [tab-separated text
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.txt)
-  (11.3 MB)  
+  (8.2 MB)  
 - Download as [Microsoft Excel
   workbook](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.xlsx)
-  (4.5 MB)  
+  (3.5 MB)  
 - Download as [Apache Feather
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.feather)
-  (3.2 MB)  
+  (2.5 MB)  
 - Download as [Apache Parquet
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.parquet)
   (0.3 MB)  
 - Download as [IBM SPSS Statistics data
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.sav)
-  (28.1 MB)  
+  (21.2 MB)  
 - Download as [Stata DTA
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/clinical_breakpoints.dta)
-  (20.6 MB)
+  (16.1 MB)
 
 **Example content**
 
 | guideline | type | host | method | mo_name | rank_index | ab_name | disk_dose | breakpoint_S | breakpoint_R | uti | is_SDD | note |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2.1 | Cefiderocol |  |  |  | FALSE | FALSE | \[No breakpoint\] EUCAST gives Note (see note) \| \[A\] The in vitro activity of cefiderocol against Achromobacter xylosoxidans is comparable to the activity of the agent against Enterobacterales and there is animal data to suggest efficacy. However, there is insufficient clinical data to determine a clinical breakpoint. Isolates with MIC values \<=0.5 mg/L (zone diameter \>=26 mm) are mostly devoid of resistance mechanisms and are likely to be a target for treatment with this agent. Isolates with MICs 1-2 mg/L have some acquired resistance mechanisms. Little clinical data exists regarding clinical outcome for these isolates, however, they may still be a target for treatment with this agent if there are limited treatment options. Isolates with MIC values \>2 mg/L (zone diameter \<22 mm) have acquired resistance mechanisms and are likely to be resistant to this agent. \| \[1\] Broth microdilution MIC determination must be performed in iron-depleted Mueller-Hinton broth and specific reading instructions must be followed. For testing conditions and reading instructions, see <https://www.eucast.org/eucastguidancedocuments/>. |
-| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2.1 | Cefiderocol |  |  |  | FALSE | FALSE | \[No breakpoint\] EUCAST gives Note (see note) \| \[2\] The in vitro activity of cefiderocol against Achromobacter xylosoxidans is comparable to the activity of the agent against Enterobacterales and there is animal data to suggest efficacy. However, there is insufficient clinical data to determine a clinical breakpoint. Isolates with MIC values \<=0.5 mg/L (zone diameter \>=26 mm) are mostly devoid of resistance mechanisms and are likely to be a target for treatment with this agent. Isolates with MICs 1-2 mg/L have some acquired resistance mechanisms. Little clinical data exists regarding clinical outcome for these isolates, however, they may still be a target for treatment with this agent if there are limited treatment options. Isolates with MIC values \>2 mg/L (zone diameter \<22 mm) have acquired resistance mechanisms and are likely to be resistant to this agent. \| \[1\] Broth microdilution MIC determination must be performed in iron-depleted Mueller-Hinton broth and specific reading instructions must be followed. For testing conditions and reading instructions, see <https://www.eucast.org/eucastguidancedocuments/>. |
-| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2.0 | Meropenem | 10 mcg | 26.000 | 20.000 | FALSE | FALSE |  |
-| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2.0 | Meropenem |  | 1.000 | 4.000 | FALSE | FALSE |  |
-| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2.0 | Trimethoprim/sulfamethoxazole | 1.25/23.75 mcg | 26.000 | 26.000 | FALSE | FALSE | \[A\] There may be growth within the inhibition zone. The density of growth may vary from a fine haze to substantial growth (see pictures below). If any zone edge can be seen, ignore growth within the inhibition zone and read the zone diameter. \| \[1\] Trimethoprim:sulfamethoxazole in the ratio 1:19. Breakpoints are expressed as the trimethoprim concentration. |
-| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2.0 | Trimethoprim/sulfamethoxazole |  | 0.125 | 0.125 | FALSE | FALSE | \[1\] Trimethoprim:sulfamethoxazole in the ratio 1:19. Breakpoints are expressed as the trimethoprim concentration. |
+| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2 | Meropenem | 10 mcg | 26.000 | 20.000 | FALSE | FALSE |  |
+| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2 | Meropenem |  | 1.000 | 4.000 | FALSE | FALSE |  |
+| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2 | Trimethoprim/sulfamethoxazole | 1.25/23.75 mcg | 26.000 | 26.000 | FALSE | FALSE | \[A\] There may be growth within the inhibition zone. The density of growth may vary from a fine haze to substantial growth (see pictures below). If any zone edge can be seen, ignore growth within the inhibition zone and read the zone diameter. \| \[1\] Trimethoprim:sulfamethoxazole in the ratio 1:19. Breakpoints are expressed as the trimethoprim concentration. |
+| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2 | Trimethoprim/sulfamethoxazole |  | 0.125 | 0.125 | FALSE | FALSE | \[1\] Trimethoprim:sulfamethoxazole in the ratio 1:19. Breakpoints are expressed as the trimethoprim concentration. \| \[MIC notation\] EUCAST shortens twofold MIC dilutions below 0.25 mg/L in its tables, e.g., 0.0625 mg/L to 0.06 mg/L, so that a breakpoint printed as 0.06 mg/L is the dilution 0.0625 mg/L. Stored here as the common MIC value of that dilution in this package, which is at least as high as every notation of it: 0.125 mg/L as 0.125 mg/L |
+| EUCAST 2026 | human | human | DISK | Achromobacter xylosoxidans | 2 | Piperacillin/tazobactam | 30/6 mcg | 26.000 | 26.000 | FALSE | FALSE |  |
+| EUCAST 2026 | human | human | MIC | Achromobacter xylosoxidans | 2 | Piperacillin/tazobactam |  | 4.000 | 4.000 | FALSE | FALSE | \[1\] For susceptibility testing purposes, the concentration of tazobactam is fixed at 4 mg/L. |
 
 ------------------------------------------------------------------------
 
@@ -532,7 +532,7 @@ column names:
 This data set is in R available as `microorganisms.codes`, after you
 load the `AMR` package.
 
-It was last updated on 15 October 2026 19:08:04 UTC. Find more info
+It was last updated on 10 December 2026 15:24:00 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/microorganisms.codes.html).
 

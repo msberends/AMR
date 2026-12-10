@@ -45,7 +45,7 @@ kurtosis(x, na.rm = FALSE, excess = FALSE)
 
 ``` r
 kurtosis(rnorm(10000))
-#> [1] 3.016136
+#> [1] 2.988193
 kurtosis(rnorm(10000), excess = TRUE)
-#> [1] 0.07348485
+#> [1] 0.03458868
 ```

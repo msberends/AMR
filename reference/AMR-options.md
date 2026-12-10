@@ -107,7 +107,8 @@ the `AMR` package. Set them using the
   A [logical](https://rdrr.io/r/base/logical.html) to use in
   [`as.sir()`](https://amr-for-r.org/reference/as.sir.md), to indicate
   that clinical breakpoints for screening are allowed - the default is
-  `FALSE`.
+  `NULL`, using these for screening agents only, such as `FOX-S`. See
+  [`as.sir()`](https://amr-for-r.org/reference/as.sir.md).
 
 - `AMR_interpretive_rules`  
   A [character](https://rdrr.io/r/base/character.html) to set the

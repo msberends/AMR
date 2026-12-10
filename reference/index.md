@@ -406,7 +406,7 @@ formats](https://amr-for-r.org/articles/datasets.md).
 
 ### Antimicrobials
 
-[Data Sets with 626 Antimicrobial Drugs](https://amr-for-r.org/reference/antimicrobials.md)
+[Data Sets with 639 Antimicrobial Drugs](https://amr-for-r.org/reference/antimicrobials.md)
 :   [`antimicrobials`](https://amr-for-r.org/reference/antimicrobials.md)
     [`antibiotics`](https://amr-for-r.org/reference/antimicrobials.md)
     [`antivirals`](https://amr-for-r.org/reference/antimicrobials.md)
