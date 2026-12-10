@@ -619,9 +619,10 @@ test_that("clinical_breakpoints: screening tests are under screening agents (#32
   expect_true(all(c("GEH", "STH") %in% AMR::antimicrobials$ab))
   # topical cut-off values
   # (mupirocin also has actual breakpoints for nasal decolonisation, #329)
-  topical <- cb[cb$site %in% "Topical" & !as.character(cb$ab) %in% "MUP", , drop = FALSE]
+  expect_true(all(as.character(cb$ab[cb$site %in% "Topical"]) %in% "MUP"))
+  topical <- cb[cb$site %in% "Topical, Screen", , drop = FALSE]
+  expect_true(nrow(topical) > 0)
   expect_true(all(grepl("-S$", as.character(topical$ab))))
-  expect_false(any(cb$site %in% "Topical, Screen"))
   # explicit lists: moved
   human <- cb$type == "human"
   expect_false(any(human & cb$guideline %like% "EUCAST" & year %in% 2012:2018 & ab == "FOX" & cb$method == "MIC" & as.character(cb$mo) %in% c("B_STPHY_AURS", "B_STPHY_LGDN")))
@@ -735,21 +736,29 @@ test_that("clinical_breakpoints: no EUCAST breakpoints in brackets (#327)", {
   expect_true(amk$uti)
 })
 
-test_that("clinical_breakpoints: EUCAST MIC breakpoints are stored as published (#331)", {
+test_that("clinical_breakpoints: EUCAST MIC breakpoints are the dilutions EUCAST means (#331)", {
   skip_on_cran()
   cb <- as.data.frame(clinical_breakpoints, stringsAsFactors = FALSE)
-  cb <- cb[cb$type == "human" & cb$method == "MIC" & cb$guideline %like% "EUCAST" & cb$ref_tbl %like% "file: ", , drop = FALSE]
+  cb <- cb[cb$method == "MIC" & cb$guideline %like% "EUCAST", , drop = FALSE]
   expect_true(nrow(cb) > 0)
-  # these notations do not occur in the EUCAST Clinical Breakpoint Tables
-  published_as <- c("0.032" = 0.032, "0.064" = 0.064, "0.0001" = 0.0001)
-  for (value in names(published_as)) {
-    wrong <- which(cb$breakpoint_S == published_as[value] | cb$breakpoint_R == published_as[value])
+  lowest_level <- as.double(as.mic(levels(as.mic(1))[1]))
+  # EUCAST's shortened notations and its off-scale value do not occur
+  for (value in c(0.06, 0.03, 0.001)) {
+    wrong <- which(cb$breakpoint_S == value | cb$breakpoint_R == value)
     expect_true(length(wrong) == 0, info = paste("EUCAST MIC breakpoint", value, "in", paste(unique(cb$guideline[wrong]), collapse = ", ")))
   }
-  # but those as published do, e.g., benzylpenicillin for group A streptococci in v16.1
-  expect_true(any(cb$breakpoint_S == 0.03, na.rm = TRUE))
-  expect_true(any(cb$breakpoint_S == 0.06, na.rm = TRUE))
-  expect_true(any(cb$breakpoint_S == 0.001, na.rm = TRUE))
+  # every value below 0.25 mg/L is a dilution level of this package, with a note
+  low <- (!is.na(cb$breakpoint_S) & cb$breakpoint_S < 0.25) | (!is.na(cb$breakpoint_R) & cb$breakpoint_R < 0.25)
+  expect_true(all(c(cb$breakpoint_S[low], cb$breakpoint_R[low]) %in% c(NA, 0.125, 0.064, 0.032, 0.016, 0.008, 0.004, 0.002, lowest_level, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512)))
+  in_notation <- cb$breakpoint_S %in% c(0.125, 0.064, 0.032, 0.016, 0.008, 0.004, 0.002) | cb$breakpoint_R %in% c(0.125, 0.064, 0.032, 0.016, 0.008, 0.004, 0.002)
+  expect_true(all(grepl("[MIC notation]", cb$note[in_notation], fixed = TRUE)))
+  off_scale <- cb$type != "ECOFF" & cb$breakpoint_S %in% lowest_level
+  expect_true(any(off_scale))
+  expect_true(all(grepl("[Off-scale breakpoint]", cb$note[off_scale], fixed = TRUE)))
+  # e.g., benzylpenicillin for group A streptococci in v16.1: printed as 0.03 mg/L
+  pen <- cb[cb$guideline == "EUCAST 2026" & cb$type == "human" & cb$ab == "PEN" & cb$mo == "B_STRPT_GRPA", , drop = FALSE]
+  expect_identical(unique(pen$breakpoint_S), 0.032)
+  expect_match(pen$note, "0.03 mg/L (i.e., 0.03125 mg/L) as 0.032 mg/L", fixed = TRUE)
 })
 
 test_that("clinical_breakpoints: consistent and unambiguous", {

@@ -672,7 +672,7 @@ test_that("as.sir() takes the site of a breakpoint into account", {
   expect_identical(sort(names(SIR_SITE_PATTERNS)), sort(SIR_SITE_ORDER))
   expect_identical(
     SIR_SITE_ORDER,
-    c("systemic", "iv", "meningitis", "endocarditis", "pneumonia", "mastitis", "respiratory", "metritis", "genital", "intestinal", "other", "non-meningitis", "non-endocarditis", "non-pneumonia", "extraintestinal", "soft tissue", "skin", "wounds", "inhaled", "oral", "prophylaxis", "uti", "topical", "screen")
+    c("systemic", "iv", "meningitis", "endocarditis", "pneumonia", "mastitis", "respiratory", "metritis", "genital", "intestinal", "other", "non-meningitis", "non-endocarditis", "non-pneumonia", "extraintestinal", "soft tissue", "skin", "wounds", "inhaled", "oral", "prophylaxis", "uti", "screen", "topical")
   )
 
   # the fixed codes, all other values give an error
@@ -787,27 +787,38 @@ test_that("as.sir() takes the site of a breakpoint into account", {
   expect_identical(as.character(out$PEN), c("I", "I"))
 })
 
-test_that("MIC breakpoints are compared as dilutions, not as their notation (#331)", {
+test_that("MIC breakpoints are compared literally, as the dilutions EUCAST means (#331)", {
   skip_on_cran()
   sir <- function(x, mo, ab, guideline = "EUCAST 2026") {
     as.character(suppressMessages(suppressWarnings(as.sir(as.mic(x), mo = mo, ab = ab, guideline = guideline, info = FALSE))))
   }
-  # the published value is the stored value
-  pen <- subset(clinical_breakpoints, guideline == "EUCAST 2026" & type == "human" & method == "MIC" & ab == "PEN" & mo == "B_STRPT_GRPA")
-  expect_identical(unique(pen$breakpoint_S), 0.03)
-  # all notations of this dilution are S, the next dilution is not
-  expect_identical(sir(c(0.03, 0.031, 0.03125, 0.032), "Streptococcus pyogenes", "PEN"), rep("S", 4))
+  # EUCAST prints 0.03 mg/L, which is the dilution 0.03125 mg/L, i.e., 0.032 in this package
+  expect_identical(sir(c(0.03, 0.032), "Streptococcus pyogenes", "PEN"), rep("S", 2))
   expect_identical(sir(0.064, "Streptococcus pyogenes", "PEN"), "R")
-  # the same for an R breakpoint, in the notation of the guideline and of the laboratory
-  expect_identical(mic_dilution_level(c(0.03, 0.032, 0.06, 0.064, 0.12, 0.125, 0.19, 3)), c(0.032, 0.032, 0.064, 0.064, 0.125, 0.125, 0.19, 3))
-  # the off-scale S breakpoint is stored as published, and never leads to S
+  # the off-scale S breakpoint never leads to S
   cip <- subset(clinical_breakpoints, guideline == "EUCAST 2026" & type == "human" & method == "MIC" & ab == "CIP" & mo == "B_PSDMN" & is.na(site))
-  expect_identical(unique(cip$breakpoint_S), 0.001)
+  expect_identical(unique(cip$breakpoint_S), as.double(as.mic(levels(as.mic(1))[1])))
   expect_identical(sir(c(0.0005, 0.001, 0.25), "Pseudomonas aeruginosa", "CIP"), c("I", "I", "I"))
-  # the log shows the published breakpoint
+  # the log shows the stored breakpoint
   sir_interpretation_history(clean = TRUE)
   sir(0.032, "Streptococcus pyogenes", "PEN")
-  expect_identical(sir_interpretation_history(clean = TRUE)$breakpoint_S_R, "0.03-0.03")
+  expect_identical(sir_interpretation_history(clean = TRUE)$breakpoint_S_R, "0.032-0.032")
+})
+
+test_that("Screening agents in as.sir() and its log (#328)", {
+  skip_on_cran()
+  # the log shows the agent that holds the breakpoint
+  sir_interpretation_history(clean = TRUE)
+  out <- suppressMessages(as.sir(as.disk(20), mo = "S. aureus", ab = "FOX", guideline = "EUCAST 2026", include_screening = TRUE, info = FALSE))
+  expect_false(is.na(out))
+  sir_history <- sir_interpretation_history(clean = TRUE)
+  expect_identical(sir_history$ab_given, "FOX")
+  expect_identical(as.character(sir_history$ab), "FOX-S")
+  # a screening test for systemic use precedes the topical screening cut-off value
+  suppressMessages(as.sir(as.disk(15), ab = "NOR-S", mo = "B_STRPT_ABCG", guideline = "EUCAST 2025", include_screening = TRUE, info = FALSE))
+  expect_identical(sir_interpretation_history(clean = TRUE)$site, "Screen")
+  suppressMessages(as.sir(as.disk(15), ab = "NOR-S", mo = "B_STRPT_ABCG", guideline = "EUCAST 2025", site = "topical", info = FALSE))
+  expect_identical(sir_interpretation_history(clean = TRUE)$site, "Topical, Screen")
 })
 
 test_that("Morganella is interpreted as reported, not as M. morganii (#330)", {

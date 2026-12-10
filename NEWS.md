@@ -35,11 +35,14 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 
 ### Changed
 * SIR interpretation (`as.sir()`)
-  * MIC breakpoints are compared as dilutions, e.g., 0.032 equals 0.03 mg/L (#331)
+  * `sir_interpretation_history()` now shows the agent that holds the breakpoint used, e.g., `FOX-S` when `FOX` is interpreted with `include_screening = TRUE`
+  * A screening test for systemic use now precedes a topical screening cut-off value of the same agent, e.g., for norfloxacin in streptococci
   * Fixed an error for a `uti` vector mixing `NA` with `TRUE` or `FALSE`
 * `clinical_breakpoints` data set
-  * EUCAST MIC breakpoints are stored exactly as published, e.g., 0.03 instead of 0.032 (#331)
-  * Removed 12,243 EUCAST blocking rows without effect on `as.sir()` (#326)
+  * EUCAST MIC breakpoints are now stored as the common MIC values of the dilutions EUCAST means, following its note on MIC notation, e.g., 0.064 for 0.06 mg/L, so that `as.sir()` compares MICs literally; these rows have a note starting with or containing `[MIC notation]` (#331)
+  * EUCAST's off-scale S breakpoint of 0.001 mg/L is now stored as the lowest MIC level of this package (0.0001 mg/L), with a note `[Off-scale breakpoint]` (#331)
+  * EUCAST's topical screening cut-off values now have the site `"Topical, Screen"` instead of `"Topical"`
+  * Removed 13,764 EUCAST blocking rows without effect on `as.sir()` (#326)
   * *Bacteroides* breakpoints now also apply to zone diameters of *Parabacteroides* and *Phocaeicola* (#329)
   * EUCAST antifungal breakpoints for 2018 to 2026 are now taken from the EUCAST antifungal breakpoint tables v9.0 to v12.1, and a version applies to every guideline year until a later version replaces it, e.g., v10.0 to EUCAST 2020 to 2023; the non-species related breakpoints of v9.0 to v11.0 for *Aspergillus* now apply to that genus only, while those for *Candida* remain the last resort for all organisms
   * *Staphylococcus saccharolyticus* no longer falls back to the EUCAST breakpoints for *Staphylococcus* or coagulase-negative staphylococci, as EUCAST excludes it from that table: it now has the breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and no breakpoints from EUCAST 2022 on

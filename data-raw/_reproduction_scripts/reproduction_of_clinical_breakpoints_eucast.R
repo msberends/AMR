@@ -2387,9 +2387,8 @@ breakpoints_eucast <- breakpoints_eucast |>
     ab = as.ab(ab_input),
     # every screening test is stored under its screening agent (e.g. FOX-S), so that it can never be taken for a breakpoint of the regular agent (#328)
     is_screening_row = !is.na(site) & grepl("Screen", site, fixed = TRUE),
-    ab = as.ab(if_else(is_screening_row, paste0(as.character(ab), "-S"), as.character(ab))),
-    # the agent now holds the screening meaning; the topical cut-off values remain distinguishable from systemic screening tests by their site
-    site = if_else(site %in% "Topical, Screen", "Topical", site)
+    # the topical cut-off values keep site "Topical, Screen", so that as.sir() takes a screening test for systemic use ("Screen") first
+    ab = as.ab(if_else(is_screening_row, paste0(as.character(ab), "-S"), as.character(ab)))
   ) |>
   select(-is_screening_row)
 if (any(!is.na(breakpoints_eucast$ab_input) & grepl("Screen", breakpoints_eucast$site, fixed = TRUE) & is.na(breakpoints_eucast$ab))) {
@@ -2675,13 +2674,13 @@ for (r in seq_len(nrow(oxa_mic))) {
 # 6. mupirocin for nasal decolonisation; both notations of the zone diameters occur
 mupirocin_rule <- "Breakpoints for nasal de[a-z]+[^(]*S \u2264([0-9]+), R >([0-9]+) mg/L \\((?:disk diffusion with mupirocin 200 .?g disk )?S \u2265([0-9]+), R <([0-9]+) mm"
 mupirocin_rows <- breakpoints_eucast |>
-  filter(ab == "MUP-S", site %in% "Topical", grepl("Breakpoints for nasal de", squish(note), fixed = TRUE))
+  filter(ab == "MUP-S", site %in% "Topical, Screen", grepl("Breakpoints for nasal de", squish(note), fixed = TRUE))
 for (r in seq_len(nrow(mupirocin_rows))) {
   m <- regmatches(squish(mupirocin_rows$note[r]), regexec(mupirocin_rule, squish(mupirocin_rows$note[r])))[[1]]
   if (length(m) != 5) stop("unexpected wording of the mupirocin breakpoints in the note of ", mupirocin_rows$guideline[r], ": ", substr(mupirocin_rows$note[r], 1, 300))
   values <- if (mupirocin_rows$method[r] == "MIC") m[2:3] else m[4:5]
   derived_rows[[length(derived_rows) + 1]] <- mupirocin_rows[r, ] |>
-    mutate(ab = as.ab("MUP"), breakpoint_S = values[1], breakpoint_R = values[2])
+    mutate(ab = as.ab("MUP"), site = "Topical", breakpoint_S = values[1], breakpoint_R = values[2])
 }
 # 7. meropenem for N. meningitidis
 meropenem_rule <- "The meningitis breakpoint can be used to categorise meropenem for other serious infections"
@@ -2878,6 +2877,71 @@ if (nrow(pkpd) > 0 && !is.null(parse_log$no_breakpoints_determined)) {
 is_unexpected_bp <- function(x) {
   !is.na(x) & x %unlike_case% "^[0-9.]+$"
 }
+# EUCAST MIC notation ----
+# EUCAST, Clinical Breakpoint Tables, sheet "Notes" (e.g., note 18 in v16.1): "By international convention, MIC dilution series are based on twofold dilutions up and down from 1 mg/L. At dilutions below 0.25 mg/L, this leads to concentrations with multiple decimal places. To avoid having to use these in tables and documents, EUCAST has decided to use the following format": 0.125, 0.06, 0.03, 0.016, 0.008, 0.004 and 0.002 mg/L. A breakpoint printed as 0.06 mg/L thus means the dilution 0.0625 mg/L, which is higher than 0.06. clinical_breakpoints holds the dilution EUCAST means as its common MIC value in this package (COMMON_MIC_VALUES), e.g., 0.064 for 0.06. The exact dilutions, e.g., 0.0625, are also valid MIC levels, but the common value is at least as high as every notation of its dilution that laboratories report (0.06, 0.0625 and 0.064), so that as.sir() can compare MICs literally (#331). This is why 0.06 and 0.03, which EUCAST rounds down, change, while 0.125, 0.016, 0.008, 0.004 and 0.002 already are these common values. The WHONET-based rows (before 2019) mostly hold these values already.
+# Notes, note 13 (v16.1): "An MIC breakpoint of S <= 0.001 mg/L is an arbitrary, "off scale" breakpoint (...) which categorises wild-type organisms (...) as "Susceptible, increased exposure" (I)". clinical_breakpoints holds this as the lowest MIC level of this package.
+EUCAST_MIC_NOTATION <- data.frame(
+  published = c(0.125, 0.06, 0.03, 0.016, 0.008, 0.004, 0.002, 0.001),
+  dilution = c("0.125", "0.0625", "0.03125", "0.015625", "0.0078125", "0.00390625", "0.001953125", NA),
+  stored = c(0.125, 0.064, 0.032, 0.016, 0.008, 0.004, 0.002, as.double(as.mic(levels(as.mic(1))[1]))),
+  stringsAsFactors = FALSE
+)
+eucast_mic_to_package_levels <- function(clinical_breakpoints) {
+  lowest_level <- EUCAST_MIC_NOTATION$stored[EUCAST_MIC_NOTATION$published == 0.001]
+  dilutions <- EUCAST_MIC_NOTATION$published[EUCAST_MIC_NOTATION$published != 0.001]
+  is_eucast_mic <- clinical_breakpoints$guideline %like% "EUCAST" & clinical_breakpoints$method == "MIC"
+  # the stored levels, of the WHONET-based rows, are also given as published, e.g., 0.064 as 0.06
+  published_of <- function(x) {
+    out <- x
+    i <- match(x, EUCAST_MIC_NOTATION$stored[EUCAST_MIC_NOTATION$published != 0.001])
+    out[!is.na(i)] <- EUCAST_MIC_NOTATION$published[i[!is.na(i)]]
+    out
+  }
+  S <- published_of(clinical_breakpoints$breakpoint_S)
+  R <- published_of(clinical_breakpoints$breakpoint_R)
+  # any other value below 0.25 mg/L is unknown, apart from the lowest MIC level of a WHONET-based row
+  unknown <- is_eucast_mic & ((!is.na(S) & S < 0.25 & !S %in% c(dilutions, if_else(clinical_breakpoints$type == "ECOFF", NA_real_, 0.001), lowest_level)) |
+    (!is.na(R) & R < 0.25 & !R %in% dilutions))
+  if (any(unknown)) {
+    stop("unknown EUCAST MIC notation(s): ", toString(unique(c(S[unknown], R[unknown]))))
+  }
+  # ECOFFs have no off-scale value; WHONET-based rows may already hold the lowest MIC level
+  off_scale <- is_eucast_mic & clinical_breakpoints$type != "ECOFF" & S %in% c(0.001, lowest_level)
+  in_notation <- is_eucast_mic & (S %in% dilutions | R %in% dilutions)
+  notation_note <- vapply(which(in_notation), function(i) {
+    values <- unique(c(S[i], R[i]))
+    values <- EUCAST_MIC_NOTATION[match(values[values %in% dilutions], EUCAST_MIC_NOTATION$published), , drop = FALSE]
+    paste0(
+      "[MIC notation] EUCAST shortens twofold MIC dilutions below 0.25 mg/L in its tables, e.g., 0.0625 mg/L to 0.06 mg/L, so that a breakpoint printed as 0.06 mg/L is the dilution 0.0625 mg/L. ",
+      "Stored here as the common MIC value of that dilution in this package, which is at least as high as every notation of it: ",
+      paste0(
+        format(values$published, scientific = FALSE, drop0trailing = TRUE, trim = TRUE), " mg/L",
+        if_else(values$dilution == format(values$published, scientific = FALSE, drop0trailing = TRUE, trim = TRUE), "", paste0(" (i.e., ", values$dilution, " mg/L)")),
+        " as ", format(values$stored, scientific = FALSE, drop0trailing = TRUE, trim = TRUE), " mg/L",
+        collapse = ", "
+      )
+    )
+  }, character(1))
+  off_scale_note <- paste0(
+    "[Off-scale breakpoint] EUCAST gives S <= 0.001 mg/L, an arbitrary off-scale breakpoint which categorises wild-type isolates as \"Susceptible, increased exposure\" (I), so that S is never reported. ",
+    "Stored here as S <= ", format(lowest_level, scientific = FALSE, drop0trailing = TRUE), " mg/L, the lowest MIC level of this package"
+  )
+  add_note <- function(note, extra) ifelse(is.na(note) | note == "", extra, paste(note, extra, sep = " | "))
+  clinical_breakpoints$note[which(in_notation)] <- add_note(clinical_breakpoints$note[which(in_notation)], notation_note)
+  clinical_breakpoints$note[which(off_scale)] <- add_note(clinical_breakpoints$note[which(off_scale)], off_scale_note)
+  to_level <- function(x, published) {
+    i <- match(x, published)
+    x[is_eucast_mic & !is.na(i)] <- EUCAST_MIC_NOTATION$stored[match(published, EUCAST_MIC_NOTATION$published)][i[is_eucast_mic & !is.na(i)]]
+    x
+  }
+  # the off-scale value is only an S breakpoint
+  clinical_breakpoints$breakpoint_S <- to_level(clinical_breakpoints$breakpoint_S, dilutions)
+  clinical_breakpoints$breakpoint_S[which(off_scale)] <- lowest_level
+  clinical_breakpoints$breakpoint_R <- to_level(clinical_breakpoints$breakpoint_R, dilutions)
+  message("NOTE: ", sum(in_notation), " EUCAST MIC row(s) noted for EUCAST's MIC notation, and ", sum(off_scale), " off-scale S breakpoint(s) set to ", lowest_level, " mg/L")
+  clinical_breakpoints
+}
+
 non_numeric_bp <- breakpoints_eucast |>
   filter(is_unexpected_bp(breakpoint_S) | is_unexpected_bp(breakpoint_R))
 if (nrow(non_numeric_bp) > 0) {
@@ -2895,11 +2959,12 @@ breakpoints_eucast <- breakpoints_eucast |>
     uti = !is.na(site) & site %like% "(UTI|urinary|urine)",
     is_SDD = FALSE # EUCAST has no "susceptible, dose dependent" category (CLSI-only concept)
   ) |>
-  # MIC breakpoints are stored exactly as EUCAST publishes them, e.g. 0.03 and not 0.032, including the off-scale S <= 0.001 mg/L (#331). as.sir() takes care of different notations of the same dilution, see AMR:::mic_dilution_level(). A value that is not close to any dilution level stops the script.
+  # MIC breakpoints are still as EUCAST publishes them, e.g. 0.03, as in data-raw/breakpoints_eucast_raw.csv. eucast_mic_to_package_levels() turns them into the dilutions EUCAST means, after merging with the WHONET-based rows (#331). A value that is not a published dilution stops the script.
   mutate(across(c(breakpoint_S, breakpoint_R), function(x) {
     if (!all(method %in% c("MIC", "DISK"))) stop("unexpected method")
     is_mic <- method == "MIC" & !is.na(x)
-    off_level <- !AMR:::mic_dilution_level(x[is_mic]) %in% AMR:::COMMON_MIC_VALUES
+    # a few values are already the common MIC values, e.g., 0.032 in the Notes, which eucast_mic_to_package_levels() also takes care of
+    off_level <- !(x[is_mic] %in% c(EUCAST_MIC_NOTATION$published, EUCAST_MIC_NOTATION$stored) | (x[is_mic] >= 0.25 & x[is_mic] %in% AMR:::COMMON_MIC_VALUES))
     if (any(off_level)) {
       stop("MIC breakpoint(s) not on a dilution level: ", paste(unique(x[is_mic][off_level]), collapse = ", "))
     }

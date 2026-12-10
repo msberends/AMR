@@ -5,19 +5,19 @@
 \alias{clinical_breakpoints}
 \title{Data Set with Clinical Breakpoints for SIR Interpretation}
 \format{
-A \link[tibble:tibble]{tibble} with 48 764 observations and 15 variables:
+A \link[tibble:tibble]{tibble} with 49 298 observations and 15 variables:
 \itemize{
 \item \code{guideline}\cr Name of the guideline
 \item \code{type}\cr Breakpoint type, either \code{"ECOFF"}, \code{"animal"}, or \code{"human"}
 \item \code{host}\cr Host of infectious agent. This is mostly useful for veterinary breakpoints and is either \code{"ECOFF"}, \code{"aquatic"}, \code{"cats"}, \code{"cattle"}, \code{"dogs"}, \code{"horse"}, \code{"human"}, \code{"poultry"}, or \code{"swine"}
 \item \code{method}\cr Testing method, either \code{"DISK"} or \code{"MIC"}
-\item \code{site}\cr Body site for which the breakpoint must be applied, e.g. "Oral" or "Respiratory"
+\item \code{site}\cr Body site for which the breakpoint must be applied, e.g. "Oral" or "Respiratory". Screening tests have the site "Screen", and EUCAST's topical screening cut-off values have "Topical, Screen"
 \item \code{mo}\cr Microbial ID, see \code{\link[=as.mo]{as.mo()}}
 \item \code{rank_index}\cr Taxonomic rank index of \code{mo}, used to choose the most specific breakpoint (the lowest index): 1 for subspecies and infraspecies, 2 for species, 2.5 for species groups (e.g., \emph{Streptococcus} group A), 3 for genus, 4 for family, 5 for order, 5.5 for anaerobic bacteria, 6 for other groups (e.g., Gram-negative bacteria), and 7 for non-species related (PK-PD) breakpoints. Blocking rows (see \emph{Details}) have the rank index of their organism + 0.1, e.g., 2.6 for a species group, so that a breakpoint for the same organism always takes precedence.
 \item \code{ab}\cr Antimicrobial code as used by this package, EARS-Net and WHONET, see \code{\link[=as.ab]{as.ab()}}
 \item \code{ref_tbl}\cr Info about where the guideline rule can be found
 \item \code{disk_dose}\cr Dose of the used disk diffusion method
-\item \code{breakpoint_S}\cr Lowest MIC value or highest number of millimetres that leads to "S", is \code{NA} for blocking rows (see \emph{Details}). EUCAST's off-scale MIC breakpoint of 0.001 mg/L, which indicates that there is no S category, is stored as 0.0001 to keep all isolates out of "S".
+\item \code{breakpoint_S}\cr Lowest MIC value or highest number of millimetres that leads to "S", is \code{NA} for blocking rows (see \emph{Details}). EUCAST MIC breakpoints are stored as the common MIC values of the dilutions that EUCAST means, e.g., 0.064 for 0.06 mg/L, and EUCAST's off-scale breakpoint of 0.001 mg/L as the lowest MIC level of this package (see \emph{Details}).
 \item \code{breakpoint_R}\cr Highest MIC value or lowest number of millimetres that leads to "R", can be \code{NA}
 \item \code{uti}\cr A \link{logical} value (\code{TRUE}/\code{FALSE}) to indicate whether the rule applies to a urinary tract infection (UTI)
 \item \code{is_SDD}\cr A \link{logical} value (\code{TRUE}/\code{FALSE}) to indicate whether the intermediate range between "S" and "R" should be interpreted as "SDD", instead of "I". This currently applies to 72 breakpoints.
@@ -49,9 +49,14 @@ The default is \code{"human"}, which can also be set with the package option \co
 
 \subsection{Blocking Rows}{
 
-Where EUCAST lists an organism but gives no breakpoint for it (e.g. "IE", "-", "Note", an organism excluded with "except", or no S category for a zone diameter), \code{\link[=as.sir]{as.sir()}} must not fall back to the breakpoint of a broader taxon, such as the breakpoint for \emph{Vibrio} spp. where EUCAST gives "IE" for \emph{V. fluvialis}. Such cases are included as "blocking rows": rows in which \code{breakpoint_S} and \code{breakpoint_R} are both \code{NA} and the \code{note} starts with \code{"[No breakpoint]"} followed by the reason. \code{\link[=as.sir]{as.sir()}} returns \code{NA} for these. This currently applies to 2 398 rows. Remove them with \code{subset(clinical_breakpoints, !is.na(breakpoint_S))} if only actual breakpoints are needed.
+Where EUCAST lists an organism but gives no breakpoint for it (e.g. "IE", "-", "Note", an organism excluded with "except", or no S category for a zone diameter), \code{\link[=as.sir]{as.sir()}} must not fall back to the breakpoint of a broader taxon, such as the breakpoint for \emph{Vibrio} spp. where EUCAST gives "IE" for \emph{V. fluvialis}. Such cases are included as "blocking rows": rows in which \code{breakpoint_S} and \code{breakpoint_R} are both \code{NA} and the \code{note} starts with \code{"[No breakpoint]"} followed by the reason. \code{\link[=as.sir]{as.sir()}} returns \code{NA} for these. This currently applies to 2 860 rows. Remove them with \code{subset(clinical_breakpoints, !is.na(breakpoint_S))} if only actual breakpoints are needed.
 
 \strong{EUCAST's breakpoints in brackets} are not in this data set. EUCAST bases these on ECOFFs, and states that reporting S or I should be avoided. \code{\link[=as.sir]{as.sir()}} therefore treats them as absent, and can use PK/PD breakpoints or, for unknown UTI status, UTI breakpoints instead. All bracketed values are kept in the \href{https://github.com/msberends/AMR/blob/main/data-raw/breakpoints_eucast_raw.csv}{raw import of the EUCAST tables} (column \code{is_bracketed}).
+}
+
+\subsection{EUCAST MIC Notation}{
+
+EUCAST shortens the twofold MIC dilutions below 0.25 mg/L in its tables, e.g., 0.06 mg/L for the dilution 0.0625 mg/L, as explained in the Notes of the EUCAST Clinical Breakpoint Tables. A breakpoint printed as 0.06 mg/L is thus higher than 0.06 mg/L. This data set holds each dilution that EUCAST means as its common MIC value, i.e., 0.125, 0.064, 0.032, 0.016, 0.008, 0.004 and 0.002 mg/L. The exact dilutions, e.g., 0.0625 mg/L, are also valid MIC values (see \code{\link[=as.mic]{as.mic()}}), but the common value is at least as high as every notation of its dilution, e.g., 0.06, 0.0625 and 0.064 mg/L, so that \code{\link[=as.sir]{as.sir()}} can compare MICs literally, whichever notation a laboratory reports. Of EUCAST's notations, only 0.06 and 0.03 mg/L are therefore stored differently, as 0.064 and 0.032 mg/L. The \code{note} of these rows starts with or contains \code{"[MIC notation]"}. EUCAST's off-scale breakpoint S <= 0.001 mg/L, which categorises wild-type isolates as "Susceptible, increased exposure" (I), is stored as the lowest MIC level of this package, 0.0001 mg/L, with the note \code{"[Off-scale breakpoint]"}. The values as printed by EUCAST are kept in the \href{https://github.com/msberends/AMR/blob/main/data-raw/breakpoints_eucast_raw.csv}{raw import of the EUCAST tables}.
 
 Where another guideline has no S category for a zone diameter, such as CLSI for fluconazole in \emph{C. glabrata} (SDD and R only), only \code{breakpoint_R} is given, and the \code{note} starts with \code{"[No S category]"}. \code{\link[=as.sir]{as.sir()}} then returns R where applicable, and \code{NA} otherwise.
 }

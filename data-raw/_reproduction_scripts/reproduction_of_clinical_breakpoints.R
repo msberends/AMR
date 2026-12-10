@@ -44,9 +44,9 @@ if (!interactive()) {
 
 # READ DATA ----
 
-# files are retrieved from https://github.com/AClark-WHONET/AMRIE
+# files are retrieved from https://github.com/WHONET-Development/AMRIE/tree/main/AMRIE.Library/Resources
 
-github_repo <- "https://raw.github.com/AClark-WHONET/AMRIE/main/Interpretation%20Engine/Resources"
+github_repo <- "https://raw.githubusercontent.com/WHONET-Development/AMRIE/main/AMRIE.Library/Resources"
 file_organisms <- file.path(github_repo, "Organisms.txt")
 file_breakpoints <- file.path(github_repo, "Breakpoints.txt")
 file_antibiotics <- file.path(github_repo, "Antibiotics.txt")
@@ -730,6 +730,8 @@ breakpoints_new <- breakpoints_new |>
   arrange(desc(guideline), mo, ab, type, host, method)
 
 clinical_breakpoints <- merge_eucast_breakpoints(breakpoints_new, breakpoints_eucast, eucast_coverage)
+# EUCAST MIC breakpoints as the dilutions EUCAST means, e.g., 0.064 for 0.06, with a note (#331), see reproduction_of_clinical_breakpoints_eucast.R
+clinical_breakpoints <- eucast_mic_to_package_levels(clinical_breakpoints)
 
 # Screening tests ----
 # Every explicit screening test is stored under its screening agent, so that it can never be taken for a breakpoint of the regular agent (#328). The EUCAST rows from its own tables already are, see reproduction_of_clinical_breakpoints_eucast.R. This takes care of the WHONET-based rows, as decided in #328:
@@ -754,6 +756,8 @@ if (any(!clinical_breakpoints$ab %in% AMR::antimicrobials$ab)) {
   stop("agent(s) missing from the antimicrobials data set: ", toString(unique(clinical_breakpoints$ab[!clinical_breakpoints$ab %in% AMR::antimicrobials$ab])))
 }
 clinical_breakpoints$ab <- as.ab(clinical_breakpoints$ab)
+# a topical value of a screening agent is a topical screening cut-off value, which as.sir() takes after a screening test for systemic use
+clinical_breakpoints$site[grepl("-S$", as.character(clinical_breakpoints$ab)) & clinical_breakpoints$site %in% "Topical"] <- "Topical, Screen"
 
 # Blocking rows ----
 # A blocking row of EUCAST only stays if it has an effect: as.sir() must give another result without it (#326). This uses as.sir() itself, so that it follows the same fallback path. The most specific rows are compared first, so that of two blocking rows on one path, the row that is needed stays. The build stops if this leaves any row without an effect.
