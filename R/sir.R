@@ -1705,7 +1705,7 @@ as_sir_method <- function(method_short,
     ab_stored[ab_stored == "GEH"] <- "GEN-S"
     ab_stored[ab_stored == "STH"] <- "STR1-S"
     from <- c(ab_requested, ab_requested)
-    to <- c(ab_stored, if (isTRUE(include_screening)) ifelse(endsWith(ab_stored, "-S"), ab_stored, paste0(ab_stored, "-S")) else ab_stored)
+    to <- c(ab_stored, if (isTRUE(include_screening)) ifelse(grepl("-S$", ab_stored), ab_stored, paste0(ab_stored, "-S")) else ab_stored)
     unique(data.frame(from = from, to = to, stringsAsFactors = FALSE))
   }
   ab_coerced_lookup <- ab_lookup(ab_coerced)

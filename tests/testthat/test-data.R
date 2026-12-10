@@ -652,7 +652,7 @@ test_that("clinical_breakpoints: every blocking row of EUCAST has an effect (#32
   for (k in unique(key[is_blocking & cb$guideline == latest])) {
     group <- cb[key == k, , drop = FALSE]
     for (i in which(is.na(group$breakpoint_S) & is.na(group$breakpoint_R))) {
-      expect_true(blocking_row_is_needed(i, group), info = paste(k, group$mo[i], group$site[i]))
+      expect_true(AMR:::blocking_row_is_needed(i, group), info = paste(k, group$mo[i], group$site[i]))
     }
   }
   # the definition itself, on a constructed set of rows
@@ -665,8 +665,8 @@ test_that("clinical_breakpoints: every blocking row of EUCAST has an effect (#32
   blocker$breakpoint_S <- NA_real_
   blocker$breakpoint_R <- NA_real_
   group <- rbind(rows, blocker)
-  expect_true(blocking_row_is_needed(2, group))
-  expect_false(blocking_row_is_needed(1, blocker))
+  expect_true(AMR:::blocking_row_is_needed(2, group))
+  expect_false(AMR:::blocking_row_is_needed(1, blocker))
 })
 
 test_that("clinical_breakpoints: EUCAST breakpoints of Vibrio are for the species that EUCAST states", {
