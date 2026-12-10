@@ -1,4 +1,4 @@
-# AMR 3.1.0.9036
+# AMR 3.1.0.9043
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
@@ -15,6 +15,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 * `mo_shortname()` now returns e.g. `"S. Group B"` for *Salmonella* groups instead of `"GBS"`, and abbreviates *Streptococcus* groups E, I, J and L (#341)
 * Added *Salmonella* serovars Choleraesuis, Enteritidis and Panama, of which the former species names are now synonyms (#343)
 * `mdro()` now applies the EUCAST rule for *Salmonella* Typhi (#341)
+* The EUCAST 2026 breakpoint rules of `interpretive_rules()` are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the `clinical_breakpoints` data set follow, so the default of `version_breakpoints` is now `16.1` and `version_breakpoints = 16.0` is no longer accepted
 
 ### New
 * **Site of infection**
@@ -40,6 +41,8 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
   * EUCAST MIC breakpoints are stored exactly as published, e.g., 0.03 instead of 0.032 (#331)
   * Removed 12,243 EUCAST blocking rows without effect on `as.sir()` (#326)
   * *Bacteroides* breakpoints now also apply to zone diameters of *Parabacteroides* and *Phocaeicola* (#329)
+  * EUCAST antifungal breakpoints for 2018 to 2026 are now taken from the EUCAST antifungal breakpoint tables v9.0 to v12.1, and a version applies to every guideline year until a later version replaces it, e.g., v10.0 to EUCAST 2020 to 2023; the non-species related breakpoints of v9.0 to v11.0 for *Aspergillus* now apply to that genus only, while those for *Candida* remain the last resort for all organisms
+  * *Staphylococcus saccharolyticus* no longer falls back to the EUCAST breakpoints for *Staphylococcus* or coagulase-negative staphylococci, as EUCAST excludes it from that table: it now has the breakpoints for Gram-positive anaerobes in EUCAST 2019 to 2021, and no breakpoints from EUCAST 2022 on
 * `italicise_taxonomy()`
   * Epithets are only italicised after a genus, so words such as "coli" stay upright, as do serovars and "subsp."
   * Fixed punctuation being italicised
@@ -63,6 +66,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
   * Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the fungal genus *Bulgaria* (#343)
 * `intrinsic_resistant` data set
   * Added 62 bug-drug combinations for species groups and complexes, e.g., the *Enterobacter cloacae* complex (#338)
+  * Added the expected resistant phenotypes of the new *Salmonella* serovars Choleraesuis, Enteritidis and Panama, which were already present for their former species names (#343)
 * Interpretive rules (`interpretive_rules()`, `eucast_rules()`)
   * Staphylococci: cefoxitin rules no longer apply to the species screened with oxacillin (*S. pseudintermedius*, *S. schleiferi*, *S. coagulans*, and *S. intermedius* since v14)
   * Staphylococci: v10 and v11 now use `FOX-S` and have oxacillin screening rules
@@ -70,8 +74,10 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
   * Streptococci of groups A, B, C and G: benzylpenicillin no longer infers ceftazidime and other cephalosporins that EUCAST does not infer
   * *S. pneumoniae*: a positive oxacillin screen now infers resistance to phenoxymethylpenicillin only, not benzylpenicillin
   * *S. pneumoniae*: added oxacillin screening rules to v10 and v11, and ceftobiprole to v12 to v16
-  * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*
-  * The warning on values not overwritten now only appears if a value would have changed
+  * Staphylococci: the breakpoint rules no longer apply to *S. saccharolyticus*, as EUCAST excludes it from the Staphylococcus table
+  * Enterobacterales: susceptibility to cefadroxil or cefalexin now only infers cefazolin I in *E. coli* and *Klebsiella* spp. (except *K. aerogenes*), the organisms for which EUCAST gives cefazolin breakpoints (v12 to v16), instead of in all Enterobacterales
+  * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*, and apply the rule inferring azithromycin and clarithromycin from erythromycin only to *C. jejuni* and *C. coli* instead of all *Campylobacter* spp.
+  * The warning on values not overwritten now only appears if a value would have changed, and in every call, also in repeated calls from the same function such as in `lapply()`
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
 * *Morganella* now uses the breakpoints of Enterobacterales or Morganellaceae, not of *M. morganii* (#330)

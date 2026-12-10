@@ -159,7 +159,7 @@ interpretive_rules <- function(x,
                                rules = getOption("AMR_interpretive_rules", default = c("breakpoints", "expected_phenotypes")),
                                guideline = getOption("AMR_guideline", "EUCAST"),
                                verbose = FALSE,
-                               version_breakpoints = 16.0,
+                               version_breakpoints = 16.1,
                                version_expected_phenotypes = 1.2,
                                version_expertrules = 3.3,
                                ampc_cephalosporin_resistance = NA,
@@ -1059,7 +1059,9 @@ interpretive_rules <- function(x,
     }
   }
 
-  if (isTRUE(overwrite_skipped) && message_not_thrown_before("edit_sir.warning_overwrite")) {
+  # (thrown once per call: not via message_not_thrown_before(), which would hide it in later calls from the same
+  # function, such as in lapply() or R CMD check)
+  if (isTRUE(overwrite_skipped)) {
     warning_("in {.help [{.fun interpretive_rules}](AMR::interpretive_rules)}: some columns had SIR values which were not overwritten, since {.code overwrite = FALSE}.")
   }
 

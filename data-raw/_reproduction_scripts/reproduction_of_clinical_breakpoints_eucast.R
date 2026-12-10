@@ -1502,7 +1502,11 @@ parse_workbook <- function(xlsx_path,
       {
         if (trimws(s) == "Topical agents") {
           parse_topical_sheet(xlsx_path, abbreviations = wb_notes$abbreviations)
-        } else if (trimws(s) %in% c("5. Yeast", "6. Aspergillus")) {
+        } else if (grepl("Antifungal", basename(xlsx_path), ignore.case = TRUE)) {
+          # all organism sheets of the antifungal (AFST) tables have the
+          # transposed layout, whatever their name: "Candida" and
+          # "Aspergillus" (v9.0), "5. Candida and Cryptococcus" (v10.0,
+          # v11.0), "5. Yeast" and "6. Aspergillus" (since v12.0)
           parse_yeast_sheet(xlsx_path, s, abbreviations = wb_notes$abbreviations)
         } else {
           parse_sheet(xlsx_path, s, abbreviations = wb_notes$abbreviations)
@@ -1627,6 +1631,91 @@ verify_raw_against_workbooks(breakpoints_eucast_raw)
 
 saveRDS(breakpoints_eucast_raw, "data-raw/breakpoints_eucast_raw.rds")
 write.csv(breakpoints_eucast_raw, "data-raw/breakpoints_eucast_raw.csv", row.names = FALSE, eol = "\n")
+
+# Antifungal tables carried forward ----
+# EUCAST does not publish a new antifungal (AFST) breakpoint table every
+# year: a version applies until a later version replaces it, e.g. v10.0
+# (valid from 2020-02-04) until v11.0 (valid from 2024-12-02). Each AFST
+# version is therefore copied to every following guideline year, up to the
+# latest year of the bacterial tables, until a later version takes over, so
+# that e.g. EUCAST 2021 to 2023 have the breakpoints of v10.0. Of several
+# versions valid from the same year, the latest applies to that year. The
+# saved raw data above keeps each workbook once; the copies get a note
+# stating the version they come from.
+afst_versions <- breakpoints_eucast_raw |>
+  filter(file_desc %like% "Antifungal") |>
+  distinct(version, guideline) |>
+  mutate(year = as.integer(sub("^EUCAST ", "", guideline))) |>
+  arrange(year, as.double(version)) |>
+  group_by(year) |>
+  slice_tail(n = 1) |>
+  ungroup()
+if (nrow(afst_versions) > 0) {
+  bacteria_years <- breakpoints_eucast_raw |>
+    filter(!file_desc %like% "Antifungal") |>
+    pull(guideline) |>
+    sub(pattern = "^EUCAST ", replacement = "") |>
+    as.integer()
+  afst_years <- tibble(year = seq(min(afst_versions$year), max(c(bacteria_years, afst_versions$year)))) |>
+    mutate(
+      version = afst_versions$version[findInterval(year, afst_versions$year)],
+      version_year = afst_versions$year[findInterval(year, afst_versions$year)]
+    )
+  message("NOTE: antifungal tables per guideline year: ", paste0(afst_years$year, " = v", afst_years$version, collapse = ", "))
+  afst_rows <- breakpoints_eucast_raw |>
+    filter(file_desc %like% "Antifungal") |>
+    inner_join(afst_years, by = "version", relationship = "many-to-many") |>
+    mutate(
+      carried = year != version_year,
+      guideline = paste("EUCAST", year),
+      scope_note = paste0(
+        "[Scope] From the EUCAST antifungal breakpoint table v", version, " (EUCAST ", version_year,
+        "), the latest version in ", year
+      ),
+      note = case_when(
+        !carried ~ note,
+        is.na(note) ~ scope_note,
+        TRUE ~ paste(scope_note, note, sep = " | ")
+      )
+    ) |>
+    select(-year, -version_year, -carried, -scope_note)
+  breakpoints_eucast_raw <- breakpoints_eucast_raw |>
+    filter(!file_desc %like% "Antifungal") |>
+    bind_rows(afst_rows)
+}
+
+# The antifungal tables v9.0-v11.0 have a column "Non-species related
+# breakpoints" next to the species, on the Candida sheet also as
+# "Non-species related breakpoints for Candida". Those for Candida are coded
+# as "UNKNOWN", like the PK-PD breakpoints of the bacterial tables and the
+# WHONET-based rows, so that as.sir() uses them as the last resort, also for
+# yeasts formerly in Candida that are now in other genera (e.g. Candida
+# lambica). Those for Aspergillus are coded as the genus Aspergillus, so that
+# they cannot conflict with those for Candida.
+afst_nonspecies <- breakpoints_eucast_raw$file_desc %like% "Antifungal" &
+  grepl("^Non-species related breakpoints", breakpoints_eucast_raw$mo)
+if (any(afst_nonspecies)) {
+  nonspecies_genus <- if_else(
+    grepl("^Non-species related breakpoints for [A-Z][a-z]+", breakpoints_eucast_raw$mo[afst_nonspecies]),
+    sub("^Non-species related breakpoints for ([A-Z][a-z]+).*$", "\\1", breakpoints_eucast_raw$mo[afst_nonspecies]),
+    regmatches(
+      breakpoints_eucast_raw$sheet[afst_nonspecies],
+      regexpr("(Candida|Aspergillus)", breakpoints_eucast_raw$sheet[afst_nonspecies])
+    )[seq_len(sum(afst_nonspecies))]
+  )
+  if (anyNA(nonspecies_genus) || length(nonspecies_genus) != sum(afst_nonspecies)) {
+    stop("could not determine the genus of non-species related antifungal breakpoints")
+  }
+  scope_note <- paste0("[Scope] EUCAST gives this as a non-species related breakpoint for ", nonspecies_genus)
+  breakpoints_eucast_raw$note[afst_nonspecies] <- if_else(
+    is.na(breakpoints_eucast_raw$note[afst_nonspecies]),
+    scope_note,
+    paste(scope_note, breakpoints_eucast_raw$note[afst_nonspecies], sep = " | ")
+  )
+  nonspecies_mo <- if_else(nonspecies_genus == "Candida", "PK-PD (non-species related) breakpoints", nonspecies_genus)
+  breakpoints_eucast_raw$mo[afst_nonspecies] <- nonspecies_mo
+  breakpoints_eucast_raw$table_organism[afst_nonspecies] <- nonspecies_mo
+}
 
 
 # Cleanup for `clinical_breakpoints` table ----
@@ -2367,7 +2456,7 @@ eucast_note_rules <- tibble::tribble(
   "EUCAST does not recommend systematic screening for BORSA", "none", NA, NA,
   "(For oral administration the breakpoints|Breakpoints for oral administration|Oral administration) (are|is) relevant for (uncomplicated )?urinary tract infections only", "none", NA, NA,
   "For staphylococci other than S\\. aureus, S\\. lugdunensis and S\\. saprophyticus, the cefoxitin MIC is a poorer predictor", "none", NA, NA,
-  "only a small number of cases involving these species", "none", NA, NA,
+  "only a small number of cases involv(ing|ed) these species", "none", NA, NA,
   "Isolates must not be reported susceptible before 24 h incubation", "none", NA, NA,
   "^(Positive|Negative) test:", "none", NA, NA, # see the derived screening breakpoints
   "^The isolate is high-level resistant to gentamicin and other aminoglycosides", "none", NA, NA,
@@ -2623,7 +2712,8 @@ for (g in unique(breakpoints_eucast$guideline[grepl(cons_rule, breakpoints_eucas
   if (length(m) != 3 || m[2] != m[3]) stop("unexpected cefoxitin rule for unidentified CoNS in ", g)
   own_rows <- unique(as.character(breakpoints_eucast$mo[breakpoints_eucast$guideline == g & breakpoints_eucast$ab == "FOX-S" &
     breakpoints_eucast$method == "DISK" & breakpoints_eucast$mo != "B_STPHY_CONS"]))
-  members <- setdiff(as.character(AMR::microorganisms.groups$mo[AMR::microorganisms.groups$mo_group == "B_STPHY_CONS"]), own_rows)
+  # (not S. saccharolyticus, to which the Staphylococcus table does not apply, see below)
+  members <- setdiff(as.character(AMR::microorganisms.groups$mo[AMR::microorganisms.groups$mo_group == "B_STPHY_CONS"]), c(own_rows, "B_STPHY_SCCH"))
   species_rows <- breakpoints_eucast[rep(rows, length(members)), ]
   species_rows$mo <- as.mo(members)
   breakpoints_eucast$breakpoint_S[rows] <- m[2]
@@ -2631,6 +2721,53 @@ for (g in unique(breakpoints_eucast$guideline[grepl(cons_rule, breakpoints_eucas
   breakpoints_eucast$note[rows] <- paste0("[Scope] EUCAST: '", m[1], "' | ", breakpoints_eucast$note[rows])
   breakpoints_eucast <- bind_rows(breakpoints_eucast, species_rows)
 }
+
+# Staphylococcus saccharolyticus ----
+# The general notes of the Staphylococcus table exclude S. saccharolyticus:
+# "S. saccharolyticus should be tested as a Gram-positive anaerobe" (v9.0,
+# v10.0), "For S. saccharolyticus, use methodology and breakpoints for
+# Gram-positive anaerobic bacteria" (v11.0, v12.0) and "For S.
+# saccharolyticus, use methodology for anaerobic bacteria and consult EUCAST
+# Guidance Document on how to interpret results when there are no
+# breakpoints" (since v13.1). The breakpoints of the Staphylococcus table, i.e.
+# of the genus and of coagulase-negative staphylococci, therefore do not apply
+# to it. Where the table for Gram-positive anaerobes gives breakpoints for the
+# group as a whole (B_ANAER-POS, v9.0-v11.0), these become the breakpoints of
+# S. saccharolyticus itself, since as.sir() applies B_ANAER-POS only to
+# organisms recorded as strict anaerobes, which S. saccharolyticus is not
+# (its oxygen tolerance is 'anaerobe/microaerophile'). From
+# v12.0 on, the table for anaerobic bacteria only has breakpoints for specific
+# genera and species. Every other agent and method of the Staphylococcus table
+# gets a blocking row for S. saccharolyticus, so that it falls back neither to
+# Staphylococcus nor to coagulase-negative staphylococci.
+for (f in breakpoint_files) {
+  if (!"Staphylococcus" %in% tidyxl::xlsx_sheet_names(f)) next
+  if (!any(grepl("saccharolyticus", tidyxl::xlsx_cells(f, sheets = "Staphylococcus")$character, fixed = TRUE))) {
+    stop("the Staphylococcus table in ", basename(f), " does not mention S. saccharolyticus, review its handling")
+  }
+}
+sacch_mo <- as.mo("B_STPHY_SCCH")
+sacch_reason <- "EUCAST: S. saccharolyticus is not covered by the Staphylococcus table and is to be tested with the methodology for anaerobic bacteria"
+breakpoints_eucast <- breakpoints_eucast |>
+  filter(!(mo == sacch_mo & sheet == "Staphylococcus"))
+sacch_anaerobes <- breakpoints_eucast |>
+  filter(mo == "B_ANAER-POS", guideline %in% breakpoints_eucast$guideline[breakpoints_eucast$sheet == "Staphylococcus"]) |>
+  mutate(
+    mo = sacch_mo,
+    # (a blocking row must keep its reason first)
+    note = case_when(
+      is.na(note) ~ "[Scope] EUCAST gives this breakpoint for Gram-positive anaerobes, which includes S. saccharolyticus",
+      is_blocker ~ paste(note, "[Scope] EUCAST gives this for Gram-positive anaerobes, which includes S. saccharolyticus", sep = " | "),
+      TRUE ~ paste("[Scope] EUCAST gives this breakpoint for Gram-positive anaerobes, which includes S. saccharolyticus", note, sep = " | ")
+    )
+  )
+sacch_blockers <- breakpoints_eucast |>
+  filter(sheet == "Staphylococcus") |>
+  distinct(guideline, type, host, ab, method, .keep_all = TRUE) |>
+  anti_join(sacch_anaerobes, by = c("guideline", "type", "host", "ab", "method")) |>
+  to_blocker(sacch_reason) |>
+  mutate(mo = sacch_mo, disk_dose = NA_character_, note = blocking_note(sacch_reason, NA_character_))
+breakpoints_eucast <- bind_rows(breakpoints_eucast, sacch_anaerobes, sacch_blockers)
 
 # Organism scope of each table ----
 # For every agent and method listed in a table, the organism of the table
@@ -2641,7 +2778,7 @@ for (g in unique(breakpoints_eucast$guideline[grepl(cons_rule, breakpoints_eucas
 # not fall back to a broader breakpoint. Not for the Topical agents sheet and
 # the PK-PD table.
 table_scope <- breakpoints_eucast |>
-  filter(sheet != "Topical agents", !grepl("^PK", sheet)) |>
+  filter(sheet != "Topical agents", !grepl("^PK", sheet), !grepl("^PK-PD", table_organism)) |>
   distinct(guideline, sheet, table_organism) |>
   mutate(table_mo = split_mo_list(resolve_other_x(strip_mo_exceptions_wholecell(table_organism), sheet), sheet_name = sheet)) |>
   tidyr::unnest(table_mo) |>
@@ -2783,7 +2920,7 @@ breakpoints_eucast <- breakpoints_eucast |>
 # The only exception is the non-species related PK-PD table, which is coded
 # as "UNKNOWN" on purpose (as.sir() uses it as the last resort).
 unresolved_mo <- breakpoints_eucast |>
-  filter(is.na(mo) | (mo == "UNKNOWN" & !grepl("^PK", sheet))) |>
+  filter(is.na(mo) | (mo == "UNKNOWN" & !grepl("^PK", sheet) & !grepl("^PK-PD", table_organism))) |>
   distinct(sheet, ref_tbl, ab, mo_text)
 unresolved_ab <- breakpoints_eucast |>
   filter(is.na(ab)) |>

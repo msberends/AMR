@@ -869,6 +869,11 @@ if (files_changed()) {
     }
     # Remove trailing punctuation (e.g., .,), etc.)
     urls <- stringr::str_replace(urls, "[\\.,;)]+$", "")
+    # Skip placeholder URLs in examples and argument descriptions, e.g. in amr_course()
+    urls <- urls[!grepl("github\\.com/(username|my_user_name)/", urls)]
+    if (length(urls) == 0) {
+      return(NULL)
+    }
     data.frame(
       URL = urls,
       Parent = gsub("^\\./", "", file_path),

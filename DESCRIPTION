@@ -1,6 +1,6 @@
 Package: AMR
-Version: 3.1.0.9036
-Date: 2026-12-08
+Version: 3.1.0.9043
+Date: 2026-12-10
 Title: Antimicrobial Resistance Data Analysis
 Description: Functions to simplify and standardise antimicrobial resistance (AMR)
   data analysis and to work with microbial and antimicrobial properties by
