@@ -376,31 +376,42 @@ sir_interpretation_history(clean = FALSE)
 - site:
 
   The site or route that the isolate is interpreted for: a
-  [character](https://rdrr.io/r/base/character.html) vector or a column
-  name, in the fixed codes `"systemic"`, `"iv"`, `"meningitis"`,
-  `"endocarditis"`, `"pneumonia"`, `"mastitis"`, `"respiratory"`,
-  `"metritis"`, `"genital"`, `"intestinal"`, `"other"`,
-  `"non-meningitis"`, `"non-endocarditis"`, `"non-pneumonia"`,
-  `"extraintestinal"`, `"soft tissue"`, `"skin"`, `"wounds"`,
-  `"inhaled"`, `"oral"`, `"prophylaxis"`, `"uti"` and `"topical"`, which
-  can be combined with a comma, e.g. `"iv, meningitis"`. If `site` is
-  `NA` (default), any breakpoint matching all other criteria can apply,
-  taken from most to least systemic site in the order just given; a
-  breakpoint without a site takes the position of `"other"`, as both
-  mean any site that is not listed next to it. If `site` is set, a
+  [character](https://rdrr.io/r/base/character.html) vector of length 1
+  or `length(x)` (one site per isolate), or a column name. It accepts
+  the codes `"systemic"`, `"iv"`, `"meningitis"`, `"endocarditis"`,
+  `"pneumonia"`, `"mastitis"`, `"respiratory"`, `"metritis"`,
+  `"genital"`, `"intestinal"`, `"other"`, `"non-meningitis"`,
+  `"non-endocarditis"`, `"non-pneumonia"`, `"extraintestinal"`,
+  `"soft tissue"`, `"skin"`, `"wounds"`, `"inhaled"`, `"oral"`,
+  `"prophylaxis"`, `"uti"`, `"topical"` and `"decolonisation"`, as well
+  as every site as used in the
+  [clinical_breakpoints](https://amr-for-r.org/reference/clinical_breakpoints.md)
+  data set, e.g. `"Intravenous"` or
+  `"Uncomplicated urinary tract infection"`, all case-insensitive. Sites
+  can be combined with a comma, e.g. `"iv, meningitis"`.
+  `"decolonisation"` (nasal decolonisation) implies `"topical"`. If
+  `site` is `NA` (default), any breakpoint matching all other criteria
+  can apply, taken from most to least systemic site in the order just
+  given; a breakpoint without a site takes the position of `"other"`, as
+  both mean any site that is not listed next to it. If `site` is set, a
   breakpoint for a contradicting site is left out, e.g. `"meningitis"`
   leaves out `Non-meningitis`, while a breakpoint without a site still
-  applies. `"other"` leaves out every breakpoint limited to an
-  indication, and prefers a breakpoint without a site. Related sites do
-  not contradict each other: `"pneumonia"` and `"respiratory"`,
+  applies (except for `"topical"`, see below). `"other"` leaves out
+  every breakpoint limited to an indication, and prefers a breakpoint
+  without a site. Of the breakpoints that fit, the one that holds most
+  of the sites set is preferred, e.g. `"topical, decolonisation"`
+  prefers `Topical, Nasal decolonisation` over `Topical`. Related sites
+  do not contradict each other: `"pneumonia"` and `"respiratory"`,
   `"metritis"` and `"genital"`, and `"soft tissue"`, `"skin"` and
   `"wounds"`. The code `"mastitis"` includes `Mammary gland`, and
   `"wounds"` includes `Abscesses`. The result is `NA` if only
   contradicting sites are available, also when PK/PD breakpoints exist.
-  Of the screening breakpoints, a screening test for systemic use (site
-  `Screen`) precedes a topical screening cut-off value (site
-  `Topical, Screen`). All choices are noted in
-  `sir_interpretation_history()`.
+  Breakpoints for topical use (site `Topical`) are only used with
+  `site = "topical"`, and `site = "topical"` only uses these, so the
+  result is `NA` if no breakpoint for topical use is available, even if
+  a systemic breakpoint is. Note that these are mostly cut-off values
+  and not clinical breakpoints, see *Topical Use* below. All choices are
+  noted in `sir_interpretation_history()`.
 
 - col_mo:
 
@@ -555,6 +566,45 @@ in your `.Rprofile` file), such as:
       options(AMR_guideline = "EUCAST 2020")
       # or to reset:
       options(AMR_guideline = NULL)
+
+### Topical Use
+
+EUCAST has not been able to determine clinical breakpoints for topical
+use. Its table for topical agents therefore holds *screening cut-off
+values* instead, which separate isolates with acquired resistance from
+wild-type isolates, but do not predict the clinical outcome of topical
+treatment. In the
+[clinical_breakpoints](https://amr-for-r.org/reference/clinical_breakpoints.md)
+data set, these are stored under the regular agent, e.g. `GEN` or `FUS`,
+with site `Topical`. Their interpretations are also returned as `"S"`
+and `"R"`, but are no clinical categories. The only clinical breakpoints
+for topical use are those of mupirocin (`MUP`) for nasal decolonisation
+of *Staphylococcus aureus*, which have the site
+`Topical, Nasal decolonisation` and are used with
+`site = "decolonisation"` (or `"topical, decolonisation"`). With
+`site = "topical"` alone, the topical cut-off value of mupirocin is
+used.
+
+Values for topical use are only applied with `site = "topical"`, which
+then never falls back to a systemic breakpoint:
+
+|  |  |  |
+|----|----|----|
+| Available for the agent and microorganism | `as.sir()` | `as.sir(site = "topical")` |
+| Only a systemic breakpoint | Systemic breakpoint | `NA` |
+| Only a value for topical use | `NA` | Value for topical use |
+| Both | Systemic breakpoint | Value for topical use |
+
+For example, for *S. aureus* and mupirocin in EUCAST 2020 to 2023,
+`site = "topical"` uses the topical cut-off value (S \<= 1, R \> 1
+mg/L), and `site = "decolonisation"` the breakpoints for nasal
+decolonisation (S \<= 1, R \> 256 mg/L).
+
+Screening agents on the EUCAST table for topical agents (nalidixic acid,
+norfloxacin and pefloxacin, to screen for fluoroquinolone resistance)
+are stored under their screening agent with site `Topical, Screen`, and
+follow `include_screening` like every screening agent. Every use of a
+value for topical use is noted in `sir_interpretation_history()`.
 
 ### Working with Veterinary Breakpoints
 
@@ -827,10 +877,10 @@ sir_interpretation_history()
 #> # A tibble: 4 × 18
 #>   datetime            index method ab_given    mo_given   host_given input_given
 #>   <dttm>              <int> <chr>  <chr>       <chr>      <chr>      <chr>      
-#> 1 2026-12-11 08:09:51     1 MIC    amoxicillin Escherich… human      8          
-#> 2 2026-12-11 08:09:51     1 MIC    cipro       Escherich… human      0.256      
-#> 3 2026-12-11 08:09:51     1 DISK   tobra       Escherich… human      16         
-#> 4 2026-12-11 08:09:51     1 DISK   genta       Escherich… human      18         
+#> 1 2026-12-11 16:31:27     1 MIC    amoxicillin Escherich… human      8          
+#> 2 2026-12-11 16:31:28     1 MIC    cipro       Escherich… human      0.256      
+#> 3 2026-12-11 16:31:28     1 DISK   tobra       Escherich… human      16         
+#> 4 2026-12-11 16:31:28     1 DISK   genta       Escherich… human      18         
 #> # ℹ 11 more variables: ab <chr>, mo <mo>, host <chr>, input <chr>,
 #> #   outcome <sir>, notes <chr>, guideline <chr>, ref_table <chr>, uti <lgl>,
 #> #   breakpoint_S_R <chr>, site <chr>

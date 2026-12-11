@@ -303,15 +303,15 @@ quite slow in terms of performance.
 - `aminoglycosides()` can select:  
   amikacin (AMK), amikacin/fosfomycin (AKF), apramycin (APR), arbekacin
   (ARB), astromicin (AST), bekanamycin (BEK), dibekacin (DKB),
-  framycetin (FRM), gentamicin (GEN), gentamicin screening test (GEN-S),
-  gentamicin-high (GEH), habekacin (HAB), hygromycin (HYG), isepamicin
-  (ISE), kanamycin (KAN), kanamycin-high (KAH), kanamycin/cephalexin
-  (KAC), kasugamycin (KAS), micronomicin (MCR), neomycin (NEO), neomycin
-  screening test (NEO-S), netilmicin (NET), pentisomicin (PIM),
-  plazomicin (PLZ), propikacin (PKA), ribostamycin (RST), sisomicin
-  (SIS), streptoduocin (STR), streptomycin (STR1), streptomycin
-  screening test (STR1-S), streptomycin-high (STH), tobramycin (TOB),
-  tobramycin screening test (TOB-S), and tobramycin-high (TOH)
+  framycetin (FRM), gentamicin (GEN), gentamicin-high (GEH),
+  gentamicin-high screening test (GEH-S), habekacin (HAB), hygromycin
+  (HYG), isepamicin (ISE), kanamycin (KAN), kanamycin-high (KAH),
+  kanamycin/cephalexin (KAC), kasugamycin (KAS), micronomicin (MCR),
+  neomycin (NEO), netilmicin (NET), pentisomicin (PIM), plazomicin
+  (PLZ), propikacin (PKA), ribostamycin (RST), sisomicin (SIS),
+  streptoduocin (STR), streptomycin (STR1), streptomycin-high (STH),
+  streptomycin-high screening test (STH-S), tobramycin (TOB), and
+  tobramycin-high (TOH)
 
 - `aminopenicillins()` can select:  
   amoxicillin (AMX), amoxicillin/clavulanic acid (AMC), and ampicillin
@@ -495,26 +495,24 @@ quite slow in terms of performance.
   ceftobiprole medocaril (CFM1), and ceftolozane/tazobactam (CZT)
 
 - `fluoroquinolones()` can select:  
-  besifloxacin (BES), ciprofloxacin (CIP), ciprofloxacin screening test
-  (CIP-S), ciprofloxacin/metronidazole (CIM), ciprofloxacin/ornidazole
-  (CIO), ciprofloxacin/tinidazole (CIT), clinafloxacin (CLX),
-  danofloxacin (DAN), delafloxacin (DFX), difloxacin (DIF), enoxacin
-  (ENX), enrofloxacin (ENR), finafloxacin (FIN), fleroxacin (FLE),
-  garenoxacin (GRN), gatifloxacin (GAT), gemifloxacin (GEM),
-  grepafloxacin (GRX), lascufloxacin (LSC), levofloxacin (LVX),
-  levofloxacin screening test (LVX-S), levofloxacin/ornidazole (LEO),
-  levonadifloxacin (LND), lomefloxacin (LOM), marbofloxacin (MAR),
-  metioxate (MXT), miloxacin (MIL), moxifloxacin (MFX), nadifloxacin
-  (NAD), nemonoxacin (NEM), nifuroquine (NIF), nitroxoline (NTR),
-  norfloxacin (NOR), norfloxacin screening test (NOR-S),
-  norfloxacin/metronidazole (NME), norfloxacin/tinidazole (NTI),
-  ofloxacin (OFX), ofloxacin screening test (OFX-S),
-  ofloxacin/ornidazole (OOR), orbifloxacin (ORB), pazufloxacin (PAZ),
-  pefloxacin (PEF), pefloxacin screening test (PEF-S), pradofloxacin
-  (PRA), premafloxacin (PRX), prulifloxacin (PRU), rufloxacin (RFL),
-  sarafloxacin (SAR), sitafloxacin (SIT), sparfloxacin (SPX),
-  temafloxacin (TMX), tilbroquinol (TBQ), tioxacin (TXC), tosufloxacin
-  (TFX), and trovafloxacin (TVA)
+  besifloxacin (BES), ciprofloxacin (CIP), ciprofloxacin/metronidazole
+  (CIM), ciprofloxacin/ornidazole (CIO), ciprofloxacin/tinidazole (CIT),
+  clinafloxacin (CLX), danofloxacin (DAN), delafloxacin (DFX),
+  difloxacin (DIF), enoxacin (ENX), enrofloxacin (ENR), finafloxacin
+  (FIN), fleroxacin (FLE), garenoxacin (GRN), gatifloxacin (GAT),
+  gemifloxacin (GEM), grepafloxacin (GRX), lascufloxacin (LSC),
+  levofloxacin (LVX), levofloxacin/ornidazole (LEO), levonadifloxacin
+  (LND), lomefloxacin (LOM), marbofloxacin (MAR), metioxate (MXT),
+  miloxacin (MIL), moxifloxacin (MFX), nadifloxacin (NAD), nemonoxacin
+  (NEM), nifuroquine (NIF), nitroxoline (NTR), norfloxacin (NOR),
+  norfloxacin screening test (NOR-S), norfloxacin/metronidazole (NME),
+  norfloxacin/tinidazole (NTI), ofloxacin (OFX), ofloxacin/ornidazole
+  (OOR), orbifloxacin (ORB), pazufloxacin (PAZ), pefloxacin (PEF),
+  pefloxacin screening test (PEF-S), pradofloxacin (PRA), premafloxacin
+  (PRX), prulifloxacin (PRU), rufloxacin (RFL), sarafloxacin (SAR),
+  sitafloxacin (SIT), sparfloxacin (SPX), temafloxacin (TMX),
+  tilbroquinol (TBQ), tioxacin (TXC), tosufloxacin (TFX), and
+  trovafloxacin (TVA)
 
 - `glycopeptides()` can select:  
   avoparcin (AVO), bleomycin (BLM), dalbavancin (DAL), norvancomycin
@@ -592,39 +590,37 @@ quite slow in terms of performance.
   (VAM), and zorbamycin (ZOR)
 
 - `phenicols()` can select:  
-  chloramphenicol (CHL), chloramphenicol screening test (CHL-S),
-  florfenicol (FLR), and thiamphenicol (THI)
+  chloramphenicol (CHL), florfenicol (FLR), and thiamphenicol (THI)
 
 - `phosphonics()` can select:  
   amikacin/fosfomycin (AKF) and fosfomycin (FOS)
 
 - `polymyxins()` can select:  
-  colistin (COL), colistin screening test (COL-S), polymyxin B (PLB),
-  and polymyxin B/polysorbate 80 (POP)
+  colistin (COL), polymyxin B (PLB), and polymyxin B/polysorbate 80
+  (POP)
 
 - `quinolones()` can select:  
   besifloxacin (BES), cinoxacin (CIN), ciprofloxacin (CIP),
-  ciprofloxacin screening test (CIP-S), ciprofloxacin/metronidazole
-  (CIM), ciprofloxacin/ornidazole (CIO), ciprofloxacin/tinidazole (CIT),
-  clinafloxacin (CLX), danofloxacin (DAN), delafloxacin (DFX),
-  difloxacin (DIF), enoxacin (ENX), enrofloxacin (ENR), finafloxacin
-  (FIN), fleroxacin (FLE), flumequine (FLM), garenoxacin (GRN),
-  gatifloxacin (GAT), gemifloxacin (GEM), grepafloxacin (GRX),
-  lascufloxacin (LSC), levofloxacin (LVX), levofloxacin screening test
-  (LVX-S), levofloxacin/ornidazole (LEO), levonadifloxacin (LND),
-  lomefloxacin (LOM), marbofloxacin (MAR), metioxate (MXT), miloxacin
-  (MIL), moxifloxacin (MFX), nadifloxacin (NAD), nalidixic acid (NAL),
+  ciprofloxacin/metronidazole (CIM), ciprofloxacin/ornidazole (CIO),
+  ciprofloxacin/tinidazole (CIT), clinafloxacin (CLX), danofloxacin
+  (DAN), delafloxacin (DFX), difloxacin (DIF), enoxacin (ENX),
+  enrofloxacin (ENR), finafloxacin (FIN), fleroxacin (FLE), flumequine
+  (FLM), garenoxacin (GRN), gatifloxacin (GAT), gemifloxacin (GEM),
+  grepafloxacin (GRX), lascufloxacin (LSC), levofloxacin (LVX),
+  levofloxacin/ornidazole (LEO), levonadifloxacin (LND), lomefloxacin
+  (LOM), marbofloxacin (MAR), metioxate (MXT), miloxacin (MIL),
+  moxifloxacin (MFX), nadifloxacin (NAD), nalidixic acid (NAL),
   nalidixic acid screening test (NAL-S), nemonoxacin (NEM), nifuroquine
   (NIF), nitroxoline (NTR), norfloxacin (NOR), norfloxacin screening
   test (NOR-S), norfloxacin/metronidazole (NME), norfloxacin/tinidazole
-  (NTI), ofloxacin (OFX), ofloxacin screening test (OFX-S),
-  ofloxacin/ornidazole (OOR), orbifloxacin (ORB), oxolinic acid (OXO),
-  ozenoxacin (OZN), pazufloxacin (PAZ), pefloxacin (PEF), pefloxacin
-  screening test (PEF-S), pipemidic acid (PPA), piromidic acid (PIR),
-  pradofloxacin (PRA), premafloxacin (PRX), prulifloxacin (PRU),
-  rosoxacin (ROS), rufloxacin (RFL), sarafloxacin (SAR), sitafloxacin
-  (SIT), sparfloxacin (SPX), temafloxacin (TMX), tilbroquinol (TBQ),
-  tioxacin (TXC), tosufloxacin (TFX), and trovafloxacin (TVA)
+  (NTI), ofloxacin (OFX), ofloxacin/ornidazole (OOR), orbifloxacin
+  (ORB), oxolinic acid (OXO), ozenoxacin (OZN), pazufloxacin (PAZ),
+  pefloxacin (PEF), pefloxacin screening test (PEF-S), pipemidic acid
+  (PPA), piromidic acid (PIR), pradofloxacin (PRA), premafloxacin (PRX),
+  prulifloxacin (PRU), rosoxacin (ROS), rufloxacin (RFL), sarafloxacin
+  (SAR), sitafloxacin (SIT), sparfloxacin (SPX), temafloxacin (TMX),
+  tilbroquinol (TBQ), tioxacin (TXC), tosufloxacin (TFX), and
+  trovafloxacin (TVA)
 
 - `rifamycins()` can select:  
   rifabutin (RIB), rifampicin (RIF), rifampicin/ethambutol/isoniazid

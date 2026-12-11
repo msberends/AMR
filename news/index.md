@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9047
+## AMR 3.1.0.9048
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -12,9 +12,16 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
 #### Breaking
 
 - Screening breakpoints in `clinical_breakpoints` moved to screening
-  agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEN-S`; use
+  agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEH-S`; use
   `include_screening = TRUE` for the old behaviour
-  ([\#328](https://github.com/msberends/AMR/issues/328))
+  ([\#328](https://github.com/msberends/AMR/issues/328),
+  [\#347](https://github.com/msberends/AMR/issues/347))
+- EUCAST’s values for topical use, which are cut-off values and not
+  clinical breakpoints, are now only used by
+  [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) with
+  `site = "topical"`, which in turn no longer falls back to a systemic
+  breakpoint and returns `NA` without a value for topical use
+  ([\#347](https://github.com/msberends/AMR/issues/347))
 - `include_screening` in
   [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) now defaults
   to `NULL`, i.e., screening breakpoints for screening agents only
@@ -58,13 +65,18 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
 
 - **Site of infection**
   - [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) gained the
-    argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`, `"mastitis"`
-    or a column name
+    argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`,
+    `"mastitis"`, `"topical"`, `"decolonisation"` or a column name; it
+    also accepts the sites as used in `clinical_breakpoints`, e.g.,
+    `"Intravenous"`, all case-insensitive
+    ([\#347](https://github.com/msberends/AMR/issues/347))
   - [`sir_interpretation_history()`](https://amr-for-r.org/reference/as.sir.md)
     now holds the site used and notes all assumptions on sites
 - **Screening agents**
-  - 13 new screening agents in `antimicrobials`, e.g., `ERY-S`, `GEN-S`
-    and `MUP-S` ([\#328](https://github.com/msberends/AMR/issues/328))
+  - New screening agents `ERY-S`, and `GEH-S` and `STH-S` for the tests
+    for high-level aminoglycoside resistance, in `antimicrobials`
+    ([\#328](https://github.com/msberends/AMR/issues/328),
+    [\#347](https://github.com/msberends/AMR/issues/347))
   - EUCAST breakpoints that can also be used for screening are copied to
     the screening agent
     ([\#328](https://github.com/msberends/AMR/issues/328))
@@ -91,9 +103,10 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
   - [`sir_interpretation_history()`](https://amr-for-r.org/reference/as.sir.md)
     now shows the agent that holds the breakpoint used, e.g., `FOX-S`
     when `FOX` is interpreted with `include_screening = TRUE`
-  - A screening test for systemic use now precedes a topical screening
-    cut-off value of the same agent, e.g., for norfloxacin in
-    streptococci
+  - [`sir_interpretation_history()`](https://amr-for-r.org/reference/as.sir.md)
+    notes every use of a value for topical use, which for EUCAST is a
+    cut-off value and not a clinical breakpoint
+    ([\#347](https://github.com/msberends/AMR/issues/347))
   - Fixed an error for a `uti` vector mixing `NA` with `TRUE` or `FALSE`
 - `clinical_breakpoints` data set
   - EUCAST MIC breakpoints are now stored as the common MIC values of
@@ -107,9 +120,17 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
     lowest MIC level of this package (0.0001 mg/L), with a note
     `[Off-scale breakpoint]`
     ([\#331](https://github.com/msberends/AMR/issues/331))
-  - EUCAST’s topical screening cut-off values now have the site
-    `"Topical, Screen"` instead of `"Topical"`
-  - Removed 13,764 EUCAST blocking rows without effect on
+  - EUCAST’s topical cut-off values are stored under the regular agent
+    with the site `"Topical"`, e.g., `GEN`; only its screening agents
+    for topical use (nalidixic acid, norfloxacin and pefloxacin) are
+    stored under their screening agent with the site `"Topical, Screen"`
+    ([\#347](https://github.com/msberends/AMR/issues/347))
+  - EUCAST’s mupirocin breakpoints for nasal decolonisation of *S.
+    aureus* have the site `"Topical, Nasal decolonisation"`, next to the
+    topical cut-off value of the same cell
+    ([\#329](https://github.com/msberends/AMR/issues/329),
+    [\#347](https://github.com/msberends/AMR/issues/347))
+  - Removed 13,767 EUCAST blocking rows without effect on
     [`as.sir()`](https://amr-for-r.org/reference/as.sir.md)
     ([\#326](https://github.com/msberends/AMR/issues/326))
   - *Bacteroides* breakpoints now also apply to zone diameters of
@@ -216,6 +237,10 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
 
 #### Other
 
+- The [`as.sir()`](https://amr-for-r.org/reference/as.sir.md)
+  documentation now explains the use of EUCAST’s values for topical use
+  in a new section *Topical Use*
+  ([\#347](https://github.com/msberends/AMR/issues/347))
 - The
   [`first_isolate()`](https://amr-for-r.org/reference/first_isolate.md)
   documentation now explains first isolates per additional variable

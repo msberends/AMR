@@ -44,8 +44,11 @@ A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 49
 
 - `site`  
   Body site for which the breakpoint must be applied, e.g. "Oral" or
-  "Respiratory". Screening tests have the site "Screen", and EUCAST's
-  topical screening cut-off values have "Topical, Screen"
+  "Respiratory". Screening tests have the site "Screen". EUCAST's values
+  for topical use have the site "Topical" and are cut-off values instead
+  of clinical breakpoints, except for mupirocin in nasal decolonisation;
+  screening tests for topical use have "Topical, Screen". See *Topical
+  Use* in [`as.sir()`](https://amr-for-r.org/reference/as.sir.md)
 
 - `mo`  
   Microbial ID, see
@@ -249,7 +252,7 @@ clinical_breakpoints
 #>  7 EUCAST 2026 human human DISK   Infect… B_ACNTB                3 AMK  Acineto…
 #>  8 EUCAST 2026 human human MIC    Infect… B_ACNTB                3 AMK  Acineto…
 #>  9 EUCAST 2026 human human DISK   NA      B_ACNTB                3 CIP  Acineto…
-#> 10 EUCAST 2026 human human MIC    NA      B_ACNTB                3 CIP  Acineto…
+#> 10 EUCAST 2026 human human DISK   Topical B_ACNTB                3 CIP  Topical…
 #> # ℹ 49,288 more rows
 #> # ℹ 6 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
 #> #   uti <lgl>, is_SDD <lgl>, note <chr>

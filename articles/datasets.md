@@ -91,7 +91,7 @@ First 6 rows when filtering on genus *Escherichia*:
 
 ## `antimicrobials`: Antibiotic and Antifungal Drugs
 
-A data set with 519 rows and 14 columns, containing the following column
+A data set with 509 rows and 14 columns, containing the following column
 names:  
 *ab*, *cid*, *name*, *group*, *atc*, *atc_group1*, *atc_group2*,
 *abbreviations*, *synonyms*, *oral_ddd*, *oral_units*, *iv_ddd*,
@@ -100,7 +100,7 @@ names:
 This data set is in R available as `antimicrobials`, after you load the
 `AMR` package.
 
-It was last updated on 10 December 2026 15:24:00 UTC. Find more info
+It was last updated on 11 December 2026 16:01:03 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/antimicrobials.html).
 
@@ -108,7 +108,7 @@ here](https://amr-for-r.org/reference/antimicrobials.html).
 
 - Download as [original R Data Structure (RDS)
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.rds)
-  (45 kB)  
+  (44 kB)  
 - Download as [tab-separated text
   file](https://github.com/msberends/AMR/raw/main/data-raw/datasets/antimicrobials.txt)
   (0.1 MB)  
@@ -156,7 +156,7 @@ and *note*.
 This data set is in R available as `clinical_breakpoints`, after you
 load the `AMR` package.
 
-It was last updated on 10 December 2026 15:24:00 UTC. Find more info
+It was last updated on 11 December 2026 16:01:03 UTC. Find more info
 about the contents, (scientific) source, and structure of this [data set
 here](https://amr-for-r.org/reference/clinical_breakpoints.html).
 

@@ -178,20 +178,20 @@ x
 df <- example_isolates[sample(seq_len(2000), size = 100), ]
 
 get_episode(df$date, episode_days = 60) # indices
-#>   [1] 42  7  6 27 40  2 20 32 37  8 19 21 33  8 43 13  5 17 28 31 23 29 35 25 36
-#>  [26] 22 39 29 27 22 10 32 11 15 28 42 38 18 40 33  6  7 14  9 36 43 35  1 41 43
-#>  [51] 11 44 36 20 41 11 21 42 35 42  6 32  3 11 41 34 30 27  3 41 43 14 16 23 31
-#>  [76] 26 39 14 17 35 17 19 24 26 24 27 16 12 37  9 22 22  7  4 24 33 38 45  2 38
+#>   [1] 10 47 27 19 35 45 20 18 28  1 20 34 11 31  9 44  6  5 27 42  2 19 33 39  7
+#>  [26] 18 21 35  7 45 12  4 16 29 32 23 30 37 25 38 22 41 30 27 22 47 33 10 14 29
+#>  [51] 44 40 17 42 35  5  6 13  8 38 45 37  1 43 45 10 46 38 19 43 10 21 44 37 44
+#>  [76]  5 33  3 10 43 36 31 27  3 43 13 15 23 32 26 41 13 16 37 16 18 24 26 24 27
 is_new_episode(df$date, episode_days = 60) # TRUE/FALSE
-#>   [1]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE
-#>  [13]  TRUE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE
-#>  [25]  TRUE  TRUE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE  TRUE FALSE FALSE
-#>  [37]  TRUE  TRUE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE  TRUE
-#>  [49]  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [61] FALSE FALSE  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE
-#>  [73]  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
-#>  [85] FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
-#>  [97] FALSE  TRUE FALSE FALSE
+#>   [1]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE
+#>  [13]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE
+#>  [25]  TRUE FALSE  TRUE FALSE FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE
+#>  [37]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+#>  [49]  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE
+#>  [61] FALSE FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+#>  [73] FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE
+#>  [85] FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+#>  [97]  TRUE FALSE FALSE FALSE
 
 # filter on results from the third 60-day episode only, using base R
 df[which(get_episode(df$date, 60) == 3), ]
@@ -233,18 +233,18 @@ if (require("dplyr")) {
     arrange(patient, condition, date)
 }
 #> # A tibble: 100 × 4
-#> # Groups:   patient, condition [98]
+#> # Groups:   patient, condition [100]
 #>    patient date       condition new_episode
 #>    <chr>   <date>     <chr>     <lgl>      
-#>  1 001213  2009-08-03 B         TRUE       
-#>  2 077552  2002-05-14 B         TRUE       
+#>  1 001213  2009-08-03 A         TRUE       
+#>  2 067927  2002-01-07 C         TRUE       
 #>  3 078381  2014-07-17 C         TRUE       
-#>  4 0DBF93  2015-12-03 B         TRUE       
-#>  5 105248  2005-06-16 B         TRUE       
-#>  6 110918  2016-05-08 B         TRUE       
-#>  7 130252  2002-04-08 B         TRUE       
+#>  4 0DBF93  2015-12-03 C         TRUE       
+#>  5 105248  2005-06-16 C         TRUE       
+#>  6 110918  2016-05-08 C         TRUE       
+#>  7 130252  2002-04-08 A         TRUE       
 #>  8 16F0F7  2010-01-17 C         TRUE       
-#>  9 189795  2008-10-19 A         TRUE       
+#>  9 189795  2008-10-19 B         TRUE       
 #> 10 207752  2008-07-11 B         TRUE       
 #> # ℹ 90 more rows
 
@@ -263,7 +263,7 @@ if (require("dplyr")) {
 #>    ward     date       patient new_index new_logical
 #>    <chr>    <date>     <chr>       <int> <lgl>      
 #>  1 Clinical 2009-08-03 001213          1 TRUE       
-#>  2 Clinical 2002-05-14 077552          1 TRUE       
+#>  2 ICU      2002-01-07 067927          1 TRUE       
 #>  3 ICU      2014-07-17 078381          1 TRUE       
 #>  4 ICU      2015-12-03 0DBF93          1 TRUE       
 #>  5 Clinical 2005-06-16 105248          1 TRUE       
@@ -287,9 +287,9 @@ if (require("dplyr")) {
 #> # A tibble: 3 × 5
 #>   ward       n_patients n_episodes_365 n_episodes_60 n_episodes_30
 #>   <chr>           <int>          <int>         <int>         <int>
-#> 1 Clinical           58             12            35            43
-#> 2 ICU                32             10            24            29
-#> 3 Outpatient          5              4             6             6
+#> 1 Clinical           57             13            36            42
+#> 2 ICU                32             11            24            29
+#> 3 Outpatient          6              4             7             7
 
 # grouping on patients and microorganisms leads to the same
 # results as first_isolate() when using 'episode-based':
@@ -319,18 +319,18 @@ if (require("dplyr")) {
 }
 #> # A tibble: 100 × 4
 #> # Groups:   patient, mo, ward [97]
-#>    patient mo           ward     flag_episode
-#>    <chr>   <mo>         <chr>    <lgl>       
-#>  1 422833  B_STPHY_EPDR ICU      TRUE        
-#>  2 E32B78  B_GEMLL_HMLY ICU      TRUE        
-#>  3 2FC253  B_ESCHR_COLI ICU      TRUE        
-#>  4 329273  B_STPHY_CONS ICU      TRUE        
-#>  5 604099  B_ESCHR_COLI Clinical TRUE        
-#>  6 130252  B_ENTRC_FCLS ICU      TRUE        
-#>  7 189795  B_AERCC_URNQ Clinical TRUE        
-#>  8 B13995  B_STPHY_AURS Clinical TRUE        
-#>  9 F61180  B_ESCHR_COLI ICU      TRUE        
-#> 10 399817  B_CTRBC_FRND Clinical TRUE        
+#>    patient mo           ward       flag_episode
+#>    <chr>   <mo>         <chr>      <lgl>       
+#>  1 C82046  B_PANTO      ICU        TRUE        
+#>  2 C80762  B_ESCHR_COLI ICU        TRUE        
+#>  3 A81782  B_STPHY_EPDR Clinical   TRUE        
+#>  4 534816  F_CANDD_ALBC Clinical   TRUE        
+#>  5 A3C336  B_KLBSL_OXYT Clinical   TRUE        
+#>  6 BF4515  B_ESCHR_COLI ICU        TRUE        
+#>  7 CD4354  B_ESCHR_COLI ICU        TRUE        
+#>  8 C25784  B_STRPT_PNMN Outpatient TRUE        
+#>  9 874171  B_STRPT_PNMN Clinical   TRUE        
+#> 10 067927  B_STPHY_EPDR ICU        TRUE        
 #> # ℹ 90 more rows
 # }
 ```
