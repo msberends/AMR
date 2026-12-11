@@ -1904,9 +1904,11 @@ eucast_site_vocabulary <- c(
 # "Route, Indication" form, e.g. "Oral, Uncomplicated urinary tract
 # infection". The values on the Topical agents sheet are, in EUCAST's own
 # words, "Screening cut-off values" (EUCAST "has not been able to determine
-# relevant clinical breakpoints for topical use"), so they get "Topical,
-# Screen" and are, like other screening values, only used by as.sir() with
-# `include_screening = TRUE`.
+# relevant clinical breakpoints for topical use"). They are no screening test
+# for a resistance mechanism, so they get "Topical" and stay under the
+# regular agent; as.sir() only uses them with `site = "topical"` (#347). The
+# screening agents on that sheet, "(screen only)" (nalidixic acid,
+# norfloxacin and pefloxacin), get "Topical, Screen".
 build_site <- function(sheet_site, route, qualifier) {
   q <- tolower(gsub("\\s+", " ", trimws(qualifier)))
   unknown <- unique(qualifier[!is.na(q) & !q %in% names(eucast_site_vocabulary)])
@@ -1919,7 +1921,6 @@ build_site <- function(sheet_site, route, qualifier) {
   indication <- unname(eucast_site_vocabulary[q])
   vapply(seq_along(q), function(i) {
     parts <- c(sheet_site[i], route[i], indication[i])
-    if (identical(sheet_site[i], "Topical")) parts <- c(parts, "Screen")
     parts <- unique(parts[!is.na(parts)])
     if (length(parts) == 0) NA_character_ else paste(parts, collapse = ", ")
   }, character(1))
@@ -2171,7 +2172,7 @@ split_mo_list_one <- function(s, sheet_genus_fallback) {
 #  5. organisms for which EUCAST has not determined breakpoints at all (B.
 #     cepacia complex, L. pneumophila), for the years with PK-PD breakpoints.
 # The Topical agents sheet never yields blocking rows: that a topical
-# screening cut-off value is lacking says nothing about systemic use.
+# cut-off value is lacking says nothing about systemic use.
 bp_placeholder_meaning <- c(
   "IE" = "IE (insufficient evidence)",
   "NOTE" = "Note (see note)",
@@ -2385,10 +2386,14 @@ breakpoints_eucast <- breakpoints_eucast |>
     ab_input = gsub("\\s*\\(.*$", "", ab),
     ab_input = trimws(sub("\\s+(iv|i\\.v\\.|oral)$", "", ab_input, ignore.case = TRUE)),
     ab = as.ab(ab_input),
-    # every screening test is stored under its screening agent (e.g. FOX-S), so that it can never be taken for a breakpoint of the regular agent (#328)
+    # every screening test is stored under its screening agent (e.g. FOX-S), so that it can never be taken for a breakpoint of the regular agent (#328); the tests for high-level aminoglycoside resistance are under gentamicin-high and streptomycin-high, i.e., GEH-S and STH-S (#347)
     is_screening_row = !is.na(site) & grepl("Screen", site, fixed = TRUE),
-    # the topical cut-off values keep site "Topical, Screen", so that as.sir() takes a screening test for systemic use ("Screen") first
-    ab = as.ab(if_else(is_screening_row, paste0(as.character(ab), "-S"), as.character(ab)))
+    ab = as.ab(case_when(
+      is_screening_row & as.character(ab) == "GEN" ~ "GEH-S",
+      is_screening_row & as.character(ab) == "STR1" ~ "STH-S",
+      is_screening_row ~ paste0(as.character(ab), "-S"),
+      TRUE ~ as.character(ab)
+    ))
   ) |>
   select(-is_screening_row)
 if (any(!is.na(breakpoints_eucast$ab_input) & grepl("Screen", breakpoints_eucast$site, fixed = TRUE) & is.na(breakpoints_eucast$ab))) {
@@ -2562,8 +2567,9 @@ for (i in seq_len(nrow(eucast_note_rules))) {
 #  1. High-level aminoglycoside resistance in enterococci and viridans group
 #     streptococci: "Negative test: Isolates with gentamicin MIC <=128 mg/L or
 #     a zone diameter >=8 mm" / "Positive test: ... MIC >128 mg/L or a zone
-#     diameter <8 mm", likewise for streptomycin. These are coded as the
-#     agents gentamicin-high (GEH) and streptomycin-high (STH), as before.
+#     diameter <8 mm", likewise for streptomycin. These are stored under the
+#     screening agents of gentamicin-high (GEH-S) and streptomycin-high
+#     (STH-S), see above (#347).
 #  2. Methicillin resistance by cefoxitin MIC in staphylococci: "S. aureus and
 #     S. lugdunensis with cefoxitin MIC values >4 mg/L and S. saprophyticus
 #     with cefoxitin MIC values >8 mg/L are methicillin resistant". Like the
@@ -2577,7 +2583,7 @@ for (i in seq_len(nrow(eucast_note_rules))) {
 #     itself (an isolate only identified as CoNS) gets 25 mm.
 #  4. The oxacillin disk for staphylococci in which cefoxitin is less predictive, e.g. S. pseudintermedius: "Use the oxacillin 1 ug disk with zone diameter breakpoints S>=20, R<20 mm". Stored under OXA-S.
 #  5. The oxacillin MIC for coagulase-negative staphylococci: "For coagulase-negative staphylococci other than S. saprophyticus and S. lugdunensis, the oxacillin MIC in methicillin resistant isolates is >0.25 mg/L". Stored under OXA-S, with blocking rows for these two species. The oxacillin statements for S. aureus, S. lugdunensis and S. saprophyticus read "mostly methicillin resistant", and are hedged, unlike the cefoxitin statements.
-#  6. Mupirocin for nasal decolonisation of S. aureus: "Breakpoints for nasal decontamination S <=1, R >256 mg/L (S >=30, R <18 mm for the mupirocin 200 ug disk)". Stored under MUP, not as a screening test, with site "Topical".
+#  6. Mupirocin for nasal decolonisation of S. aureus: "Breakpoints for nasal decontamination S <=1, R >256 mg/L (S >=30, R <18 mm for the mupirocin 200 ug disk)". These are clinical breakpoints for an indication of their own, stored under MUP with site "Topical, Nasal decolonisation", next to the topical cut-off value of the same cell, which keeps site "Topical" (#347).
 #  7. Meropenem for N. meningitidis in other infections: "The meningitis breakpoint can be used to categorise meropenem for other serious infections".
 # Not taken over: statements about a surrogate agent without an agent of its own in this package (kanamycin for amikacin), provisional values (pretomanid), statements about wild-type populations, about countries that prefer another approach, and about inferring other agents.
 # Statements that are not breakpoints, such as ECOFFs ("There are no clinical
@@ -2590,13 +2596,13 @@ derived_rows <- list()
 hlar_rows <- breakpoints_eucast |>
   filter(
     grepl("Negative test: Isolates with (gentamicin|streptomycin) MIC \u2264", note),
-    ab %in% c("GEN-S", "STR1-S"), site %in% "Screen"
+    ab %in% c("GEH-S", "STH-S"), site %in% "Screen"
   )
 for (r in seq_len(nrow(hlar_rows))) {
   row <- hlar_rows[r, ]
   # the note of a row can also hold the test for the other agent, so the
   # agent is taken from the row itself
-  agent <- c("GEN-S" = "gentamicin", "STR1-S" = "streptomycin")[as.character(row$ab)]
+  agent <- c("GEH-S" = "gentamicin", "STH-S" = "streptomycin")[as.character(row$ab)]
   if (is.na(agent)) stop("unexpected agent for a high-level aminoglycoside screening test: ", row$ab)
   neg <- regmatches(row$note, regexec(paste0("Negative test: Isolates with ", agent, " MIC \u2264([0-9]+) mg/L(?: or a zone diameter \u2265([0-9]+) mm)?"), row$note, perl = TRUE))[[1]]
   pos <- regmatches(row$note, regexec(paste0("Positive test: Isolates with ", agent, " MIC >([0-9]+) mg/L(?: or a zone diameter <([0-9]+) mm)?"), row$note, perl = TRUE))[[1]]
@@ -2674,13 +2680,14 @@ for (r in seq_len(nrow(oxa_mic))) {
 # 6. mupirocin for nasal decolonisation; both notations of the zone diameters occur
 mupirocin_rule <- "Breakpoints for nasal de[a-z]+[^(]*S \u2264([0-9]+), R >([0-9]+) mg/L \\((?:disk diffusion with mupirocin 200 .?g disk )?S \u2265([0-9]+), R <([0-9]+) mm"
 mupirocin_rows <- breakpoints_eucast |>
-  filter(ab == "MUP-S", site %in% "Topical, Screen", grepl("Breakpoints for nasal de", squish(note), fixed = TRUE))
+  filter(ab == "MUP", site %in% "Topical", grepl("Breakpoints for nasal de", squish(note), fixed = TRUE))
+if (nrow(mupirocin_rows) == 0) stop("no mupirocin breakpoints for nasal decolonisation found")
 for (r in seq_len(nrow(mupirocin_rows))) {
   m <- regmatches(squish(mupirocin_rows$note[r]), regexec(mupirocin_rule, squish(mupirocin_rows$note[r])))[[1]]
   if (length(m) != 5) stop("unexpected wording of the mupirocin breakpoints in the note of ", mupirocin_rows$guideline[r], ": ", substr(mupirocin_rows$note[r], 1, 300))
   values <- if (mupirocin_rows$method[r] == "MIC") m[2:3] else m[4:5]
   derived_rows[[length(derived_rows) + 1]] <- mupirocin_rows[r, ] |>
-    mutate(ab = as.ab("MUP"), site = "Topical", breakpoint_S = values[1], breakpoint_R = values[2])
+    mutate(site = "Topical, Nasal decolonisation", breakpoint_S = values[1], breakpoint_R = values[2])
 }
 # 7. meropenem for N. meningitidis
 meropenem_rule <- "The meningitis breakpoint can be used to categorise meropenem for other serious infections"
@@ -2998,8 +3005,9 @@ if (nrow(unresolved_mo) > 0 || nrow(unresolved_ab) > 0) {
 
 # Pruning blocking rows ----
 # A blocking row is not needed where its organism has a breakpoint of its own for the same agent, method and UTI status, and blocking rows for the PK-PD table ("UNKNOWN") have no function. UTI status is part of the comparison, so that a breakpoint for UTI only does not remove the blocking row for other infections. Of several blocking rows for the same organism, agent, method, UTI status and site, the first is kept. All other blocking rows without any effect are removed in reproduction_of_clinical_breakpoints.R, by comparing the results of as.sir() with and without them (#326).
+# A value for topical use is no breakpoint of its own here: as.sir() only uses it with `site = "topical"`, so it never replaces a blocking row for other use (#347).
 has_own_bp <- breakpoints_eucast |>
-  filter(!is_blocker) |>
+  filter(!is_blocker, !grepl("Topical", coalesce(site, ""), fixed = TRUE)) |>
   distinct(guideline, type, host, mo, ab, method, uti)
 breakpoints_eucast <- bind_rows(
   breakpoints_eucast |> filter(!is_blocker),
