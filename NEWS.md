@@ -1,11 +1,10 @@
-# AMR 3.1.0.9051
+# AMR 3.1.0.9052
 
-This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
-
-It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.
+This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
 ### Breaking
-* `as.sir()` now returns `NA` with a warning for Enterobacterales under CLSI 2011-2019, instead of applying the generic breakpoints of CLSI Table 2B-5 (other non-Enterobacterales). The CLSI breakpoints for Enterobacterales before 2020 are missing from the source, WHONET AMRIE, except for cefazolin, and this affected all earlier versions of this package from at least AMR 1.7.1. The fallback applied more lenient breakpoints to e.g. third-generation cephalosporins, aztreonam, cefepime, carbapenems, and in CLSI 2019 to ciprofloxacin and levofloxacin, which underestimated resistance. To find affected results, run `as.sir()` with an earlier version: in `sir_interpretation_history()`, these are the Enterobacterales in `mo_given` with a `ref_table` of Table 2B-5. More specific breakpoints, e.g., for *Salmonella*, still apply. `clinical_breakpoints` now contains blocking rows for these combinations (#335)
+* WISCA (`wisca()`, `antibiogram(..., wisca = TRUE)`) underestimated all coverages since AMR 3.0.0, by up to 14 percentage points; please re-run your WISCA analyses (#337)
+* `as.sir()` now returns `NA` with a warning for Enterobacterales under CLSI 2011-2019; earlier versions applied the more lenient generic Gram-negative breakpoints instead. This is not an error in the import: WHONET AMRIE, the source of all CLSI breakpoints in this package, lacks the Enterobacterales breakpoints of CLSI 2011-2019, and has done so in every version of its public history (#335, WHONET-Development/AMRIE#27).
 * Screening breakpoints in `clinical_breakpoints` moved to screening agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEH-S`; use `include_screening = TRUE` for the old behaviour (#328, #347)
 * EUCAST's values for topical use, which are cut-off values and not clinical breakpoints, are now only used by `as.sir()` with `site = "topical"`, which in turn no longer falls back to a systemic breakpoint and returns `NA` without a value for topical use (#347)
 * The tests for high-level aminoglycoside resistance in enterococci are no longer also stored under the regular agents `GEN` and `STR1` in `clinical_breakpoints`, as neither CLSI nor EUCAST has a regular breakpoint of these agents for enterococci, so `as.sir()` now returns `NA` for `GEN` and `STR1` in enterococci; use `GEH` and `STH` for the high-level tests, which are unchanged (#342)
@@ -63,7 +62,6 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 * `ggplot_pca()`
   * Fixed an error with `groups` and `labels` together, and `groups` alone now colours the points
 * WISCA (`wisca()` and `antibiogram(..., wisca = TRUE)`)
-  * Fixed a critical bug that underestimated all coverages since AMR 3.0.0 (up to 14 percentage points), as pathogens without data in a group or for a regimen were still included (#337)
   * `retrieve_wisca_parameters()` now returns only the parameters used in the model
   * New warning if the prior weight accounts for more than 5% of the pathogen incidence
 * Microorganism coercion (`as.mo()`)
