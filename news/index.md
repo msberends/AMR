@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9052
+## AMR 3.1.0.9053
 
 This release addresses two severe issues: WISCA underestimated all
 coverages, and Enterobacterales were interpreted with the wrong
@@ -251,6 +251,34 @@ breakpoints to screening agents, and fixes many smaller issues.
     would have changed, and in every call, also in repeated calls from
     the same function such as in
     [`lapply()`](https://rdrr.io/r/base/lapply.html)
+- Antimicrobial coercion
+  ([`as.ab()`](https://amr-for-r.org/reference/as.ab.md))
+  - Combinations written as abbreviated parts are now recognised in
+    either order, e.g., `"Pip-Tazo"`, `"pip/tazo"` and `"Tazo-Pip"` now
+    return piperacillin/tazobactam instead of thiacetazone
+- `antimicrobials` data set
+  - Added the ATC groups (`atc_group1` and `atc_group2`) of 92
+    antimicrobials that had an ATC code without them, e.g., omadacycline
+    and ceftaroline, so that
+    [`ab_atc_group1()`](https://amr-for-r.org/reference/ab_property.md)
+    and
+    [`ab_atc_group2()`](https://amr-for-r.org/reference/ab_property.md)
+    no longer return `NA` for these
+    ([\#340](https://github.com/msberends/AMR/issues/340))
+  - Corrected the ATC groups of 12 antimicrobials to those of the WHOCC,
+    e.g., benzylpenicillin now has “Beta-lactamase sensitive
+    penicillins” instead of “Combinations of antibacterials”, and the
+    triazole antifungals have the current name “Triazole and tetrazole
+    derivatives” ([\#340](https://github.com/msberends/AMR/issues/340))
+  - Following these ATC groups,
+    [`macrolides()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
+    no longer selects pirlimycin, which is a lincosamide, and
+    [`trimethoprims()`](https://amr-for-r.org/reference/antimicrobial_selectors.md)
+    now also selects sulfachlorpyridazine, as it already did for all
+    other sulfonamides
+    ([\#340](https://github.com/msberends/AMR/issues/340))
+- [`atc_online_groups()`](https://amr-for-r.org/reference/atc_online.md)
+  - Fixed returning no groups for ATCvet codes, e.g., `"QJ01DD91"`
 - [`age()`](https://amr-for-r.org/reference/age.md)
   - Fixed `exact = TRUE` for dates of birth on 29 February
 - *Morganella* now uses the breakpoints of Enterobacterales or

@@ -542,11 +542,11 @@ quite slow in terms of performance.
   dirithromycin (DIR), erythromycin (ERY), erythromycin screening test
   (ERY-S), flurithromycin (FLR1), gamithromycin (GAM), josamycin (JOS),
   kitasamycin (KIT), meleumycin (MEL), midecamycin (MID), miocamycin
-  (MCM), nafithromycin (ZWK), oleandomycin (OLE), pirlimycin (PRL),
-  primycin (PRM), rokitamycin (ROK), roxithromycin (RXT), solithromycin
-  (SOL), spiramycin (SPI), telithromycin (TLT), tildipirosin (TIP),
-  tilmicosin (TIL), troleandomycin (TRL), tulathromycin (TUL), tylosin
-  (TYL), and tylvalosin (TYL1)
+  (MCM), nafithromycin (ZWK), oleandomycin (OLE), primycin (PRM),
+  rokitamycin (ROK), roxithromycin (RXT), solithromycin (SOL),
+  spiramycin (SPI), telithromycin (TLT), tildipirosin (TIP), tilmicosin
+  (TIL), troleandomycin (TRL), tulathromycin (TUL), tylosin (TYL), and
+  tylvalosin (TYL1)
 
 - `monobactams()` can select:  
   aztreonam (ATM), aztreonam/avibactam (AZA), aztreonam/nacubactam
@@ -664,11 +664,11 @@ quite slow in terms of performance.
 - `trimethoprims()` can select:  
   brodimoprim (BDP), iclaprim (ICL),
   isoniazid/sulfamethoxazole/trimethoprim/pyridoxine (IST),
-  ormetroprim/sulfamethoxazole (ORS), sulfadiazine (SDI),
-  sulfadiazine/tetroxoprim (SLT), sulfadiazine/trimethoprim (SLT1),
-  sulfadimethoxine (SUD), sulfadimidine (SDM),
-  sulfadimidine/trimethoprim (SLT2), sulfafurazole (SLF),
-  sulfaisodimidine (SLF1), sulfalene (SLF2), sulfamazone (SZO),
+  ormetroprim/sulfamethoxazole (ORS), sulfachlorpyridazine (SUP),
+  sulfadiazine (SDI), sulfadiazine/tetroxoprim (SLT),
+  sulfadiazine/trimethoprim (SLT1), sulfadimethoxine (SUD),
+  sulfadimidine (SDM), sulfadimidine/trimethoprim (SLT2), sulfafurazole
+  (SLF), sulfaisodimidine (SLF1), sulfalene (SLF2), sulfamazone (SZO),
   sulfamerazine (SLF3), sulfamerazine/trimethoprim (SLT3),
   sulfamethizole (SLF4), sulfamethoxazole (SMX), sulfamethoxypyridazine
   (SLF5), sulfametomidine (SLF6), sulfametoxydiazine (SLF7),

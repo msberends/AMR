@@ -231,7 +231,7 @@ antimicrobials
 #>  7 AMO     54260 Amoro… <chr> <chr> Antifunga… Other ant… <chr [1]>     <chr>   
 #>  8 AMX     33613 Amoxi… <chr> <chr> Beta-lact… Penicilli… <chr [4]>     <chr>   
 #>  9 AMC  23665637 Amoxi… <chr> <chr> Beta-lact… Combinati… <chr [6]>     <chr>   
-#> 10 AXS    465441 Amoxi… <chr> <chr> NA         NA         <chr [1]>     <chr>   
+#> 10 AXS    465441 Amoxi… <chr> <chr> Beta-lact… Combinati… <chr [1]>     <chr>   
 #> # ℹ 499 more rows
 #> # ℹ 5 more variables: oral_ddd <dbl>, oral_units <chr>, iv_ddd <dbl>,
 #> #   iv_units <chr>, loinc <list>

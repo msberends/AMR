@@ -376,9 +376,9 @@ These 43 antimicrobial groups are allowed in the rules
   clindamycin inducible screening test, dirithromycin, erythromycin,
   erythromycin screening test, flurithromycin, gamithromycin, josamycin,
   kitasamycin, meleumycin, midecamycin, miocamycin, nafithromycin,
-  oleandomycin, pirlimycin, primycin, rokitamycin, roxithromycin,
-  solithromycin, spiramycin, telithromycin, tildipirosin, tilmicosin,
-  troleandomycin, tulathromycin, tylosin, and tylvalosin)
+  oleandomycin, primycin, rokitamycin, roxithromycin, solithromycin,
+  spiramycin, telithromycin, tildipirosin, tilmicosin, troleandomycin,
+  tulathromycin, tylosin, and tylvalosin)
 
 - monobactams  
   (aztreonam, aztreonam/avibactam, aztreonam/nacubactam, carumonam, and
@@ -485,15 +485,16 @@ These 43 antimicrobial groups are allowed in the rules
 - trimethoprims  
   (brodimoprim, iclaprim,
   isoniazid/sulfamethoxazole/trimethoprim/pyridoxine,
-  ormetroprim/sulfamethoxazole, sulfadiazine, sulfadiazine/tetroxoprim,
-  sulfadiazine/trimethoprim, sulfadimethoxine, sulfadimidine,
-  sulfadimidine/trimethoprim, sulfafurazole, sulfaisodimidine,
-  sulfalene, sulfamazone, sulfamerazine, sulfamerazine/trimethoprim,
-  sulfamethizole, sulfamethoxazole, sulfamethoxypyridazine,
-  sulfametomidine, sulfametoxydiazine, sulfametrole/trimethoprim,
-  sulfamoxole, sulfamoxole/trimethoprim, sulfanilamide, sulfaperin,
-  sulfaphenazole, sulfapyridine, sulfathiazole, sulfathiourea,
-  trimethoprim, and trimethoprim/sulfamethoxazole)
+  ormetroprim/sulfamethoxazole, sulfachlorpyridazine, sulfadiazine,
+  sulfadiazine/tetroxoprim, sulfadiazine/trimethoprim, sulfadimethoxine,
+  sulfadimidine, sulfadimidine/trimethoprim, sulfafurazole,
+  sulfaisodimidine, sulfalene, sulfamazone, sulfamerazine,
+  sulfamerazine/trimethoprim, sulfamethizole, sulfamethoxazole,
+  sulfamethoxypyridazine, sulfametomidine, sulfametoxydiazine,
+  sulfametrole/trimethoprim, sulfamoxole, sulfamoxole/trimethoprim,
+  sulfanilamide, sulfaperin, sulfaphenazole, sulfapyridine,
+  sulfathiazole, sulfathiourea, trimethoprim, and
+  trimethoprim/sulfamethoxazole)
 
 - ureidopenicillins  
   (azlocillin, mezlocillin, piperacillin, and piperacillin/tazobactam)
