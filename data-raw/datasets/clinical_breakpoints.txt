@@ -19813,8 +19813,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2018"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"CIP"	"Enterococcus"		4	4	TRUE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -19827,8 +19825,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SAM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Enterococcus"		512	512	FALSE	FALSE	
-"EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STR1"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
-"EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Enterococcus"		512	512	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"SXT"	"Enterococcus"	"1.25/23.75 mcg"	23	23	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SXT"	"Enterococcus"		1	1	FALSE	FALSE	
 "EUCAST 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Enterococcus"	"30 mcg"	16	16	FALSE	FALSE	
@@ -20709,8 +20705,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2017"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"CIP"	"Enterococcus"		4	4	TRUE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -20723,8 +20717,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SAM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Enterococcus"		512	512	FALSE	FALSE	
-"EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STR1"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
-"EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Enterococcus"		512	512	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"SXT"	"Enterococcus"	"1.25/23.75 mcg"	23	23	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SXT"	"Enterococcus"		1	1	FALSE	FALSE	
 "EUCAST 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Enterococcus"	"30 mcg"	16	16	FALSE	FALSE	
@@ -21499,8 +21491,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2016"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"CIP"	"Enterococcus"		4	4	TRUE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -21513,8 +21503,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SAM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Enterococcus"		512	512	FALSE	FALSE	
-"EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STR1"	"Enterococcus"	"300 mcg"	14	14	FALSE	FALSE	
-"EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Enterococcus"		512	512	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"SXT"	"Enterococcus"	"1.25/23.75 mcg"	23	23	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SXT"	"Enterococcus"		1	1	FALSE	FALSE	
 "EUCAST 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Enterococcus"	"30 mcg"	16	16	FALSE	FALSE	
@@ -22240,8 +22228,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2015"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"CIP"	"Enterococcus"		4	4	TRUE	FALSE	
 "EUCAST 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -22958,8 +22944,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2014"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"CIP"	"Enterococcus"		4	4	TRUE	FALSE	
 "EUCAST 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -23653,8 +23637,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"AMX"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Enterococcus"		128	128	FALSE	FALSE	
-"EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Enterococcus"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Enterococcus"		128	128	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Enterococcus"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Enterococcus"	"10 mcg"	19	19	FALSE	FALSE	
@@ -23662,8 +23644,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SAM"	"Enterococcus"		4	8	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Enterococcus"	"300 mcg"	19	19	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Enterococcus"		512	512	FALSE	FALSE	
-"EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STR1"	"Enterococcus"	"300 mcg"	19	19	FALSE	FALSE	
-"EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Enterococcus"		512	512	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"SXT"	"Enterococcus"	"1.25/23.75 mcg"	23	23	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SXT"	"Enterococcus"		1	1	FALSE	FALSE	
 "EUCAST 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Enterococcus"	"30 mcg"	16	16	FALSE	FALSE	
@@ -24341,8 +24321,6 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"AMX"	"Unknown"		4	8	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Unknown"	"30 mcg"	8	8	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Unknown"		128	128	FALSE	FALSE	
-"EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Unknown"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Unknown"		128	128	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Unknown"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Unknown"		4	8	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Unknown"	"10 mcg"	19	19	FALSE	FALSE	
@@ -24350,9 +24328,8 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"QDA"	"Unknown"	"15 mcg"	22	20	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"QDA"	"Unknown"		1	4	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SAM"	"Unknown"		4	8	FALSE	FALSE	
+"EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Unknown"	"300 mcg"	19	19	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Unknown"		512	512	FALSE	FALSE	
-"EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STR1"	"Unknown"	"300 mcg"	19	19	FALSE	FALSE	
-"EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Unknown"		512	512	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"SXT"	"Unknown"	"1.25/23.75 mcg"	23	23	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"SXT"	"Unknown"		1	1	FALSE	FALSE	
 "EUCAST 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Unknown"	"30 mcg"	16	16	FALSE	FALSE	
@@ -24860,8 +24837,7 @@ There is not enough information available for the response to voriconazole of in
 "EUCAST 2011"	"human"	"human"	"MIC"		"B_ENTRC"	3	"AMP"	"Unknown"		4	8	FALSE	FALSE	
 "EUCAST 2011"	"human"	"human"	"MIC"		"B_ENTRC"	3	"AMX"	"Unknown"		4	8	FALSE	FALSE	
 "EUCAST 2011"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Unknown"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2011"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEN"	"Unknown"	"30 mcg"	8	8	FALSE	FALSE	
-"EUCAST 2011"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Unknown"		128	128	FALSE	FALSE	
+"EUCAST 2011"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Unknown"		128	128	FALSE	FALSE	
 "EUCAST 2011"	"human"	"human"	"DISK"		"B_ENTRC"	3	"IPM"	"Unknown"	"10 mcg"	21	18	FALSE	FALSE	
 "EUCAST 2011"	"human"	"human"	"MIC"		"B_ENTRC"	3	"IPM"	"Unknown"		4	8	FALSE	FALSE	
 "EUCAST 2011"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Unknown"	"10 mcg"	19	19	FALSE	FALSE	
@@ -25859,8 +25835,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2026"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	TRUE	FALSE	
@@ -25877,7 +25852,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2026"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	TRUE	FALSE	
 "CLSI 2026"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	TRUE	FALSE	
 "CLSI 2026"	"human"	"human"	"DISK"	"Investigational agent"	"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -28486,8 +28460,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2025"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	TRUE	FALSE	
@@ -28504,7 +28477,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2025"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	TRUE	FALSE	
 "CLSI 2025"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	TRUE	FALSE	
 "CLSI 2025"	"human"	"human"	"DISK"	"Investigational agent"	"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -31113,8 +31085,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2024"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	TRUE	FALSE	
@@ -31131,7 +31102,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2024"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	TRUE	FALSE	
 "CLSI 2024"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	TRUE	FALSE	
 "CLSI 2024"	"human"	"human"	"DISK"	"Investigational agent"	"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -33689,8 +33659,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2023"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	TRUE	FALSE	
@@ -33710,7 +33679,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2023"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	TRUE	FALSE	
 "CLSI 2023"	"human"	"human"	"MIC"	"Uncomplicated urinary tract infection"	"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	TRUE	FALSE	
 "CLSI 2023"	"human"	"human"	"DISK"	"Investigational agent"	"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -35834,8 +35802,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -35855,7 +35822,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2022"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -37784,8 +37750,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -37805,7 +37770,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2021"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -39328,8 +39292,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -39349,7 +39312,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2020"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -40840,8 +40802,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -40859,7 +40820,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2019"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -42169,8 +42129,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -42190,7 +42149,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2018"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -43142,8 +43100,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -43163,7 +43120,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2017"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -44108,8 +44064,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -44129,7 +44084,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2016"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -45086,8 +45040,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -45106,7 +45059,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2015"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -46050,8 +46002,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -46070,7 +46021,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2014"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -47008,8 +46958,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -47028,7 +46977,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2013"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	
@@ -47964,8 +47912,7 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GAT"	"Table 2D"	"5 mcg"	18	14	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GAT"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"GEH-S"	"Table 2D"	"120 mcg"	10	6	FALSE	FALSE	
-"CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	560	FALSE	FALSE	
-"CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEN"	"Table 2D"		512	560	FALSE	FALSE	
+"CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"GEH-S"	"Table 2D"		512	1024	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LNZ"	"Table 2D"	"30 mcg"	23	20	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"LNZ"	"Table 2D"		2	8	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"LVX"	"Table 2D"	"5 mcg"	17	13	FALSE	FALSE	
@@ -47984,7 +47931,6 @@ There is not enough information available for the response to voriconazole of in
 "CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"RIF"	"Table 2D"		1	4	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"STH-S"	"Table 2D"	"300 mcg"	10	6	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STH-S"	"Table 2D"		1024	2048	FALSE	FALSE	
-"CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"STR1"	"Table 2D"		1024	2048	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TCY"	"Table 2D"	"30 mcg"	19	14	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"MIC"		"B_ENTRC"	3	"TCY"	"Table 2D"		4	16	FALSE	FALSE	
 "CLSI 2012"	"human"	"human"	"DISK"		"B_ENTRC"	3	"TEC"	"Table 2D"	"30 mcg"	14	10	FALSE	FALSE	

@@ -509,18 +509,18 @@ breakpoints_new <- breakpoints_new |>
 # FIXES FOR WHONET ERRORS ----
 m <- unique(as.double(as.mic(levels(as.mic(1)))))
 
-# WHONET has no >1024 but instead uses 1025, 513, and 129, so as.mic() cannot be used to clean.
-# instead, raise these one higher valid MIC factor level:
+# WHONET has no >1024 but instead uses 1025, 513, 257 and 129, so as.mic() cannot be used to clean.
+# Instead, raise these to the next two-fold dilution, e.g., R 513 to R 1024: the next MIC factor level
+# would be off the two-fold scale, e.g., 560 (#342)
 breakpoints_new |>
   filter(method == "MIC" & (!breakpoint_S %in% c(m, NA))) |>
   distinct(breakpoint_S)
 breakpoints_new |>
   filter(method == "MIC" & (!breakpoint_R %in% c(m, NA))) |>
   distinct(breakpoint_R)
-breakpoints_new[which(breakpoints_new$breakpoint_R == 129), "breakpoint_R"] <- m[which(m == 128) + 1]
-breakpoints_new[which(breakpoints_new$breakpoint_R == 257), "breakpoint_R"] <- m[which(m == 256) + 1]
-breakpoints_new[which(breakpoints_new$breakpoint_R == 513), "breakpoint_R"] <- m[which(m == 512) + 1]
-breakpoints_new[which(breakpoints_new$breakpoint_R == 1025), "breakpoint_R"] <- m[which(m == 1024) + 1]
+off_scale_R <- which(breakpoints_new$method == "MIC" & breakpoints_new$breakpoint_R %in% c(129, 257, 513, 1025))
+breakpoints_new$breakpoint_R[off_scale_R] <- 2^ceiling(log2(breakpoints_new$breakpoint_R[off_scale_R]))
+rm(off_scale_R)
 
 
 # a lot of R breakpoints are missing, but for CLSI this is required and can be set using as.sir(..., substitute_missing_r_breakpoint = TRUE/FALSE, ...)
@@ -556,6 +556,15 @@ breakpoints_new <- breakpoints_new |> filter(mo != as.mo("Achromobacter denitrif
 breakpoints_new |> filter(mo == as.mo("Streptococcus viridans") & ab == "GEN")
 breakpoints_new |> filter(mo == as.mo("Streptococcus viridans") & ab == "GEH")
 breakpoints_new <- breakpoints_new |> filter(!(mo == as.mo("Streptococcus viridans") & ab == "GEN"))
+# The same goes for enterococci: WHONET lists the tests for high-level aminoglycoside resistance twice, under gentamicin-high (GEH) and gentamicin (GEN), and under streptomycin-high (STH) and streptomycin (STR1), with the same values. Neither CLSI nor EUCAST has a regular breakpoint of these agents for enterococci, so the values of GEN and STR1 are removed, unless there is no twin under GEH and STH, in which case they are moved there, so that no guideline year loses a value (#342)
+is_enterococci_hlar <- breakpoints_new$mo == "B_ENTRC" & breakpoints_new$type == "human" & as.character(breakpoints_new$ab) %in% c("GEN", "STR1")
+twin_key <- function(x, ab) paste(ab, x$guideline, x$type, x$host, x$mo, x$method, x$site, x$disk_dose, x$breakpoint_S, x$breakpoint_R)
+hlar_twin <- twin_key(breakpoints_new[is_enterococci_hlar, ], c(GEN = "GEH", STR1 = "STH")[as.character(breakpoints_new$ab[is_enterococci_hlar])]) %in%
+  twin_key(breakpoints_new[as.character(breakpoints_new$ab) %in% c("GEH", "STH"), ], as.character(breakpoints_new$ab[as.character(breakpoints_new$ab) %in% c("GEH", "STH")]))
+message("NOTE: ", sum(hlar_twin), " duplicate row(s) of GEN/STR1 for enterococci removed, ", sum(!hlar_twin), " moved to GEH/STH")
+breakpoints_new$ab[which(is_enterococci_hlar)[!hlar_twin]] <- as.ab(c(GEN = "GEH", STR1 = "STH")[as.character(breakpoints_new$ab[which(is_enterococci_hlar)[!hlar_twin]])])
+breakpoints_new <- breakpoints_new[!seq_len(nrow(breakpoints_new)) %in% which(is_enterococci_hlar)[hlar_twin], ]
+rm(is_enterococci_hlar, twin_key, hlar_twin)
 # Nitrofurantoin in Staph (EUCAST) only applies to S. saprophyticus, while WHONET has the DISK correct but the MIC on genus level
 breakpoints_new$mo[breakpoints_new$mo == "B_STPHY" & breakpoints_new$ab == "NIT" & breakpoints_new$guideline %like% "EUCAST"] <- as.mo("B_STPHY_SPRP")
 

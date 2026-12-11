@@ -1,4 +1,4 @@
-# AMR 3.1.0.9048
+# AMR 3.1.0.9049
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
@@ -7,6 +7,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 ### Breaking
 * Screening breakpoints in `clinical_breakpoints` moved to screening agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEH-S`; use `include_screening = TRUE` for the old behaviour (#328, #347)
 * EUCAST's values for topical use, which are cut-off values and not clinical breakpoints, are now only used by `as.sir()` with `site = "topical"`, which in turn no longer falls back to a systemic breakpoint and returns `NA` without a value for topical use (#347)
+* The tests for high-level aminoglycoside resistance in enterococci are no longer also stored under the regular agents `GEN` and `STR1` in `clinical_breakpoints`, as neither CLSI nor EUCAST has a regular breakpoint of these agents for enterococci, so `as.sir()` now returns `NA` for `GEN` and `STR1` in enterococci; use `GEH` and `STH` for the high-level tests, which are unchanged (#342)
 * `include_screening` in `as.sir()` now defaults to `NULL`, i.e., screening breakpoints for screening agents only (#328)
 * EUCAST breakpoints in brackets were removed from `clinical_breakpoints`, so `as.sir()` can now use broader or PK/PD breakpoints (#327)
 * EUCAST breakpoints of *Vibrio* now only apply to the five species that EUCAST states
@@ -42,6 +43,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 * `clinical_breakpoints` data set
   * EUCAST MIC breakpoints are now stored as the common MIC values of the dilutions EUCAST means, following its note on MIC notation, e.g., 0.064 for 0.06 mg/L, so that `as.sir()` compares MICs literally; these rows have a note starting with or containing `[MIC notation]` (#331)
   * EUCAST's off-scale S breakpoint of 0.001 mg/L is now stored as the lowest MIC level of this package (0.0001 mg/L), with a note `[Off-scale breakpoint]` (#331)
+  * CLSI MIC breakpoints for high-level gentamicin in *Enterococcus* are now S 512 / R 1024 instead of R 560, as WHONET's R 129, 257, 513 and 1025 are now raised to the next two-fold dilution (256, 512, 1024 and 2048) instead of the next MIC level, which was off the two-fold scale; results for MIC values on the two-fold scale are unchanged (#342)
   * EUCAST's topical cut-off values are stored under the regular agent with the site `"Topical"`, e.g., `GEN`; only its screening agents for topical use (nalidixic acid, norfloxacin and pefloxacin) are stored under their screening agent with the site `"Topical, Screen"` (#347)
   * EUCAST's mupirocin breakpoints for nasal decolonisation of *S. aureus* have the site `"Topical, Nasal decolonisation"`, next to the topical cut-off value of the same cell (#329, #347)
   * Removed 13,767 EUCAST blocking rows without effect on `as.sir()` (#326)
