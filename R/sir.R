@@ -1330,7 +1330,7 @@ sir_site_expand <- function(tokens) {
 
 # whether a breakpoint with these sites does not contradict the sites set by the user
 sir_site_fits <- function(breakpoint_tokens, user_tokens) {
-  negated <- function(tokens) sub("^non-", "", tokens[startsWith(tokens, "non-")])
+  negated <- function(tokens) sub("^non-", "", tokens[grepl("^non-", tokens)])
   if (any(negated(breakpoint_tokens) %in% user_tokens) || any(negated(user_tokens) %in% breakpoint_tokens)) {
     return(FALSE)
   }

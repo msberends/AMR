@@ -1,4 +1,4 @@
-# AMR 3.1.0.9044
+# AMR 3.1.0.9045
 
 This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.
 
