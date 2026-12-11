@@ -1861,6 +1861,31 @@ if (getRversion() < "3.3.0") {
       paste0(replicate(times, x), collapse = "")
     }, list(x = x, times = times), MoreArgs = list()), use.names = FALSE)
   }
+  startsWith <- function(x, prefix) {
+    if (!is.character(x) || !is.character(prefix)) {
+      stop("non-character object(s)")
+    }
+    if (length(x) == 0L || length(prefix) == 0L) {
+      return(logical(0))
+    }
+    n <- max(length(x), length(prefix))
+    x <- rep_len(x, n)
+    prefix <- rep_len(prefix, n)
+    substr(x, 1L, nchar(prefix)) == prefix
+  }
+  endsWith <- function(x, suffix) {
+    if (!is.character(x) || !is.character(suffix)) {
+      stop("non-character object(s)")
+    }
+    if (length(x) == 0L || length(suffix) == 0L) {
+      return(logical(0))
+    }
+    n <- max(length(x), length(suffix))
+    x <- rep_len(x, n)
+    suffix <- rep_len(suffix, n)
+    nc <- nchar(x)
+    substr(x, nc - nchar(suffix) + 1L, nc) == suffix
+  }
 }
 
 if (getRversion() < "3.5.0") {
