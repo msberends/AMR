@@ -1,4 +1,4 @@
-# AMR 3.1.0.9053
+# AMR 3.1.0.9054
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 

@@ -232,7 +232,9 @@ Date: 2026-03-07
 
 ## GitHub actions as amr-pkg-bot
 
-All GitHub actions on this repository go through the AMR-bot GitHub App, which shows as `amr-pkg-bot[bot]`, never through the maintainer's own token as msberends. This covers creating issues, comments, reviews, pull requests, merges and pushes. A plain `gh` runs as msberends and must not be used for these.
+GitHub actions on this repository go through the AMR-bot GitHub App, which shows as `amr-pkg-bot[bot]`, not through the maintainer's own token as msberends. This covers creating issues, pull requests, merges and pushes, and comments and reviews that only state facts, such as the commit that fixed an issue or the outcome of an analysis.
+
+The bot never interacts with people: it does not address, thank, answer or engage with anyone, it only states. Any comment or review that addresses or responds to a person (e.g. thanking a reporter, explaining a fix to them, answering a question) is posted as the maintainer with a plain `gh`, which runs as msberends. The same applies to anything written "on behalf of" the maintainer.
 
 - `amr-bot <gh arguments>` runs `gh` as the bot, e.g. `amr-bot pr create ...`, `amr-bot issue comment ...`
 - `amr-bot git push ...` pushes with the bot's installation token
@@ -240,7 +242,7 @@ All GitHub actions on this repository go through the AMR-bot GitHub App, which s
 
 The helper is `~/.local/bin/amr-bot`, with its configuration in `~/.config/amr-bot/`. It looks up the installation from the `origin` remote, so run it from inside this repository (or set `AMR_BOT_OWNER`). The App is installed on `msberends/AMR` only.
 
-Commits keep the maintainer as sole author; only the push, PR, comments and merges are by the bot. The bot is a bypass actor on the ruleset protecting `main`, so it can merge without passing checks and push directly to `main`, but only do either when the maintainer explicitly says so.
+Commits keep the maintainer as sole author; only the push, PR, statements and merges are by the bot. The bot is a bypass actor on the ruleset protecting `main`, so it can merge without passing checks and push directly to `main`, but only do either when the maintainer explicitly says so.
 
 ## Internal State
 
