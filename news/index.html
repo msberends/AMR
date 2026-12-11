@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9045</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9046</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,11 +49,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.0.9045" id="amr-3109045">AMR 3.1.0.9045<a class="anchor" aria-label="anchor" href="#amr-3109045"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.1.0.9046" id="amr-3109046">AMR 3.1.0.9046<a class="anchor" aria-label="anchor" href="#amr-3109046"></a></h2>
 <p>This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.</p>
 <p>It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.</p>
 <div class="section level4">
-<h4 id="breaking-3-1-0-9045">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9045"></a></h4>
+<h4 id="breaking-3-1-0-9046">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9046"></a></h4>
 <ul><li>Screening breakpoints in <code>clinical_breakpoints</code> moved to screening agents, e.g., from <code>FOX</code> to <code>FOX-S</code> and from <code>GEH</code> to <code>GEN-S</code>; use <code>include_screening = TRUE</code> for the old behaviour (<a href="https://github.com/msberends/AMR/issues/328" class="external-link">#328</a>)</li>
 <li>
 <code>include_screening</code> in <code><a href="../reference/as.sir.html">as.sir()</a></code> now defaults to <code>NULL</code>, i.e., screening breakpoints for screening agents only (<a href="https://github.com/msberends/AMR/issues/328" class="external-link">#328</a>)</li>
@@ -71,7 +71,7 @@
 <li>The EUCAST 2026 breakpoint rules of <code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code> are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the <code>clinical_breakpoints</code> data set follow, so the default of <code>version_breakpoints</code> is now <code>16.1</code> and <code>version_breakpoints = 16.0</code> is no longer accepted</li>
 </ul></div>
 <div class="section level4">
-<h4 id="new-3-1-0-9045">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9045"></a></h4>
+<h4 id="new-3-1-0-9046">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9046"></a></h4>
 <ul><li>
 <strong>Site of infection</strong>
 <ul><li>
@@ -102,7 +102,7 @@
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="changed-3-1-0-9045">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9045"></a></h4>
+<h4 id="changed-3-1-0-9046">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9046"></a></h4>
 <ul><li>SIR interpretation (<code><a href="../reference/as.sir.html">as.sir()</a></code>)
 <ul><li>
 <code><a href="../reference/as.sir.html">sir_interpretation_history()</a></code> now shows the agent that holds the breakpoint used, e.g., <code>FOX-S</code> when <code>FOX</code> is interpreted with <code>include_screening = TRUE</code>
@@ -188,7 +188,7 @@
 <em>Morganella</em> now uses the breakpoints of Enterobacterales or Morganellaceae, not of <em>M. morganii</em> (<a href="https://github.com/msberends/AMR/issues/330" class="external-link">#330</a>)</li>
 </ul></div>
 <div class="section level4">
-<h4 id="other-3-1-0-9045">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9045"></a></h4>
+<h4 id="other-3-1-0-9046">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9046"></a></h4>
 <ul><li>The <code><a href="../reference/first_isolate.html">first_isolate()</a></code> documentation now explains first isolates per additional variable (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
 <li>Rewrote the manual index on the website</li>
 <li>Fixed a link and added MycoBank in the <em>Welcome to AMR</em> vignette (<a href="https://github.com/msberends/AMR/issues/325" class="external-link">#325</a>)</li>
