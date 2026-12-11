@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9050
+## AMR 3.1.0.9051
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -11,6 +11,23 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
 
 #### Breaking
 
+- [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) now returns
+  `NA` with a warning for Enterobacterales under CLSI 2011-2019, instead
+  of applying the generic breakpoints of CLSI Table 2B-5 (other
+  non-Enterobacterales). The CLSI breakpoints for Enterobacterales
+  before 2020 are missing from the source, WHONET AMRIE, except for
+  cefazolin, and this affected all earlier versions of this package from
+  at least AMR 1.7.1. The fallback applied more lenient breakpoints to
+  e.g. third-generation cephalosporins, aztreonam, cefepime,
+  carbapenems, and in CLSI 2019 to ciprofloxacin and levofloxacin, which
+  underestimated resistance. To find affected results, run
+  [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) with an
+  earlier version: in
+  [`sir_interpretation_history()`](https://amr-for-r.org/reference/as.sir.md),
+  these are the Enterobacterales in `mo_given` with a `ref_table` of
+  Table 2B-5. More specific breakpoints, e.g., for *Salmonella*, still
+  apply. `clinical_breakpoints` now contains blocking rows for these
+  combinations ([\#335](https://github.com/msberends/AMR/issues/335))
 - Screening breakpoints in `clinical_breakpoints` moved to screening
   agents, e.g., from `FOX` to `FOX-S` and from `GEH` to `GEH-S`; use
   `include_screening = TRUE` for the old behaviour
