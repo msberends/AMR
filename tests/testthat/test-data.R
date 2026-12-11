@@ -845,3 +845,16 @@ test_that("clinical_breakpoints: WHONET codes that are another agent here are re
   cxm_2011 <- cb[cb$guideline == "EUCAST 2011" & cb$ab == "CXM" & cb$method == "MIC" & cb$mo %in% as.mo(c("Haemophilus influenzae", "Moraxella catarrhalis")), , drop = FALSE]
   expect_true(all(cxm_2011$breakpoint_R == 2))
 })
+
+test_that("antimicrobials: every antimicrobial with an ATC code has its ATC groups (#340)", {
+  skip_on_cran()
+  ab <- AMR::antimicrobials
+  has_atc <- vapply(FUN.VALUE = logical(1), ab$atc, function(x) any(!is.na(x) & x != ""))
+  expect_identical(as.character(ab$ab[has_atc & (is.na(ab$atc_group1) | is.na(ab$atc_group2))]), character(0))
+  # the reported examples, and groups that were wrong or outdated before (#340)
+  expect_identical(ab_atc_group1(c("OMC", "CPT"), language = NULL), c("Tetracyclines", "Other beta-lactam antibacterials"))
+  expect_identical(ab_atc_group2(c("OMC", "CPT"), language = NULL), c("Tetracyclines", "Other cephalosporins and penems"))
+  expect_identical(ab_atc_group2(c("PEN", "FLU", "RBC"), language = NULL), c("Beta-lactamase sensitive penicillins", "Triazole and tetrazole derivatives", "Cyclin-dependent kinase (CDK) inhibitors"))
+  # veterinary-only antimicrobials take their groups from the ATCvet code
+  expect_identical(ab_atc_group2("FOV", language = NULL), "Third-generation cephalosporins")
+})

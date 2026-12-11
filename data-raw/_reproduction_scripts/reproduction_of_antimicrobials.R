@@ -1185,6 +1185,43 @@ antimicrobials$atc[to_update] <- updated_atc[to_update]
 # DO NOT FORGET TO UPDATE R/aa_globals.R!
 
 
+# update ATC groups from WHOCC website ------------------------------------
+
+# atc_group1 is the name of the 3rd ATC level (pharmacological subgroup) in sentence case, atc_group2 the name of the 4th ATC level (chemical subgroup) as given by the WHOCC
+# both are taken from one primary ATC code: the first human J code (systemic use), else the first D01B code (antifungals for systemic use), else the first other human code, else the first QJ code, else the first ATCvet code
+# this must run after every update of the ATC codes above, so that the groups always follow the codes (#340)
+get_primary_atc <- function(atc) {
+  atc <- sort(atc[!is.na(atc) & atc != ""])
+  if (length(atc) == 0) {
+    return(NA_character_)
+  }
+  preferred <- c(
+    grep("^J", atc),
+    grep("^D01B", atc),
+    grep("^[A-PR-Z]", atc),
+    grep("^QJ", atc),
+    seq_along(atc)
+  )
+  atc[preferred[1]]
+}
+sentence_case <- function(x) paste0(substr(x, 1, 1), tolower(substring(x, 2)))
+
+primary_atc <- vapply(FUN.VALUE = character(1), antimicrobials$atc, get_primary_atc)
+for (i in which(!is.na(primary_atc))) {
+  message("Retrieving ATC groups of ", antimicrobials$name[i], " (", primary_atc[i], ")")
+  # returns the names of ATC levels 1 to 4
+  atc_groups <- atc_online_groups(primary_atc[i])
+  if (length(atc_groups) != 4) {
+    warning("ATC groups of ", primary_atc[i], " could not be retrieved, keeping current values")
+    next
+  }
+  antimicrobials$atc_group1[i] <- sentence_case(atc_groups[3])
+  antimicrobials$atc_group2[i] <- atc_groups[4]
+  # let the WHO server rest - they might have a limitation on the queries per second
+  Sys.sleep(0.25)
+}
+
+
 # update DDDs from WHOCC website ------------------------------------------
 
 ddd_oral <- rep(NA_real_, nrow(antimicrobials))

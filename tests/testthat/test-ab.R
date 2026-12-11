@@ -115,3 +115,13 @@ test_that("test-ab.R", {
   # expect_warning(x[[1]] <- "invalid code")
   # expect_warning(c(x[1], "test"))
 })
+
+test_that("as.ab() recognises combinations written as abbreviated parts", {
+  expect_identical(
+    as.character(as.ab(c("Pip-Tazo", "pip/tazo", "pip tazo", "PIP-TAZ", "Pip+Tazo", "pip and tazo", "Tazo-Pip"), info = FALSE)),
+    rep("TZP", 7)
+  )
+  expect_identical(as.character(as.ab(c("Amox-Clav", "Clav-Amox", "Trim-Sulfa", "Sulfa-Trim"), info = FALSE)), c("AMC", "AMC", "SXT", "SXT"))
+  # single agents and names with more than one word are unaffected
+  expect_identical(as.character(as.ab(c("Pip", "Tazo", "fusidic acid", "amphotericin B", "clavulanic acid"), info = FALSE)), c("PIP", "TAZ", "FUS", "AMB", "CLA1"))
+})

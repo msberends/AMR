@@ -1,4 +1,4 @@
-# AMR 3.1.0.9052
+# AMR 3.1.0.9053
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -84,6 +84,14 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
   * Enterobacterales: susceptibility to cefadroxil or cefalexin now only infers cefazolin I in *E. coli* and *Klebsiella* spp. (except *K. aerogenes*), the organisms for which EUCAST gives cefazolin breakpoints (v12 to v16), instead of in all Enterobacterales
   * Expert Rules v3.3 now use `FOX-S` and `OXA-S`, and no longer report cefaclor S in *S. pneumoniae*, and apply the rule inferring azithromycin and clarithromycin from erythromycin only to *C. jejuni* and *C. coli* instead of all *Campylobacter* spp.
   * The warning on values not overwritten now only appears if a value would have changed, and in every call, also in repeated calls from the same function such as in `lapply()`
+* Antimicrobial coercion (`as.ab()`)
+  * Combinations written as abbreviated parts are now recognised in either order, e.g., `"Pip-Tazo"`, `"pip/tazo"` and `"Tazo-Pip"` now return piperacillin/tazobactam instead of thiacetazone
+* `antimicrobials` data set
+  * Added the ATC groups (`atc_group1` and `atc_group2`) of 92 antimicrobials that had an ATC code without them, e.g., omadacycline and ceftaroline, so that `ab_atc_group1()` and `ab_atc_group2()` no longer return `NA` for these (#340)
+  * Corrected the ATC groups of 12 antimicrobials to those of the WHOCC, e.g., benzylpenicillin now has "Beta-lactamase sensitive penicillins" instead of "Combinations of antibacterials", and the triazole antifungals have the current name "Triazole and tetrazole derivatives" (#340)
+  * Following these ATC groups, `macrolides()` no longer selects pirlimycin, which is a lincosamide, and `trimethoprims()` now also selects sulfachlorpyridazine, as it already did for all other sulfonamides (#340)
+* `atc_online_groups()`
+  * Fixed returning no groups for ATCvet codes, e.g., `"QJ01DD91"`
 * `age()`
   * Fixed `exact = TRUE` for dates of birth on 29 February
 * *Morganella* now uses the breakpoints of Enterobacterales or Morganellaceae, not of *M. morganii* (#330)

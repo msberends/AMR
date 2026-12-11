@@ -142,11 +142,11 @@ atc_online_property <- function(atc_code,
     atc_url <- sub("%s", atc_code[i], atc_url, fixed = TRUE)
 
     if (property == "groups") {
+      # the hierarchical groups are bold links, on ATC pages as separate elements and on ATCvet pages all within one paragraph
       out <- tryCatch(
         read_html(atc_url) %pm>%
           html_node("#content") %pm>%
-          html_children() %pm>%
-          html_node("a"),
+          html_nodes("b > a"),
         error = function(e) NULL
       )
       if (is.null(out)) {
@@ -158,10 +158,10 @@ atc_online_property <- function(atc_code,
       hrefs <- out %pm>% html_attr("href")
       # get text of items
       texts <- out %pm>% html_text()
-      # select only text items where URL like "code="
-      texts <- texts[grepl("?code=", tolower(hrefs), fixed = TRUE)]
-      # last one is antibiotics, skip it
-      texts <- texts[seq_len(length(texts)) - 1]
+      # get the ATC code of each item from its URL
+      codes <- toupper(gsub(".*[?&]code=([A-Za-z0-9]+).*", "\\1", hrefs, perl = TRUE))
+      # keep only the groups, not the substance itself (ATCvet pages list it in bold too)
+      texts <- texts[grepl("code=", hrefs, ignore.case = TRUE) & codes != toupper(atc_code[i])]
       returnvalue <- c(list(texts), returnvalue)
     } else {
       out <- tryCatch(
