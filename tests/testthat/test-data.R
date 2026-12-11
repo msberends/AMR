@@ -710,10 +710,13 @@ test_that("clinical_breakpoints: EUCAST breakpoints stated in the Notes (#329)",
   # hedged statements are not taken over
   expect_false(any(as.character(cb$ab) == "OXA-S" & as.character(cb$mo) == "B_STPHY_AURS" & cb$method == "MIC" & !is.na(cb$breakpoint_R)))
   # mupirocin for nasal decolonisation, which changed over the years
-  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "MIC", "Topical"), c(1, 256))
-  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "DISK", "Topical"), c(30, 18))
-  expect_identical(bp("EUCAST 2026", "MUP", "S. aureus", "MIC", "Topical"), c(1, 1))
-  expect_identical(bp("EUCAST 2026", "MUP", "S. aureus", "DISK", "Topical"), c(30, 30))
+  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "MIC", "Topical, Nasal decolonisation"), c(1, 256))
+  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "DISK", "Topical, Nasal decolonisation"), c(30, 18))
+  expect_identical(bp("EUCAST 2026", "MUP", "S. aureus", "MIC", "Topical, Nasal decolonisation"), c(1, 1))
+  expect_identical(bp("EUCAST 2026", "MUP", "S. aureus", "DISK", "Topical, Nasal decolonisation"), c(30, 30))
+  # next to the topical cut-off value of the same cell, as in AMR 3.1.0 (#347)
+  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "MIC", "Topical"), c(1, 1))
+  expect_identical(bp("EUCAST 2023", "MUP", "S. aureus", "DISK", "Topical"), c(30, 30))
   # meropenem in other infections than meningitis for N. meningitidis, stated in EUCAST 2021
   expect_identical(bp("EUCAST 2021", "MEM", "N. meningitidis", "MIC", "Non-meningitis"), c(0.25, 0.25))
   # Bacteroides extends to these taxa for both methods, unlike H. influenzae, which extends for MIC only

@@ -2583,7 +2583,7 @@ for (i in seq_len(nrow(eucast_note_rules))) {
 #     itself (an isolate only identified as CoNS) gets 25 mm.
 #  4. The oxacillin disk for staphylococci in which cefoxitin is less predictive, e.g. S. pseudintermedius: "Use the oxacillin 1 ug disk with zone diameter breakpoints S>=20, R<20 mm". Stored under OXA-S.
 #  5. The oxacillin MIC for coagulase-negative staphylococci: "For coagulase-negative staphylococci other than S. saprophyticus and S. lugdunensis, the oxacillin MIC in methicillin resistant isolates is >0.25 mg/L". Stored under OXA-S, with blocking rows for these two species. The oxacillin statements for S. aureus, S. lugdunensis and S. saprophyticus read "mostly methicillin resistant", and are hedged, unlike the cefoxitin statements.
-#  6. Mupirocin for nasal decolonisation of S. aureus: "Breakpoints for nasal decontamination S <=1, R >256 mg/L (S >=30, R <18 mm for the mupirocin 200 ug disk)". These are clinical breakpoints, which replace the topical cut-off value of the same cell, under MUP with site "Topical" (#347).
+#  6. Mupirocin for nasal decolonisation of S. aureus: "Breakpoints for nasal decontamination S <=1, R >256 mg/L (S >=30, R <18 mm for the mupirocin 200 ug disk)". These are clinical breakpoints for an indication of their own, stored under MUP with site "Topical, Nasal decolonisation", next to the topical cut-off value of the same cell, which keeps site "Topical" (#347).
 #  7. Meropenem for N. meningitidis in other infections: "The meningitis breakpoint can be used to categorise meropenem for other serious infections".
 # Not taken over: statements about a surrogate agent without an agent of its own in this package (kanamycin for amikacin), provisional values (pretomanid), statements about wild-type populations, about countries that prefer another approach, and about inferring other agents.
 # Statements that are not breakpoints, such as ECOFFs ("There are no clinical
@@ -2679,18 +2679,15 @@ for (r in seq_len(nrow(oxa_mic))) {
 }
 # 6. mupirocin for nasal decolonisation; both notations of the zone diameters occur
 mupirocin_rule <- "Breakpoints for nasal de[a-z]+[^(]*S \u2264([0-9]+), R >([0-9]+) mg/L \\((?:disk diffusion with mupirocin 200 .?g disk )?S \u2265([0-9]+), R <([0-9]+) mm"
-is_mupirocin_cell <- breakpoints_eucast$ab %in% "MUP" & breakpoints_eucast$site %in% "Topical" & grepl("Breakpoints for nasal de", squish(breakpoints_eucast$note), fixed = TRUE)
-mupirocin_rows <- breakpoints_eucast[is_mupirocin_cell, , drop = FALSE]
+mupirocin_rows <- breakpoints_eucast |>
+  filter(ab == "MUP", site %in% "Topical", grepl("Breakpoints for nasal de", squish(note), fixed = TRUE))
 if (nrow(mupirocin_rows) == 0) stop("no mupirocin breakpoints for nasal decolonisation found")
-# the breakpoints replace the topical cut-off value of the same cell
-breakpoints_eucast <- breakpoints_eucast[!is_mupirocin_cell, , drop = FALSE]
-rm(is_mupirocin_cell)
 for (r in seq_len(nrow(mupirocin_rows))) {
   m <- regmatches(squish(mupirocin_rows$note[r]), regexec(mupirocin_rule, squish(mupirocin_rows$note[r])))[[1]]
   if (length(m) != 5) stop("unexpected wording of the mupirocin breakpoints in the note of ", mupirocin_rows$guideline[r], ": ", substr(mupirocin_rows$note[r], 1, 300))
   values <- if (mupirocin_rows$method[r] == "MIC") m[2:3] else m[4:5]
   derived_rows[[length(derived_rows) + 1]] <- mupirocin_rows[r, ] |>
-    mutate(breakpoint_S = values[1], breakpoint_R = values[2])
+    mutate(site = "Topical, Nasal decolonisation", breakpoint_S = values[1], breakpoint_R = values[2])
 }
 # 7. meropenem for N. meningitidis
 meropenem_rule <- "The meningitis breakpoint can be used to categorise meropenem for other serious infections"

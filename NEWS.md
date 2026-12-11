@@ -20,7 +20,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
 
 ### New
 * **Site of infection**
-  * `as.sir()` gained the argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`, `"mastitis"` or a column name
+  * `as.sir()` gained the argument `site`, e.g., `"meningitis"`, `"iv"`, `"uti"`, `"mastitis"`, `"topical"`, `"decolonisation"` or a column name; it also accepts the sites as used in `clinical_breakpoints`, e.g., `"Intravenous"`, all case-insensitive (#347)
   * `sir_interpretation_history()` now holds the site used and notes all assumptions on sites
 * **Screening agents**
   * New screening agents `ERY-S`, and `GEH-S` and `STH-S` for the tests for high-level aminoglycoside resistance, in `antimicrobials` (#328, #347)
@@ -43,7 +43,7 @@ It also adds a `site` argument to `as.sir()`, moves screening breakpoints to scr
   * EUCAST MIC breakpoints are now stored as the common MIC values of the dilutions EUCAST means, following its note on MIC notation, e.g., 0.064 for 0.06 mg/L, so that `as.sir()` compares MICs literally; these rows have a note starting with or containing `[MIC notation]` (#331)
   * EUCAST's off-scale S breakpoint of 0.001 mg/L is now stored as the lowest MIC level of this package (0.0001 mg/L), with a note `[Off-scale breakpoint]` (#331)
   * EUCAST's topical cut-off values are stored under the regular agent with the site `"Topical"`, e.g., `GEN`; only its screening agents for topical use (nalidixic acid, norfloxacin and pefloxacin) are stored under their screening agent with the site `"Topical, Screen"` (#347)
-  * For *S. aureus*, EUCAST's mupirocin breakpoints for nasal decolonisation replace the topical cut-off value of the same cell (#347)
+  * EUCAST's mupirocin breakpoints for nasal decolonisation of *S. aureus* have the site `"Topical, Nasal decolonisation"`, next to the topical cut-off value of the same cell (#329, #347)
   * Removed 13,767 EUCAST blocking rows without effect on `as.sir()` (#326)
   * *Bacteroides* breakpoints now also apply to zone diameters of *Parabacteroides* and *Phocaeicola* (#329)
   * EUCAST antifungal breakpoints for 2018 to 2026 are now taken from the EUCAST antifungal breakpoint tables v9.0 to v12.1, and a version applies to every guideline year until a later version replaces it, e.g., v10.0 to EUCAST 2020 to 2023; the non-species related breakpoints of v9.0 to v11.0 for *Aspergillus* now apply to that genus only, while those for *Candida* remain the last resort for all organisms

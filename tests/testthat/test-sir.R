@@ -672,11 +672,16 @@ test_that("as.sir() takes the site of a breakpoint into account", {
   expect_identical(sort(names(AMR:::SIR_SITE_PATTERNS)), sort(AMR:::SIR_SITE_ORDER))
   expect_identical(
     AMR:::SIR_SITE_ORDER,
-    c("systemic", "iv", "meningitis", "endocarditis", "pneumonia", "mastitis", "respiratory", "metritis", "genital", "intestinal", "other", "non-meningitis", "non-endocarditis", "non-pneumonia", "extraintestinal", "soft tissue", "skin", "wounds", "inhaled", "oral", "prophylaxis", "uti", "screen", "topical")
+    c("systemic", "iv", "meningitis", "endocarditis", "pneumonia", "mastitis", "respiratory", "metritis", "genital", "intestinal", "other", "non-meningitis", "non-endocarditis", "non-pneumonia", "extraintestinal", "soft tissue", "skin", "wounds", "inhaled", "oral", "prophylaxis", "uti", "screen", "topical", "decolonisation")
   )
 
   # the fixed codes, all other values give an error
   expect_identical(AMR:::sir_site_normalise(c("Meningitis", "iv, meningitis", NA)), c("meningitis", "iv,meningitis", NA))
+  # also the sites as used in clinical_breakpoints, case-insensitive (#347)
+  expect_identical(
+    AMR:::sir_site_normalise(c("Intravenous", "UNCOMPLICATED URINARY TRACT INFECTION", "Topical, Nasal decolonisation", "decolonisation")),
+    c("iv", "uti", "topical,decolonisation", "topical,decolonisation")
+  )
   expect_error(as.sir(as.mic(1), mo = "E. coli", ab = "AMC", site = "brain", info = FALSE))
   expect_error(as.sir(as.mic(1), mo = "E. coli", ab = "AMC", site = "uti", uti = FALSE, info = FALSE))
 
@@ -811,6 +816,20 @@ test_that("as.sir() only uses values for topical use with site = 'topical' (#347
   history <- sir_interpretation_history(clean = TRUE)
   expect_identical(history$site, "Topical")
   expect_match(history$notes, "not a clinical breakpoint", fixed = TRUE)
+  # mupirocin in S. aureus: the topical cut-off value, and the breakpoints for nasal decolonisation, which EUCAST 2020-2023 set at R > 256 mg/L
+  mup <- as.mic(c(1, 8, 512))
+  expect_identical(sir(mup, "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022"), rep(NA_character_, 3))
+  expect_identical(sir(mup, "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022", site = "topical"), c("S", "R", "R"))
+  expect_identical(sir(mup, "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022", site = "decolonisation"), c("S", "I", "R"))
+  expect_identical(sir(mup, "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022", site = "Topical, Nasal decolonisation"), c("S", "I", "R"))
+  expect_identical(sir(mup, "Staphylococcus aureus", "MUP", guideline = "EUCAST 2026", site = "decolonisation"), c("S", "R", "R"))
+  # decolonisation contradicts another indication
+  expect_identical(sir(as.mic(8), "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022", site = "topical, skin"), "R")
+  sir_interpretation_history(clean = TRUE)
+  sir(as.mic(8), "Staphylococcus aureus", "MUP", guideline = "EUCAST 2022", site = "decolonisation")
+  history <- sir_interpretation_history(clean = TRUE)
+  expect_identical(history$site, "Topical, Nasal decolonisation")
+  expect_false(grepl("not a clinical breakpoint", history$notes, fixed = TRUE))
 })
 
 test_that("MIC breakpoints are compared literally, as the dilutions EUCAST means (#331)", {
