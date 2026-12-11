@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9048</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9049</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,13 +49,14 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.0.9048" id="amr-3109048">AMR 3.1.0.9048<a class="anchor" aria-label="anchor" href="#amr-3109048"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.1.0.9049" id="amr-3109049">AMR 3.1.0.9049<a class="anchor" aria-label="anchor" href="#amr-3109049"></a></h2>
 <p>This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.</p>
 <p>It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.</p>
 <div class="section level4">
-<h4 id="breaking-3-1-0-9048">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9048"></a></h4>
+<h4 id="breaking-3-1-0-9049">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9049"></a></h4>
 <ul><li>Screening breakpoints in <code>clinical_breakpoints</code> moved to screening agents, e.g., from <code>FOX</code> to <code>FOX-S</code> and from <code>GEH</code> to <code>GEH-S</code>; use <code>include_screening = TRUE</code> for the old behaviour (<a href="https://github.com/msberends/AMR/issues/328" class="external-link">#328</a>, <a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>EUCAST’s values for topical use, which are cut-off values and not clinical breakpoints, are now only used by <code><a href="../reference/as.sir.html">as.sir()</a></code> with <code>site = "topical"</code>, which in turn no longer falls back to a systemic breakpoint and returns <code>NA</code> without a value for topical use (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
+<li>The tests for high-level aminoglycoside resistance in enterococci are no longer also stored under the regular agents <code>GEN</code> and <code>STR1</code> in <code>clinical_breakpoints</code>, as neither CLSI nor EUCAST has a regular breakpoint of these agents for enterococci, so <code><a href="../reference/as.sir.html">as.sir()</a></code> now returns <code>NA</code> for <code>GEN</code> and <code>STR1</code> in enterococci; use <code>GEH</code> and <code>STH</code> for the high-level tests, which are unchanged (<a href="https://github.com/msberends/AMR/issues/342" class="external-link">#342</a>)</li>
 <li>
 <code>include_screening</code> in <code><a href="../reference/as.sir.html">as.sir()</a></code> now defaults to <code>NULL</code>, i.e., screening breakpoints for screening agents only (<a href="https://github.com/msberends/AMR/issues/328" class="external-link">#328</a>)</li>
 <li>EUCAST breakpoints in brackets were removed from <code>clinical_breakpoints</code>, so <code><a href="../reference/as.sir.html">as.sir()</a></code> can now use broader or PK/PD breakpoints (<a href="https://github.com/msberends/AMR/issues/327" class="external-link">#327</a>)</li>
@@ -72,7 +73,7 @@
 <li>The EUCAST 2026 breakpoint rules of <code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code> are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the <code>clinical_breakpoints</code> data set follow, so the default of <code>version_breakpoints</code> is now <code>16.1</code> and <code>version_breakpoints = 16.0</code> is no longer accepted</li>
 </ul></div>
 <div class="section level4">
-<h4 id="new-3-1-0-9048">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9048"></a></h4>
+<h4 id="new-3-1-0-9049">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9049"></a></h4>
 <ul><li>
 <strong>Site of infection</strong>
 <ul><li>
@@ -103,7 +104,7 @@
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="changed-3-1-0-9048">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9048"></a></h4>
+<h4 id="changed-3-1-0-9049">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9049"></a></h4>
 <ul><li>SIR interpretation (<code><a href="../reference/as.sir.html">as.sir()</a></code>)
 <ul><li>
 <code><a href="../reference/as.sir.html">sir_interpretation_history()</a></code> now shows the agent that holds the breakpoint used, e.g., <code>FOX-S</code> when <code>FOX</code> is interpreted with <code>include_screening = TRUE</code>
@@ -117,6 +118,7 @@
 <code>clinical_breakpoints</code> data set
 <ul><li>EUCAST MIC breakpoints are now stored as the common MIC values of the dilutions EUCAST means, following its note on MIC notation, e.g., 0.064 for 0.06 mg/L, so that <code><a href="../reference/as.sir.html">as.sir()</a></code> compares MICs literally; these rows have a note starting with or containing <code>[MIC notation]</code> (<a href="https://github.com/msberends/AMR/issues/331" class="external-link">#331</a>)</li>
 <li>EUCAST’s off-scale S breakpoint of 0.001 mg/L is now stored as the lowest MIC level of this package (0.0001 mg/L), with a note <code>[Off-scale breakpoint]</code> (<a href="https://github.com/msberends/AMR/issues/331" class="external-link">#331</a>)</li>
+<li>CLSI MIC breakpoints for high-level gentamicin in <em>Enterococcus</em> are now S 512 / R 1024 instead of R 560, as WHONET’s R 129, 257, 513 and 1025 are now raised to the next two-fold dilution (256, 512, 1024 and 2048) instead of the next MIC level, which was off the two-fold scale; results for MIC values on the two-fold scale are unchanged (<a href="https://github.com/msberends/AMR/issues/342" class="external-link">#342</a>)</li>
 <li>EUCAST’s topical cut-off values are stored under the regular agent with the site <code>"Topical"</code>, e.g., <code>GEN</code>; only its screening agents for topical use (nalidixic acid, norfloxacin and pefloxacin) are stored under their screening agent with the site <code>"Topical, Screen"</code> (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>EUCAST’s mupirocin breakpoints for nasal decolonisation of <em>S. aureus</em> have the site <code>"Topical, Nasal decolonisation"</code>, next to the topical cut-off value of the same cell (<a href="https://github.com/msberends/AMR/issues/329" class="external-link">#329</a>, <a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>Removed 13,767 EUCAST blocking rows without effect on <code><a href="../reference/as.sir.html">as.sir()</a></code> (<a href="https://github.com/msberends/AMR/issues/326" class="external-link">#326</a>)</li>
@@ -190,7 +192,7 @@
 <em>Morganella</em> now uses the breakpoints of Enterobacterales or Morganellaceae, not of <em>M. morganii</em> (<a href="https://github.com/msberends/AMR/issues/330" class="external-link">#330</a>)</li>
 </ul></div>
 <div class="section level4">
-<h4 id="other-3-1-0-9048">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9048"></a></h4>
+<h4 id="other-3-1-0-9049">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9049"></a></h4>
 <ul><li>The <code><a href="../reference/as.sir.html">as.sir()</a></code> documentation now explains the use of EUCAST’s values for topical use in a new section <em>Topical Use</em> (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>The <code><a href="../reference/first_isolate.html">first_isolate()</a></code> documentation now explains first isolates per additional variable (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
 <li>Rewrote the manual index on the website</li>

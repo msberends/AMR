@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9048
+## AMR 3.1.0.9049
 
 This version fixes a critical bug in WISCA that underestimated all
 coverages since AMR 3.0.0. Please re-run your WISCA analyses.
@@ -22,6 +22,14 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
   `site = "topical"`, which in turn no longer falls back to a systemic
   breakpoint and returns `NA` without a value for topical use
   ([\#347](https://github.com/msberends/AMR/issues/347))
+- The tests for high-level aminoglycoside resistance in enterococci are
+  no longer also stored under the regular agents `GEN` and `STR1` in
+  `clinical_breakpoints`, as neither CLSI nor EUCAST has a regular
+  breakpoint of these agents for enterococci, so
+  [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) now returns
+  `NA` for `GEN` and `STR1` in enterococci; use `GEH` and `STH` for the
+  high-level tests, which are unchanged
+  ([\#342](https://github.com/msberends/AMR/issues/342))
 - `include_screening` in
   [`as.sir()`](https://amr-for-r.org/reference/as.sir.md) now defaults
   to `NULL`, i.e., screening breakpoints for screening agents only
@@ -120,6 +128,12 @@ breakpoints to screening agents, and cleans up EUCAST blocking rows.
     lowest MIC level of this package (0.0001 mg/L), with a note
     `[Off-scale breakpoint]`
     ([\#331](https://github.com/msberends/AMR/issues/331))
+  - CLSI MIC breakpoints for high-level gentamicin in *Enterococcus* are
+    now S 512 / R 1024 instead of R 560, as WHONET’s R 129, 257, 513 and
+    1025 are now raised to the next two-fold dilution (256, 512, 1024
+    and 2048) instead of the next MIC level, which was off the two-fold
+    scale; results for MIC values on the two-fold scale are unchanged
+    ([\#342](https://github.com/msberends/AMR/issues/342))
   - EUCAST’s topical cut-off values are stored under the regular agent
     with the site `"Topical"`, e.g., `GEN`; only its screening agents
     for topical use (nalidixic acid, norfloxacin and pefloxacin) are

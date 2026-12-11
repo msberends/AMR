@@ -26,7 +26,7 @@ clinical_breakpoints
 ## Format
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 49
-298 observations and 15 variables:
+244 observations and 15 variables:
 
 - `guideline`  
   Name of the guideline
@@ -240,7 +240,7 @@ repository](https://github.com/msberends/AMR/tree/main/data-raw/datasets).
 
 ``` r
 clinical_breakpoints
-#> # A tibble: 49,298 × 15
+#> # A tibble: 49,244 × 15
 #>    guideline   type  host  method site    mo            rank_index ab   ref_tbl 
 #>    <chr>       <chr> <chr> <chr>  <chr>   <mo>               <dbl> <ab> <chr>   
 #>  1 EUCAST 2026 human human DISK   NA      B_ACHRMB_XYLS          2 MEM  A.xylos…
@@ -253,7 +253,7 @@ clinical_breakpoints
 #>  8 EUCAST 2026 human human MIC    Infect… B_ACNTB                3 AMK  Acineto…
 #>  9 EUCAST 2026 human human DISK   NA      B_ACNTB                3 CIP  Acineto…
 #> 10 EUCAST 2026 human human DISK   Topical B_ACNTB                3 CIP  Topical…
-#> # ℹ 49,288 more rows
+#> # ℹ 49,234 more rows
 #> # ℹ 6 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
 #> #   uti <lgl>, is_SDD <lgl>, note <chr>
 ```
