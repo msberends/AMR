@@ -230,6 +230,18 @@ The `Date:` field in `DESCRIPTION` must reflect the date of the **last commit to
 Date: 2026-03-07
 ```
 
+## GitHub actions as amr-pkg-bot
+
+All GitHub actions on this repository go through the AMR-bot GitHub App, which shows as `amr-pkg-bot[bot]`, never through the maintainer's own token as msberends. This covers creating issues, comments, reviews, pull requests, merges and pushes. A plain `gh` runs as msberends and must not be used for these.
+
+- `amr-bot <gh arguments>` runs `gh` as the bot, e.g. `amr-bot pr create ...`, `amr-bot issue comment ...`
+- `amr-bot git push ...` pushes with the bot's installation token
+- `amr-bot --token` prints the installation token
+
+The helper is `~/.local/bin/amr-bot`, with its configuration in `~/.config/amr-bot/`. It looks up the installation from the `origin` remote, so run it from inside this repository (or set `AMR_BOT_OWNER`). The App is installed on `msberends/AMR` only.
+
+Commits keep the maintainer as sole author; only the push, PR, comments and merges are by the bot. The bot is a bypass actor on the ruleset protecting `main`, so it can merge without passing checks and push directly to `main`, but only do either when the maintainer explicitly says so.
+
 ## Internal State
 
 The package uses a private `AMR_env` environment (created in `aa_globals.R`) for caching expensive lookups (e.g., microorganism matching scores, breakpoint tables). This avoids re-computation within a session.
