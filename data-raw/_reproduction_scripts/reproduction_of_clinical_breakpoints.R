@@ -149,6 +149,42 @@ clinical_breakpoints$ab <- as.character(clinical_breakpoints$ab)
 clinical_breakpoints$ab[is_screening] <- paste0(clinical_breakpoints$ab[is_screening], "-S")
 clinical_breakpoints$ab[clinical_breakpoints$ab == "GEH"] <- "GEH-S"
 clinical_breakpoints$ab[clinical_breakpoints$ab == "STH"] <- "STH-S"
+
+# CLSI 2011-2019: Enterobacterales ----
+# AMRIE has no CLSI Table 2A (Enterobacterales) breakpoints before 2020, except for cefazolin, and these were never in its public history (#335). Without them, as.sir() would fall back to the generic Gram-negative breakpoints of Table 2B-5, which are more lenient for e.g. third-generation cephalosporins and carbapenems. A blocking row for the order Enterobacterales makes as.sir() return NA with a warning instead. It is added for every agent with a CLSI Enterobacterales breakpoint in any year or a Table 2B-5 breakpoint in these years, for MIC and disk, unless a non-UTI breakpoint for the order exists. More specific rows, such as for Salmonella or E. coli, still apply. The note is what as.sir() recognises these rows by, see the warning in as_sir_method(). To be removed in AMR 3.2.0, together with all other breakpoints before 2020.
+clsi_ent_years <- paste("CLSI", 2011:2019)
+clsi_ent_note <- "[No breakpoint] CLSI breakpoints for Enterobacterales before 2020 are missing from the source (WHONET AMRIE), see #335"
+clsi_ent_human <- clinical_breakpoints$type == "human" & clinical_breakpoints$guideline %like% "^CLSI"
+clsi_ent_abs <- sort(unique(clinical_breakpoints$ab[clsi_ent_human & (clinical_breakpoints$mo == "B_[ORD]_ENTRBCTR" | (clinical_breakpoints$mo == "B_GRAMN" & clinical_breakpoints$guideline %in% clsi_ent_years))]))
+clsi_ent_blocking <- expand.grid(guideline = clsi_ent_years, method = c("DISK", "MIC"), ab = clsi_ent_abs, stringsAsFactors = FALSE) |>
+  anti_join(
+    clinical_breakpoints |>
+      filter(clsi_ent_human, mo == "B_[ORD]_ENTRBCTR", !uti %in% TRUE) |>
+      distinct(guideline, method, ab),
+    by = c("guideline", "method", "ab")
+  ) |>
+  mutate(
+    type = "human",
+    host = "human",
+    site = NA_character_,
+    # taken from the data, so that it has the same class as the column
+    mo = clinical_breakpoints$mo[which(clinical_breakpoints$mo == "B_[ORD]_ENTRBCTR")[1]],
+    rank_index = 5.1,
+    ref_tbl = "Table 2A",
+    disk_dose = NA_character_,
+    breakpoint_S = NA_real_,
+    breakpoint_R = NA_real_,
+    uti = FALSE,
+    is_SDD = FALSE,
+    note = clsi_ent_note
+  )
+message("NOTE: ", nrow(clsi_ent_blocking), " blocking row(s) added for Enterobacterales in CLSI 2011-2019 (#335)")
+clsi_ent_guideline_order <- unique(clinical_breakpoints$guideline)
+clinical_breakpoints <- bind_rows(clinical_breakpoints, clsi_ent_blocking[, colnames(clinical_breakpoints)])
+# the new rows go to the end of the rows of their guideline; order() is stable, so all other rows keep their order
+clinical_breakpoints <- clinical_breakpoints[order(match(clinical_breakpoints$guideline, clsi_ent_guideline_order)), , drop = FALSE]
+rm(clsi_ent_guideline_order, clsi_ent_years, clsi_ent_note, clsi_ent_human, clsi_ent_abs, clsi_ent_blocking)
+
 if (any(!clinical_breakpoints$ab %in% AMR::antimicrobials$ab)) {
   stop("agent(s) missing from the antimicrobials data set: ", toString(unique(clinical_breakpoints$ab[!clinical_breakpoints$ab %in% AMR::antimicrobials$ab])))
 }

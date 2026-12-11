@@ -1840,6 +1840,9 @@ as_sir_method <- function(method_short,
   }
 
   notes <- character(0)
+  # guidelines of the results that are NA because their breakpoints are missing from the source, one element per result (#335)
+  missing_in_source <- character(0)
+  missing_in_source_ab <- character(0)
 
   if (any(guideline_coerced %like% "EUCAST")) {
     any_is_intrinsic_resistant <- FALSE
@@ -2190,6 +2193,15 @@ as_sir_method <- function(method_short,
     } else {
       # then run the rules
       breakpoints_current <- breakpoints_current[1L, , drop = FALSE]
+      if (is.na(breakpoints_current$breakpoint_S) && is.na(breakpoints_current$breakpoint_R) && isTRUE(grepl("missing from the source", breakpoints_current$note, fixed = TRUE))) {
+        # a blocking row for breakpoints that the guideline has, but that are missing from the source: e.g., CLSI 2011-2019 for Enterobacterales (#335)
+        missing_in_source <- c(missing_in_source, rep(guideline_current, sum(!is.na(input_original))))
+        missing_in_source_ab <- c(missing_in_source_ab, as.character(ab_current))
+        notes_current <- paste0(
+          notes_current, "\n",
+          paste0("Breakpoints for ", ab_formatted, " in ", mo_formatted, " are missing from the source of ", guideline_current, " - returning NA.")
+        )
+      }
       if (breakpoints_current$rank_index > 3) {
         # we resort to a high-level taxonomic record since there are no breakpoint on genus (rank_index = 3) or lower, so note this
         notes_current <- paste0(
@@ -2444,6 +2456,18 @@ as_sir_method <- function(method_short,
     } else {
       message_(font_green_bg("\u00a0OK\u00a0"), as_note = FALSE)
     }
+  }
+
+  if (length(missing_in_source) > 0) {
+    missing_in_source_ab <- unique(missing_in_source_ab)
+    warning_(
+      "in {.help [{.fun as.sir}](AMR::as.sir)}: ", length(missing_in_source), " result", ifelse(length(missing_in_source) > 1, "s", ""),
+      " for ", vector_and(paste0(ab_name(missing_in_source_ab, language = NULL, tolower = TRUE), " (", missing_in_source_ab, ")"), quotes = FALSE),
+      " returned NA, since Enterobacterales cannot be interpreted using ",
+      vector_and(sort(unique(missing_in_source)), quotes = FALSE),
+      ". The CLSI breakpoints for Enterobacterales before 2020 are missing from the source of the breakpoints (WHONET AMRIE). Use CLSI 2020 or later, or EUCAST, instead. See {.url https://github.com/msberends/AMR/issues/335}.",
+      call = FALSE
+    )
   }
 
   load_mo_uncertainties(metadata_mo)

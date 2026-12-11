@@ -997,3 +997,28 @@ test_that("EUCAST blocking rows prevent falling back to broader breakpoints", {
   expect_identical(sir(as.mic(c(2, 8, 32)), "Escherichia coli", "CZO", "CLSI 2025"), c("S", "R", "R"))
   expect_identical(sir(as.mic(c(2, 8, 32)), "Escherichia coli", "CZO", "CLSI 2025", uti = TRUE), c("S", "S", "R"))
 })
+
+test_that("CLSI 2011-2019 cannot interpret Enterobacterales, as these breakpoints are missing from the source (#335)", {
+  skip_on_cran()
+  sir <- function(x, mo, ab, guideline, uti = NA) {
+    as.character(suppressMessages(suppressWarnings(as.sir(x, mo = mo, ab = ab, guideline = guideline, uti = uti, info = FALSE))))
+  }
+  # NA with a warning, for MIC and disk, instead of the generic Gram-negative breakpoints
+  expect_warning(out <- suppressMessages(as.sir(as.mic(8), mo = "Escherichia coli", ab = "CRO", guideline = "CLSI 2015", info = FALSE)), "issues/335", fixed = TRUE)
+  expect_identical(as.character(out), NA_character_)
+  expect_identical(sir(as.mic(4), "Klebsiella pneumoniae", "MEM", "CLSI 2019"), NA_character_)
+  expect_identical(sir(as.disk(20), "Klebsiella pneumoniae", "MEM", "CLSI 2011"), NA_character_)
+  # CLSI 2020 has these breakpoints
+  expect_identical(sir(as.mic(8), "Escherichia coli", "CRO", "CLSI 2020"), "R")
+  # other organisms are not affected
+  expect_identical(sir(as.mic(8), "Pseudomonas aeruginosa", "CAZ", "CLSI 2015"), "S")
+  # more specific breakpoints still apply, e.g., for Salmonella
+  expect_identical(sir(as.mic(0.5), "Salmonella enterica", "CIP", "CLSI 2015"), "I")
+  expect_identical(sir(as.mic(0.5), "Salmonella enterica", "AMC", "CLSI 2015"), NA_character_)
+  # cefazolin: the UTI breakpoint of CLSI 2014-2018 still applies, the systemic one is missing
+  expect_identical(sir(as.mic(8), "Escherichia coli", "CZO", "CLSI 2015", uti = TRUE), "S")
+  expect_identical(sir(as.mic(8), "Escherichia coli", "CZO", "CLSI 2015", uti = FALSE), NA_character_)
+  expect_identical(sir(as.mic(8), "Escherichia coli", "CZO", "CLSI 2019", uti = FALSE), "R")
+  # no warning if nothing was blocked
+  expect_no_warning(suppressMessages(as.sir(as.mic(8), mo = "Escherichia coli", ab = "CRO", guideline = "CLSI 2020", info = FALSE)))
+})
