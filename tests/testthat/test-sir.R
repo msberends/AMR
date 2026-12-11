@@ -787,6 +787,32 @@ test_that("as.sir() takes the site of a breakpoint into account", {
   expect_identical(as.character(out$PEN), c("I", "I"))
 })
 
+test_that("as.sir() only uses values for topical use with site = 'topical' (#347)", {
+  skip_on_cran()
+  sir <- function(x, mo, ab, ..., guideline = "EUCAST 2026") {
+    as.character(suppressMessages(suppressWarnings(as.sir(x, mo = mo, ab = ab, guideline = guideline, info = FALSE, ...))))
+  }
+  # only a systemic breakpoint: no fallback for topical use
+  expect_identical(sir(as.mic(4), "Escherichia coli", "AMX"), "S")
+  expect_identical(sir(as.mic(4), "Escherichia coli", "AMX", site = "topical"), NA_character_)
+  # only a value for topical use: not used without site = "topical"
+  expect_identical(sir(as.mic(2), "Haemophilus influenzae", "GEN"), NA_character_)
+  expect_identical(sir(as.mic(2), "Haemophilus influenzae", "GEN", site = "topical"), "S")
+  expect_identical(sir(as.mic(8), "Haemophilus influenzae", "GEN", site = "topical"), "R")
+  # also not through the PK/PD breakpoints, where EUCAST gives "IE" for systemic use
+  expect_identical(sir(as.mic(0.5), "Haemophilus influenzae", "GEN", guideline = "EUCAST 2022"), NA_character_)
+  # both: the systemic breakpoint (Staphylococcus spp.), or the value for topical use (S. aureus)
+  expect_identical(sir(as.mic(1), "Staphylococcus aureus", "FUS"), "S")
+  expect_identical(sir(as.mic(1), "Staphylococcus aureus", "FUS", site = "topical"), "R")
+  expect_identical(sir(as.mic(1), "Staphylococcus aureus", "FUS", site = "topical, skin"), "R")
+  # every use of a value for topical use is noted
+  sir_interpretation_history(clean = TRUE)
+  sir(as.mic(1), "Staphylococcus aureus", "FUS", site = "topical")
+  history <- sir_interpretation_history(clean = TRUE)
+  expect_identical(history$site, "Topical")
+  expect_match(history$notes, "not a clinical breakpoint", fixed = TRUE)
+})
+
 test_that("MIC breakpoints are compared literally, as the dilutions EUCAST means (#331)", {
   skip_on_cran()
   sir <- function(x, mo, ab, guideline = "EUCAST 2026") {
@@ -814,7 +840,7 @@ test_that("Screening agents in as.sir() and its log (#328)", {
   sir_history <- sir_interpretation_history(clean = TRUE)
   expect_identical(sir_history$ab_given, "FOX")
   expect_identical(as.character(sir_history$ab), "FOX-S")
-  # a screening test for systemic use precedes the topical screening cut-off value
+  # a screening test for systemic use, and with site = "topical" the screening test for topical use
   suppressMessages(as.sir(as.disk(15), ab = "NOR-S", mo = "B_STRPT_ABCG", guideline = "EUCAST 2025", include_screening = TRUE, info = FALSE))
   expect_identical(sir_interpretation_history(clean = TRUE)$site, "Screen")
   suppressMessages(as.sir(as.disk(15), ab = "NOR-S", mo = "B_STRPT_ABCG", guideline = "EUCAST 2025", site = "topical", info = FALSE))
@@ -908,15 +934,18 @@ test_that("EUCAST blocking rows prevent falling back to broader breakpoints", {
   expect_identical(sir(as.disk(23), "Staphylococcus hominis", "FOX", "EUCAST 2026", include_screening = TRUE), "S")
   expect_identical(sir(as.disk(26), "Staphylococcus epidermidis", "FOX", "EUCAST 2026", include_screening = TRUE), "R")
   expect_identical(sir(as.disk(26), "Staphylococcus epidermidis", "FOX", "EUCAST 2026"), NA_character_)
-  # topical screening cut-off values do not replace systemic breakpoints
+  # topical cut-off values do not replace systemic breakpoints
   expect_identical(sir(as.mic(0.5), "Staphylococcus aureus", "FUS", "EUCAST 2026"), "S")
   # off-scale breakpoint S <= 0.001 mg/L categorises wild type isolates as I
   expect_identical(sir(as.mic(0.0005), "Pseudomonas aeruginosa", "CIP", "EUCAST 2026"), "I")
   # EUCAST's 0.06 mg/L is the dilution 0.0625, i.e. 0.064 in this package
   expect_identical(sir(as.mic(0.064), "Haemophilus influenzae", "LVX", "EUCAST 2026"), "S")
-  # high-level gentamicin resistance (screening test given in the notes), under both codes (#328)
+  # high-level gentamicin resistance (screening test given in the notes), under both codes (#328, #347)
   expect_identical(sir(as.mic(256), "Enterococcus faecium", "GEH", "EUCAST 2026"), "R")
-  expect_identical(sir(as.mic(256), "Enterococcus faecium", "GEN-S", "EUCAST 2026"), "R")
+  expect_identical(sir(as.mic(256), "Enterococcus faecium", "GEH-S", "EUCAST 2026"), "R")
+  expect_identical(sir(as.mic(1024), "Enterococcus faecium", "STH", "EUCAST 2026"), "R")
+  # and not for regular gentamicin, also not with include_screening = TRUE
+  expect_identical(sir(as.mic(256), "Enterococcus faecium", "GEN", "EUCAST 2026", include_screening = TRUE), NA_character_)
   # breakpoints in brackets are not in the data set (#327), so a UTI breakpoint is used if uti is unknown and nothing else is available, which is noted every time
   sir_interpretation_history(clean = TRUE)
   expect_identical(sir(as.mic(4), "Acinetobacter baumannii", "AMK", "EUCAST 2026"), "S")

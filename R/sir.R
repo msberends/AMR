@@ -41,7 +41,7 @@ VALID_SIR_LEVELS <- c("S", "SDD", "I", "R", "NI", "WT", "NWT", "NS")
 #' @param uti (Urinary Tract Infection) a vector (or column name) with [logical]s (`TRUE` or `FALSE`) to specify whether a UTI specific interpretation from the guideline should be chosen. For using [as.sir()] on a [data.frame], this can also be a column containing [logical]s or when left blank, the data set will be searched for a column 'specimen', and rows within this column containing 'urin' (such as 'urine', 'urina') will be regarded isolates from a UTI. If `uti` is `NA` (unknown), non-UTI breakpoints are preferred, and UTI breakpoints are only used if no non-UTI breakpoints exist for the drug-bug combination, which is noted in [sir_interpretation_history()]. With `uti = FALSE`, UTI breakpoints are never used. See *Examples*.
 #' @inheritParams first_isolate
 #' @param guideline A guideline name (or column name) to use for SIR interpretation. Defaults to `r AMR::clinical_breakpoints$guideline[1]` (the latest implemented EUCAST guideline in the [AMR::clinical_breakpoints] data set), but can be set with the package option [`AMR_guideline`][AMR-options]. Currently supports EUCAST (`r min(as.integer(gsub("[^0-9]", "", subset(AMR::clinical_breakpoints, guideline %like% "EUCAST")$guideline)))`-`r max(as.integer(gsub("[^0-9]", "", subset(AMR::clinical_breakpoints, guideline %like% "EUCAST")$guideline)))`) and CLSI (`r min(as.integer(gsub("[^0-9]", "", subset(AMR::clinical_breakpoints, guideline %like% "CLSI")$guideline)))`-`r max(as.integer(gsub("[^0-9]", "", subset(AMR::clinical_breakpoints, guideline %like% "CLSI")$guideline)))`), see *Details*. Using a column name allows for straightforward interpretation of historical data, which must be analysed in the context of, for example, different years.
-#' @param site The site or route that the isolate is interpreted for: a [character] vector or a column name, in the fixed codes `"systemic"`, `"iv"`, `"meningitis"`, `"endocarditis"`, `"pneumonia"`, `"mastitis"`, `"respiratory"`, `"metritis"`, `"genital"`, `"intestinal"`, `"other"`, `"non-meningitis"`, `"non-endocarditis"`, `"non-pneumonia"`, `"extraintestinal"`, `"soft tissue"`, `"skin"`, `"wounds"`, `"inhaled"`, `"oral"`, `"prophylaxis"`, `"uti"` and `"topical"`, which can be combined with a comma, e.g. `"iv, meningitis"`. If `site` is `NA` (default), any breakpoint matching all other criteria can apply, taken from most to least systemic site in the order just given; a breakpoint without a site takes the position of `"other"`, as both mean any site that is not listed next to it. If `site` is set, a breakpoint for a contradicting site is left out, e.g. `"meningitis"` leaves out `Non-meningitis`, while a breakpoint without a site still applies. `"other"` leaves out every breakpoint limited to an indication, and prefers a breakpoint without a site. Related sites do not contradict each other: `"pneumonia"` and `"respiratory"`, `"metritis"` and `"genital"`, and `"soft tissue"`, `"skin"` and `"wounds"`. The code `"mastitis"` includes `Mammary gland`, and `"wounds"` includes `Abscesses`. The result is `NA` if only contradicting sites are available, also when PK/PD breakpoints exist. Of the screening breakpoints, a screening test for systemic use (site `Screen`) precedes a topical screening cut-off value (site `Topical, Screen`). All choices are noted in [sir_interpretation_history()].
+#' @param site The site or route that the isolate is interpreted for: a [character] vector or a column name, in the fixed codes `"systemic"`, `"iv"`, `"meningitis"`, `"endocarditis"`, `"pneumonia"`, `"mastitis"`, `"respiratory"`, `"metritis"`, `"genital"`, `"intestinal"`, `"other"`, `"non-meningitis"`, `"non-endocarditis"`, `"non-pneumonia"`, `"extraintestinal"`, `"soft tissue"`, `"skin"`, `"wounds"`, `"inhaled"`, `"oral"`, `"prophylaxis"`, `"uti"` and `"topical"`, which can be combined with a comma, e.g. `"iv, meningitis"`. If `site` is `NA` (default), any breakpoint matching all other criteria can apply, taken from most to least systemic site in the order just given; a breakpoint without a site takes the position of `"other"`, as both mean any site that is not listed next to it. If `site` is set, a breakpoint for a contradicting site is left out, e.g. `"meningitis"` leaves out `Non-meningitis`, while a breakpoint without a site still applies (except for `"topical"`, see below). `"other"` leaves out every breakpoint limited to an indication, and prefers a breakpoint without a site. Related sites do not contradict each other: `"pneumonia"` and `"respiratory"`, `"metritis"` and `"genital"`, and `"soft tissue"`, `"skin"` and `"wounds"`. The code `"mastitis"` includes `Mammary gland`, and `"wounds"` includes `Abscesses`. The result is `NA` if only contradicting sites are available, also when PK/PD breakpoints exist. Breakpoints for topical use (site `Topical`) are only used with `site = "topical"`, and `site = "topical"` only uses these, so the result is `NA` if no breakpoint for topical use is available, even if a systemic breakpoint is. Note that these are mostly cut-off values and not clinical breakpoints, see *Topical Use* below. All choices are noted in [sir_interpretation_history()].
 #' @param capped_mic_handling A [character] string that controls how MIC values with a cap (i.e., starting with `<`, `<=`, `>`, or `>=`) are interpreted. Supports the following options:
 #'
 #' `"none"`
@@ -144,6 +144,20 @@ VALID_SIR_LEVELS <- c("S", "SDD", "I", "R", "NI", "WT", "NWT", "NS")
 #'   # or to reset:
 #'   options(AMR_guideline = NULL)
 #' ```
+#'
+#' ### Topical Use
+#'
+#' EUCAST has not been able to determine clinical breakpoints for topical use. Its table for topical agents therefore holds *screening cut-off values* instead, which separate isolates with acquired resistance from wild-type isolates, but do not predict the clinical outcome of topical treatment. In the [clinical_breakpoints] data set, these are stored under the regular agent, e.g. `GEN` or `FUS`, with site `Topical`. Their interpretations are also returned as `"S"` and `"R"`, but are no clinical categories. The only clinical breakpoints for topical use are those of mupirocin (`MUP`) for nasal decolonisation of *Staphylococcus aureus*.
+#'
+#' Values for topical use are only applied with `site = "topical"`, which then never falls back to a systemic breakpoint:
+#'
+#' | Available for the agent and microorganism | `as.sir()` | `as.sir(site = "topical")` |
+#' |:---|:---|:---|
+#' | Only a systemic breakpoint | Systemic breakpoint | `NA` |
+#' | Only a value for topical use | `NA` | Value for topical use |
+#' | Both | Systemic breakpoint | Value for topical use |
+#'
+#' Screening agents on the EUCAST table for topical agents (nalidixic acid, norfloxacin and pefloxacin, to screen for fluoroquinolone resistance) are stored under their screening agent with site `Topical, Screen`, and follow `include_screening` like every screening agent. Every use of a value for topical use is noted in [sir_interpretation_history()].
 #'
 #' ### Working with Veterinary Breakpoints
 #'
@@ -1257,7 +1271,7 @@ convert_host <- function(x, lang = NULL) {
   x_out
 }
 
-# Sites in clinical_breakpoints and in the `site` argument, from most to least systemic. "screen" precedes "topical", so that a screening test for systemic use, e.g., "Screen", precedes the topical screening cut-off value of the same agent, i.e., "Topical, Screen". Every value in the `site` column consists of one or more of these, see sir_site_tokens(). A breakpoint without a site takes the same position as "other": both mean any site that is not listed next to it. That single position gives both meanings: below "meningitis", as "other" then means non-meningitis, and above "uti", as "other" then means non-UTI.
+# Sites in clinical_breakpoints and in the `site` argument, from most to least systemic. A breakpoint for topical use is only used with `site = "topical"`, and then only such breakpoints are used (#347), so "topical" is never compared with the other sites. Every value in the `site` column consists of one or more of these, see sir_site_tokens(). A breakpoint without a site takes the same position as "other": both mean any site that is not listed next to it. That single position gives both meanings: below "meningitis", as "other" then means non-meningitis, and above "uti", as "other" then means non-UTI.
 SIR_SITE_ORDER <- c("systemic", "iv", "meningitis", "endocarditis", "pneumonia", "mastitis", "respiratory", "metritis", "genital", "intestinal", "other", "non-meningitis", "non-endocarditis", "non-pneumonia", "extraintestinal", "soft tissue", "skin", "wounds", "inhaled", "oral", "prophylaxis", "uti", "screen", "topical")
 
 # all notations in the `site` column of clinical_breakpoints and of the `site` argument
@@ -1702,8 +1716,8 @@ as_sir_method <- function(method_short,
   ab_lookup <- function(ab_requested) {
     ab_requested <- as.character(ab_requested)
     ab_stored <- ab_requested
-    ab_stored[ab_stored == "GEH"] <- "GEN-S"
-    ab_stored[ab_stored == "STH"] <- "STR1-S"
+    ab_stored[ab_stored == "GEH"] <- "GEH-S"
+    ab_stored[ab_stored == "STH"] <- "STH-S"
     from <- c(ab_requested, ab_requested)
     to <- c(ab_stored, if (isTRUE(include_screening)) ifelse(endsWith(ab_stored, "-S"), ab_stored, paste0(ab_stored, "-S")) else ab_stored)
     unique(data.frame(from = from, to = to, stringsAsFactors = FALSE))
@@ -2067,6 +2081,14 @@ as_sir_method <- function(method_short,
       }
     }
 
+    # a breakpoint for topical use only applies to topical use, and topical use only takes such breakpoints: for topical use, EUCAST gives cut-off values instead of clinical breakpoints (#347)
+    is_topical_breakpoint <- vapply(breakpoints_current$site, function(s) "topical" %in% sir_site_tokens(s), logical(1), USE.NAMES = FALSE)
+    if (!is.na(site_current) && "topical" %in% strsplit(site_current, ",", fixed = TRUE)[[1]]) {
+      breakpoints_current <- breakpoints_current[is_topical_breakpoint, , drop = FALSE]
+    } else {
+      breakpoints_current <- breakpoints_current[!is_topical_breakpoint, , drop = FALSE]
+    }
+
     # if the user explicitly set uti, keep only those rows
     uti_assumed <- FALSE
     if (!is.na(uti_current)) {
@@ -2187,6 +2209,11 @@ as_sir_method <- function(method_short,
         "\n",
         ifelse(breakpoints_current$site %like% "screen" | breakpoints_current$ref_tbl %like% "screen",
           "Some screening breakpoints were applied - use `include_screening = FALSE` to prevent this.",
+          ""
+        ),
+        "\n",
+        ifelse(breakpoints_current$site %like% "topical",
+          "A value for topical use was applied, which for EUCAST is a cut-off value and not a clinical breakpoint, except for mupirocin in nasal decolonisation of S. aureus.",
           ""
         ),
         "\n",

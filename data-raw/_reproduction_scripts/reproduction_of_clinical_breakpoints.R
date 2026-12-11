@@ -736,7 +736,7 @@ clinical_breakpoints <- eucast_mic_to_package_levels(clinical_breakpoints)
 # Screening tests ----
 # Every explicit screening test is stored under its screening agent, so that it can never be taken for a breakpoint of the regular agent (#328). The EUCAST rows from its own tables already are, see reproduction_of_clinical_breakpoints_eucast.R. This takes care of the WHONET-based rows, as decided in #328:
 # - all rows with a site that states screening
-# - high-level aminoglycoside tests: GEH and STH to GEN-S and STR1-S (as.sir() keeps accepting GEH and STH)
+# - high-level aminoglycoside tests: GEH and STH to GEH-S and STH-S (#347; as.sir() keeps accepting GEH and STH)
 # - cefoxitin MIC for S. aureus and S. lugdunensis in EUCAST 2012-2018, which from 2019 on is labelled as screening
 # - CLSI surrogate tests: cefoxitin for staphylococci, and pefloxacin for Salmonella
 # EUCAST 2011-2013 rows without a label stay under the regular agent, also as decided in #328.
@@ -750,13 +750,13 @@ is_screening <- (!is.na(clinical_breakpoints$site) & grepl("screen", clinical_br
 message("NOTE: ", sum(is_screening), " WHONET-based row(s) moved to their screening agent")
 clinical_breakpoints$ab <- as.character(clinical_breakpoints$ab)
 clinical_breakpoints$ab[is_screening] <- paste0(clinical_breakpoints$ab[is_screening], "-S")
-clinical_breakpoints$ab[clinical_breakpoints$ab == "GEH"] <- "GEN-S"
-clinical_breakpoints$ab[clinical_breakpoints$ab == "STH"] <- "STR1-S"
+clinical_breakpoints$ab[clinical_breakpoints$ab == "GEH"] <- "GEH-S"
+clinical_breakpoints$ab[clinical_breakpoints$ab == "STH"] <- "STH-S"
 if (any(!clinical_breakpoints$ab %in% AMR::antimicrobials$ab)) {
   stop("agent(s) missing from the antimicrobials data set: ", toString(unique(clinical_breakpoints$ab[!clinical_breakpoints$ab %in% AMR::antimicrobials$ab])))
 }
 clinical_breakpoints$ab <- as.ab(clinical_breakpoints$ab)
-# a topical value of a screening agent is a topical screening cut-off value, which as.sir() takes after a screening test for systemic use
+# a topical value of a screening agent is a screening test for topical use; topical cut-off values of a regular agent keep site "Topical" (#347)
 clinical_breakpoints$site[grepl("-S$", as.character(clinical_breakpoints$ab)) & clinical_breakpoints$site %in% "Topical"] <- "Topical, Screen"
 
 # Blocking rows ----

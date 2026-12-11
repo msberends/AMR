@@ -609,20 +609,24 @@ test_that("clinical_breakpoints: screening tests are under screening agents (#32
   is_regular <- !grepl("-S$", ab)
   # no regular agent has a screening site
   expect_false(any(is_regular & grepl("screen", cb$site, ignore.case = TRUE)))
-  expect_true(all(c("FOX-S", "OXA-S", "NAL-S", "NOR-S", "PEF-S", "PEN-S", "TCY-S", "ERY-S", "GEN-S", "STR1-S", "CIP-S", "MUP-S") %in% ab))
+  expect_true(all(c("FOX-S", "OXA-S", "NAL-S", "NOR-S", "PEF-S", "PEN-S", "TCY-S", "ERY-S", "GEH-S", "STH-S") %in% ab))
   # all codes of screening agents are valid, without an ATC code
   screening_agents <- subset(AMR::antimicrobials, grepl("-S$", ab))
   expect_true(all(unique(ab[!is_regular]) %in% screening_agents$ab))
   expect_true(all(grepl("screening test$", screening_agents$name)))
-  # the two high-level codes hold no rows themselves, and are still valid
-  expect_false(any(ab %in% c("GEH", "STH")))
+  # every screening agent holds rows, so none is left without a meaning (#347)
+  expect_true(all(screening_agents$ab[!screening_agents$ab %in% c("BLA-S", "CLI-S", "CTX-S")] %in% ab))
+  # the high-level aminoglycoside tests are under GEH-S and STH-S, not under GEH and STH themselves, which are still valid (#347)
+  expect_false(any(ab %in% c("GEH", "STH", "GEN-S", "STR1-S")))
   expect_true(all(c("GEH", "STH") %in% AMR::antimicrobials$ab))
-  # topical cut-off values
-  # (mupirocin also has actual breakpoints for nasal decolonisation, #329)
-  expect_true(all(as.character(cb$ab[cb$site %in% "Topical"]) %in% "MUP"))
-  topical <- cb[cb$site %in% "Topical, Screen", , drop = FALSE]
-  expect_true(nrow(topical) > 0)
-  expect_true(all(grepl("-S$", as.character(topical$ab))))
+  expect_false(any(c("GEN-S", "STR1-S") %in% AMR::antimicrobials$ab))
+  expect_true(all(cb$site[ab %in% c("GEH-S", "STH-S") & cb$guideline %like% "EUCAST" & year >= 2019] %in% "Screen"))
+  # topical cut-off values are under the regular agent, with site "Topical" (#347)
+  topical <- cb[cb$site %in% "Topical", , drop = FALSE]
+  expect_true(all(c("GEN", "TOB", "CIP", "FUS", "MUP") %in% as.character(topical$ab)))
+  expect_false(any(grepl("-S$", as.character(topical$ab))))
+  # only the screening agents of the topical table have "Topical, Screen"
+  expect_true(all(as.character(cb$ab[cb$site %in% "Topical, Screen"]) %in% c("NAL-S", "NOR-S", "PEF-S")))
   # explicit lists: moved
   human <- cb$type == "human"
   expect_false(any(human & cb$guideline %like% "EUCAST" & year %in% 2012:2018 & ab == "FOX" & cb$method == "MIC" & as.character(cb$mo) %in% c("B_STPHY_AURS", "B_STPHY_LGDN")))

@@ -932,7 +932,8 @@ antimicrobials <- antimicrobials |>
 
 
 # add the screening agents of #328, for all explicit screening tests in clinical_breakpoints; agreed by the maintainer in that issue
-for (agent in c("CHL", "CIP", "COL", "ERY", "FUS", "GEN", "LVX", "MUP", "NEO", "OFX", "RTP", "STR1", "TOB")) {
+# A screening agent is only for a test that detects a resistance mechanism or from which the susceptibility to other agents is inferred. EUCAST's topical cut-off values are no such test, so they are under the regular agent with site "Topical" (#347). The high-level aminoglycoside tests are under GEH-S and STH-S, as GEH and STH already are the codes for gentamicin-high and streptomycin-high (#347).
+for (agent in c("ERY", "GEH", "STH")) {
   antimicrobials <- antimicrobials |>
     mutate(ab = as.character(ab)) |>
     bind_rows(

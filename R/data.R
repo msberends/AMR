@@ -296,7 +296,7 @@
 #' - `type`\cr Breakpoint type, either `r vector_or(clinical_breakpoints$type, documentation = TRUE)`
 #' - `host`\cr Host of infectious agent. This is mostly useful for veterinary breakpoints and is either `r vector_or(clinical_breakpoints$host, documentation = TRUE)`
 #' - `method`\cr Testing method, either `r vector_or(clinical_breakpoints$method, documentation = TRUE)`
-#' - `site`\cr Body site for which the breakpoint must be applied, e.g. "Oral" or "Respiratory". Screening tests have the site "Screen", and EUCAST's topical screening cut-off values have "Topical, Screen"
+#' - `site`\cr Body site for which the breakpoint must be applied, e.g. "Oral" or "Respiratory". Screening tests have the site "Screen". EUCAST's values for topical use have the site "Topical" and are cut-off values instead of clinical breakpoints, except for mupirocin in nasal decolonisation; screening tests for topical use have "Topical, Screen". See *Topical Use* in [as.sir()]
 #' - `mo`\cr Microbial ID, see [as.mo()]
 #' - `rank_index`\cr Taxonomic rank index of `mo`, used to choose the most specific breakpoint (the lowest index): 1 for subspecies and infraspecies, 2 for species, 2.5 for species groups (e.g., *Streptococcus* group A), 3 for genus, 4 for family, 5 for order, 5.5 for anaerobic bacteria, 6 for other groups (e.g., Gram-negative bacteria), and 7 for non-species related (PK-PD) breakpoints. Blocking rows (see *Details*) have the rank index of their organism + 0.1, e.g., 2.6 for a species group, so that a breakpoint for the same organism always takes precedence.
 #' - `ab`\cr Antimicrobial code as used by this package, EARS-Net and WHONET, see [as.ab()]
