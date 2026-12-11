@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9053</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9054</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -296,7 +296,8 @@ _pkgdown.yml    # pkgdown website configuration</code></pre>
 </div>
 <div class="section level2">
 <h2 id="github-actions-as-amr-pkg-bot">GitHub actions as amr-pkg-bot<a class="anchor" aria-label="anchor" href="#github-actions-as-amr-pkg-bot"></a></h2>
-<p>All GitHub actions on this repository go through the AMR-bot GitHub App, which shows as <code>amr-pkg-bot[bot]</code>, never through the maintainer’s own token as msberends. This covers creating issues, comments, reviews, pull requests, merges and pushes. A plain <code>gh</code> runs as msberends and must not be used for these.</p>
+<p>GitHub actions on this repository go through the AMR-bot GitHub App, which shows as <code>amr-pkg-bot[bot]</code>, not through the maintainer’s own token as msberends. This covers creating issues, pull requests, merges and pushes, and comments and reviews that only state facts, such as the commit that fixed an issue or the outcome of an analysis.</p>
+<p>The bot never interacts with people: it does not address, thank, answer or engage with anyone, it only states. Any comment or review that addresses or responds to a person (e.g. thanking a reporter, explaining a fix to them, answering a question) is posted as the maintainer with a plain <code>gh</code>, which runs as msberends. The same applies to anything written “on behalf of” the maintainer.</p>
 <ul><li>
 <code>amr-bot &lt;gh arguments&gt;</code> runs <code>gh</code> as the bot, e.g. <code>amr-bot pr create ...</code>, <code>amr-bot issue comment ...</code>
 </li>
@@ -305,7 +306,7 @@ _pkgdown.yml    # pkgdown website configuration</code></pre>
 <li>
 <code>amr-bot --token</code> prints the installation token</li>
 </ul><p>The helper is <code>~/.local/bin/amr-bot</code>, with its configuration in <code>~/.config/amr-bot/</code>. It looks up the installation from the <code>origin</code> remote, so run it from inside this repository (or set <code>AMR_BOT_OWNER</code>). The App is installed on <code>msberends/AMR</code> only.</p>
-<p>Commits keep the maintainer as sole author; only the push, PR, comments and merges are by the bot. The bot is a bypass actor on the ruleset protecting <code>main</code>, so it can merge without passing checks and push directly to <code>main</code>, but only do either when the maintainer explicitly says so.</p>
+<p>Commits keep the maintainer as sole author; only the push, PR, statements and merges are by the bot. The bot is a bypass actor on the ruleset protecting <code>main</code>, so it can merge without passing checks and push directly to <code>main</code>, but only do either when the maintainer explicitly says so.</p>
 </div>
 <div class="section level2">
 <h2 id="internal-state">Internal State<a class="anchor" aria-label="anchor" href="#internal-state"></a></h2>
