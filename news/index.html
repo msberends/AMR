@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9051</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9052</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,13 +49,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.0.9051" id="amr-3109051">AMR 3.1.0.9051<a class="anchor" aria-label="anchor" href="#amr-3109051"></a></h2>
-<p>This version fixes a critical bug in WISCA that underestimated all coverages since AMR 3.0.0. Please re-run your WISCA analyses.</p>
-<p>It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and cleans up EUCAST blocking rows.</p>
+<h2 class="pkg-version" data-toc-text="3.1.0.9052" id="amr-3109052">AMR 3.1.0.9052<a class="anchor" aria-label="anchor" href="#amr-3109052"></a></h2>
+<p>This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and fixes many smaller issues.</p>
 <div class="section level4">
-<h4 id="breaking-3-1-0-9051">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9051"></a></h4>
-<ul><li>
-<code><a href="../reference/as.sir.html">as.sir()</a></code> now returns <code>NA</code> with a warning for Enterobacterales under CLSI 2011-2019, instead of applying the generic breakpoints of CLSI Table 2B-5 (other non-Enterobacterales). The CLSI breakpoints for Enterobacterales before 2020 are missing from the source, WHONET AMRIE, except for cefazolin, and this affected all earlier versions of this package from at least AMR 1.7.1. The fallback applied more lenient breakpoints to e.g. third-generation cephalosporins, aztreonam, cefepime, carbapenems, and in CLSI 2019 to ciprofloxacin and levofloxacin, which underestimated resistance. To find affected results, run <code><a href="../reference/as.sir.html">as.sir()</a></code> with an earlier version: in <code><a href="../reference/as.sir.html">sir_interpretation_history()</a></code>, these are the Enterobacterales in <code>mo_given</code> with a <code>ref_table</code> of Table 2B-5. More specific breakpoints, e.g., for <em>Salmonella</em>, still apply. <code>clinical_breakpoints</code> now contains blocking rows for these combinations (<a href="https://github.com/msberends/AMR/issues/335" class="external-link">#335</a>)</li>
+<h4 id="breaking-3-1-0-9052">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9052"></a></h4>
+<ul><li>WISCA (<code><a href="../reference/antibiogram.html">wisca()</a></code>, <code>antibiogram(..., wisca = TRUE)</code>) underestimated all coverages since AMR 3.0.0, by up to 14 percentage points; please re-run your WISCA analyses (<a href="https://github.com/msberends/AMR/issues/337" class="external-link">#337</a>)</li>
+<li>
+<code><a href="../reference/as.sir.html">as.sir()</a></code> now returns <code>NA</code> with a warning for Enterobacterales under CLSI 2011-2019; earlier versions applied the more lenient generic Gram-negative breakpoints instead. This is not an error in the import: WHONET AMRIE, the source of all CLSI breakpoints in this package, lacks the Enterobacterales breakpoints of CLSI 2011-2019, and has done so in every version of its public history (<a href="https://github.com/msberends/AMR/issues/335" class="external-link">#335</a>, WHONET-Development/AMRIE#27).</li>
 <li>Screening breakpoints in <code>clinical_breakpoints</code> moved to screening agents, e.g., from <code>FOX</code> to <code>FOX-S</code> and from <code>GEH</code> to <code>GEH-S</code>; use <code>include_screening = TRUE</code> for the old behaviour (<a href="https://github.com/msberends/AMR/issues/328" class="external-link">#328</a>, <a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>EUCAST’s values for topical use, which are cut-off values and not clinical breakpoints, are now only used by <code><a href="../reference/as.sir.html">as.sir()</a></code> with <code>site = "topical"</code>, which in turn no longer falls back to a systemic breakpoint and returns <code>NA</code> without a value for topical use (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>The tests for high-level aminoglycoside resistance in enterococci are no longer also stored under the regular agents <code>GEN</code> and <code>STR1</code> in <code>clinical_breakpoints</code>, as neither CLSI nor EUCAST has a regular breakpoint of these agents for enterococci, so <code><a href="../reference/as.sir.html">as.sir()</a></code> now returns <code>NA</code> for <code>GEN</code> and <code>STR1</code> in enterococci; use <code>GEH</code> and <code>STH</code> for the high-level tests, which are unchanged (<a href="https://github.com/msberends/AMR/issues/342" class="external-link">#342</a>)</li>
@@ -75,7 +75,7 @@
 <li>The EUCAST 2026 breakpoint rules of <code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code> are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the <code>clinical_breakpoints</code> data set follow, so the default of <code>version_breakpoints</code> is now <code>16.1</code> and <code>version_breakpoints = 16.0</code> is no longer accepted</li>
 </ul></div>
 <div class="section level4">
-<h4 id="new-3-1-0-9051">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9051"></a></h4>
+<h4 id="new-3-1-0-9052">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9052"></a></h4>
 <ul><li>
 <strong>Site of infection</strong>
 <ul><li>
@@ -106,7 +106,7 @@
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="changed-3-1-0-9051">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9051"></a></h4>
+<h4 id="changed-3-1-0-9052">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9052"></a></h4>
 <ul><li>SIR interpretation (<code><a href="../reference/as.sir.html">as.sir()</a></code>)
 <ul><li>
 <code><a href="../reference/as.sir.html">sir_interpretation_history()</a></code> now shows the agent that holds the breakpoint used, e.g., <code>FOX-S</code> when <code>FOX</code> is interpreted with <code>include_screening = TRUE</code>
@@ -152,8 +152,7 @@
 <ul><li>Fixed an error with <code>groups</code> and <code>labels</code> together, and <code>groups</code> alone now colours the points</li>
 </ul></li>
 <li>WISCA (<code><a href="../reference/antibiogram.html">wisca()</a></code> and <code>antibiogram(..., wisca = TRUE)</code>)
-<ul><li>Fixed a critical bug that underestimated all coverages since AMR 3.0.0 (up to 14 percentage points), as pathogens without data in a group or for a regimen were still included (<a href="https://github.com/msberends/AMR/issues/337" class="external-link">#337</a>)</li>
-<li>
+<ul><li>
 <code><a href="../reference/antibiogram.html">retrieve_wisca_parameters()</a></code> now returns only the parameters used in the model</li>
 <li>New warning if the prior weight accounts for more than 5% of the pathogen incidence</li>
 </ul></li>
@@ -194,7 +193,7 @@
 <em>Morganella</em> now uses the breakpoints of Enterobacterales or Morganellaceae, not of <em>M. morganii</em> (<a href="https://github.com/msberends/AMR/issues/330" class="external-link">#330</a>)</li>
 </ul></div>
 <div class="section level4">
-<h4 id="other-3-1-0-9051">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9051"></a></h4>
+<h4 id="other-3-1-0-9052">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9052"></a></h4>
 <ul><li>The <code><a href="../reference/as.sir.html">as.sir()</a></code> documentation now explains the use of EUCAST’s values for topical use in a new section <em>Topical Use</em> (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>The <code><a href="../reference/first_isolate.html">first_isolate()</a></code> documentation now explains first isolates per additional variable (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
 <li>Rewrote the manual index on the website</li>
