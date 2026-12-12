@@ -63,10 +63,12 @@ test_that("test-data.R", {
   )
 
   # check valid disks/MICs
-  # rows without any breakpoint are EUCAST's blocking rows ("no breakpoint" for that organism), which must state their reason
+  # rows without any breakpoint are blocking rows ("no breakpoint" for that organism), which must state their reason; they are EUCAST's, or the CLSI 2011-2019 Enterobacterales rows of breakpoints missing from WHONET AMRIE (#335)
   is_blocking <- is.na(clinical_breakpoints$breakpoint_S) & is.na(clinical_breakpoints$breakpoint_R)
   expect_true(all(grepl("^\\[No breakpoint\\] ", clinical_breakpoints$note[is_blocking])))
-  expect_true(all(clinical_breakpoints$guideline[is_blocking] %like% "EUCAST"))
+  is_blocking_clsi <- is_blocking & clinical_breakpoints$guideline %in% paste("CLSI", 2011:2019)
+  expect_true(all(clinical_breakpoints$guideline[is_blocking & !is_blocking_clsi] %like% "EUCAST"))
+  expect_true(all(clinical_breakpoints$mo[is_blocking_clsi] == "B_[ORD]_ENTRBCTR" & grepl("#335", clinical_breakpoints$note[is_blocking_clsi], fixed = TRUE)))
   expect_false(anyNA(as.mic(clinical_breakpoints[which(clinical_breakpoints$method == "MIC" & clinical_breakpoints$ref_tbl != "ECOFF" & !is_blocking), "breakpoint_S", drop = TRUE])))
   expect_true(anyNA(as.mic(clinical_breakpoints[which(clinical_breakpoints$method == "MIC" & clinical_breakpoints$ref_tbl != "ECOFF" & !is_blocking), "breakpoint_R", drop = TRUE])))
   # zone diameters without S category in the guideline (e.g. CLSI for fluconazole in C. glabrata) only have an R breakpoint, and must state this

@@ -1020,5 +1020,5 @@ test_that("CLSI 2011-2019 cannot interpret Enterobacterales, as these breakpoint
   expect_identical(sir(as.mic(8), "Escherichia coli", "CZO", "CLSI 2015", uti = FALSE), NA_character_)
   expect_identical(sir(as.mic(8), "Escherichia coli", "CZO", "CLSI 2019", uti = FALSE), "R")
   # no warning if nothing was blocked
-  expect_no_warning(suppressMessages(as.sir(as.mic(8), mo = "Escherichia coli", ab = "CRO", guideline = "CLSI 2020", info = FALSE)))
+  expect_silent(suppressMessages(as.sir(as.mic(8), mo = "Escherichia coli", ab = "CRO", guideline = "CLSI 2020", info = FALSE)))
 })
