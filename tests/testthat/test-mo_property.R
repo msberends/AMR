@@ -139,6 +139,8 @@ test_that("test-mo_property.R", {
   expect_true("Bacillus coli" %in% mo_synonyms("Escherichia coli"))
   # renamed according to MycoBank, #351
   expect_true("Candida auris" %in% mo_synonyms("Candidozyma auris"))
+  # renamed in more than one step
+  expect_true("Bacillus pasteuri" %in% mo_synonyms("Sporosarcina pasteurii"))
   expect_true(length(mo_synonyms("Candida albicans")) > 1)
   expect_inherits(mo_synonyms(c("Candida albicans", "Escherichia coli")), "list")
   expect_equal(names(mo_info("Escherichia coli")), c(

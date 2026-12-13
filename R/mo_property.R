@@ -857,10 +857,20 @@ mo_synonyms <- function(x, language = get_AMR_locale(), keep_synonyms = getOptio
   metadata <- get_mo_uncertainties()
 
   syns <- lapply(x.mo, function(y) {
-    i <- match(y, AMR_env$MO_lookup$mo)
-    matches <- which(AMR_env$MO_lookup$lpsn_renamed_to == AMR_env$MO_lookup$lpsn[i] |
-      AMR_env$MO_lookup$mycobank_renamed_to == AMR_env$MO_lookup$mycobank[i] |
-      AMR_env$MO_lookup$gbif_renamed_to == AMR_env$MO_lookup$gbif[i])
+    start <- match(y, AMR_env$MO_lookup$mo)
+    # follow renaming backwards until nothing new is found, since a synonym can be renamed to another synonym
+    found <- start
+    newest <- start
+    while (length(newest) > 0) {
+      renamed <- rep(FALSE, nrow(AMR_env$MO_lookup))
+      for (src in c("lpsn", "mycobank", "gbif")) {
+        ids <- AMR_env$MO_lookup[[src]][newest]
+        renamed <- renamed | AMR_env$MO_lookup[[paste0(src, "_renamed_to")]] %in% ids[!is.na(ids)]
+      }
+      newest <- setdiff(which(renamed), found)
+      found <- c(found, newest)
+    }
+    matches <- sort(setdiff(found, start))
     if (length(matches) == 0) {
       NULL
     } else {

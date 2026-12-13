@@ -1,4 +1,4 @@
-# AMR 3.1.0.9059
+# AMR 3.1.0.9060
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -80,6 +80,7 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
   * Fixed many Chinese translations that named a different antimicrobial or were not a drug name, e.g., colistin and vancomycin were both given the same incorrect name and levofloxacin was shown as ofloxacin, and replaced other names by the customary ones
 * `mo_synonyms()`
   * Fixed not returning synonyms of which the renaming is recorded in MycoBank, e.g., *Candida auris* for *Candidozyma auris* (#351)
+  * Fixed not returning synonyms that were renamed in more than one step, e.g., *Bacillus pasteuri* for *Sporosarcina pasteurii*
 * `intrinsic_resistant` data set
   * Added 62 bug-drug combinations for species groups and complexes, e.g., the *Enterobacter cloacae* complex (#338)
   * Added the expected resistant phenotypes of the new *Salmonella* serovars Choleraesuis, Enteritidis and Panama, which were already present for their former species names (#343)
