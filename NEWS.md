@@ -1,4 +1,4 @@
-# AMR 3.1.0.9055
+# AMR 3.1.0.9056
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -70,6 +70,8 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
 * `microorganisms` data set
   * Added SNOMED CT codes to 1,398 *Salmonella* serovars and some other species (#343)
   * Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the fungal genus *Bulgaria* (#343)
+* `mo_synonyms()`
+  * Fixed not returning synonyms of which the renaming is recorded in MycoBank, e.g., *Candida auris* for *Candidozyma auris* (#351)
 * `intrinsic_resistant` data set
   * Added 62 bug-drug combinations for species groups and complexes, e.g., the *Enterobacter cloacae* complex (#338)
   * Added the expected resistant phenotypes of the new *Salmonella* serovars Choleraesuis, Enteritidis and Panama, which were already present for their former species names (#343)

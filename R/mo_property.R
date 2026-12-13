@@ -855,14 +855,15 @@ mo_synonyms <- function(x, language = get_AMR_locale(), keep_synonyms = getOptio
   metadata <- get_mo_uncertainties()
 
   syns <- lapply(x.mo, function(y) {
-    gbif <- AMR_env$MO_lookup$gbif[match(y, AMR_env$MO_lookup$mo)]
-    lpsn <- AMR_env$MO_lookup$lpsn[match(y, AMR_env$MO_lookup$mo)]
-    fullname <- AMR_env$MO_lookup[which(AMR_env$MO_lookup$lpsn_renamed_to == lpsn | AMR_env$MO_lookup$gbif_renamed_to == gbif), "fullname", drop = TRUE]
-    if (length(fullname) == 0) {
+    i <- match(y, AMR_env$MO_lookup$mo)
+    matches <- which(AMR_env$MO_lookup$lpsn_renamed_to == AMR_env$MO_lookup$lpsn[i] |
+      AMR_env$MO_lookup$mycobank_renamed_to == AMR_env$MO_lookup$mycobank[i] |
+      AMR_env$MO_lookup$gbif_renamed_to == AMR_env$MO_lookup$gbif[i])
+    if (length(matches) == 0) {
       NULL
     } else {
-      ref <- AMR_env$MO_lookup[which(AMR_env$MO_lookup$lpsn_renamed_to == lpsn | AMR_env$MO_lookup$gbif_renamed_to == gbif), "ref", drop = TRUE]
-      names(fullname) <- ref
+      fullname <- AMR_env$MO_lookup$fullname[matches]
+      names(fullname) <- AMR_env$MO_lookup$ref[matches]
       fullname
     }
   })

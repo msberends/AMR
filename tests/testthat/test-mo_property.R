@@ -118,6 +118,8 @@ test_that("test-mo_property.R", {
   ))
   # (since the taxonomy update of October 2026, LPSN's basionym Bacillus coli is linked to E. coli)
   expect_true("Bacillus coli" %in% mo_synonyms("Escherichia coli"))
+  # renamed according to MycoBank, #351
+  expect_true("Candida auris" %in% mo_synonyms("Candidozyma auris"))
   expect_true(length(mo_synonyms("Candida albicans")) > 1)
   expect_inherits(mo_synonyms(c("Candida albicans", "Escherichia coli")), "list")
   expect_equal(names(mo_info("Escherichia coli")), c(
