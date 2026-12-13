@@ -320,7 +320,10 @@ mo_property(
   a [logical](https://rdrr.io/r/base/logical.html) to indicate whether
   the morphology (from `mo_morphology()`) should be added to the Gram
   stain result, e.g. `"Gram-negative rods"` instead of
-  `"Gram-negative"`. The default is `FALSE`.
+  `"Gram-negative"`. The default is `FALSE`. A morphology that is not
+  confirmed for the species but extrapolated from its genus is marked as
+  such, e.g. `"Gram-negative rods (presumed)"`. The result is translated
+  as a whole, so that word order and inflection follow the language.
 
 - ab:
 

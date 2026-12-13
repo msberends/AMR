@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9054
+## AMR 3.1.0.9057
 
 This release addresses two severe issues: WISCA underestimated all
 coverages, and Enterobacterales were interpreted with the wrong
@@ -211,6 +211,23 @@ breakpoints to screening agents, and fixes many smaller issues.
   - Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the
     fungal genus *Bulgaria*
     ([\#343](https://github.com/msberends/AMR/issues/343))
+- [`mo_gramstain()`](https://amr-for-r.org/reference/mo_property.md) and
+  [`mo_morphology()`](https://amr-for-r.org/reference/mo_property.md)
+  - The morphology is now translated, and with `add_morphology = TRUE`
+    the Gram stain and morphology are translated as a whole with the
+    word order and inflection of the language, e.g.,
+    `"Gramnegatieve staven"` in Dutch
+    ([\#352](https://github.com/msberends/AMR/issues/352))
+  - Morphologies extrapolated from the genus are now returned as
+    e.g. `"Gram-negative spirilla (presumed)"` instead of
+    `"Gram-negative likely spirilla"`
+    ([\#352](https://github.com/msberends/AMR/issues/352))
+  - Fixed returning e.g. `"Gram-negative NA"` for bacteria without a
+    morphology ([\#352](https://github.com/msberends/AMR/issues/352))
+- [`mo_synonyms()`](https://amr-for-r.org/reference/mo_property.md)
+  - Fixed not returning synonyms of which the renaming is recorded in
+    MycoBank, e.g., *Candida auris* for *Candidozyma auris*
+    ([\#351](https://github.com/msberends/AMR/issues/351))
 - `intrinsic_resistant` data set
   - Added 62 bug-drug combinations for species groups and complexes,
     e.g., the *Enterobacter cloacae* complex
