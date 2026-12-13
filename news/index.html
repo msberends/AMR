@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9057</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9060</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,10 +49,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.0.9057" id="amr-3109057">AMR 3.1.0.9057<a class="anchor" aria-label="anchor" href="#amr-3109057"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.1.0.9060" id="amr-3109060">AMR 3.1.0.9060<a class="anchor" aria-label="anchor" href="#amr-3109060"></a></h2>
 <p>This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and fixes many smaller issues.</p>
 <div class="section level4">
-<h4 id="breaking-3-1-0-9057">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9057"></a></h4>
+<h4 id="breaking-3-1-0-9060">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-0-9060"></a></h4>
 <ul><li>WISCA (<code><a href="../reference/antibiogram.html">wisca()</a></code>, <code>antibiogram(..., wisca = TRUE)</code>) underestimated all coverages since AMR 3.0.0, by up to 14 percentage points; please re-run your WISCA analyses (<a href="https://github.com/msberends/AMR/issues/337" class="external-link">#337</a>)</li>
 <li>
 <code><a href="../reference/as.sir.html">as.sir()</a></code> now returns <code>NA</code> with a warning for Enterobacterales under CLSI 2011-2019; earlier versions applied the more lenient generic Gram-negative breakpoints instead. This is not an error in the import: WHONET AMRIE, the source of all CLSI breakpoints in this package, lacks the Enterobacterales breakpoints of CLSI 2011-2019, and has done so in every version of its public history (<a href="https://github.com/msberends/AMR/issues/335" class="external-link">#335</a>, WHONET-Development/AMRIE#27).</li>
@@ -75,7 +75,7 @@
 <li>The EUCAST 2026 breakpoint rules of <code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code> are now version 16.1 instead of 16.0, the version of the Clinical Breakpoint Tables they and the <code>clinical_breakpoints</code> data set follow, so the default of <code>version_breakpoints</code> is now <code>16.1</code> and <code>version_breakpoints = 16.0</code> is no longer accepted</li>
 </ul></div>
 <div class="section level4">
-<h4 id="new-3-1-0-9057">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9057"></a></h4>
+<h4 id="new-3-1-0-9060">New<a class="anchor" aria-label="anchor" href="#new-3-1-0-9060"></a></h4>
 <ul><li>
 <strong>Site of infection</strong>
 <ul><li>
@@ -106,7 +106,7 @@
 </ul></li>
 </ul></div>
 <div class="section level4">
-<h4 id="changed-3-1-0-9057">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9057"></a></h4>
+<h4 id="changed-3-1-0-9060">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-0-9060"></a></h4>
 <ul><li>SIR interpretation (<code><a href="../reference/as.sir.html">as.sir()</a></code>)
 <ul><li>
 <code><a href="../reference/as.sir.html">sir_interpretation_history()</a></code> now shows the agent that holds the breakpoint used, e.g., <code>FOX-S</code> when <code>FOX</code> is interpreted with <code>include_screening = TRUE</code>
@@ -167,13 +167,20 @@
 </ul></li>
 <li>
 <code><a href="../reference/mo_property.html">mo_gramstain()</a></code> and <code><a href="../reference/mo_property.html">mo_morphology()</a></code>
-<ul><li>The morphology is now translated, and with <code>add_morphology = TRUE</code> the Gram stain and morphology are translated as a whole with the word order and inflection of the language, e.g., <code>"Gramnegatieve staven"</code> in Dutch (<a href="https://github.com/msberends/AMR/issues/352" class="external-link">#352</a>)</li>
+<ul><li>The morphology is now translated, and with <code>add_morphology = TRUE</code> the Gram stain and morphology are translated as a whole with the word order and inflection of the language, e.g., <code>"Gram-negatieve staven"</code> in Dutch (<a href="https://github.com/msberends/AMR/issues/352" class="external-link">#352</a>)</li>
 <li>Morphologies extrapolated from the genus are now returned as e.g. <code>"Gram-negative spirilla (presumed)"</code> instead of <code>"Gram-negative likely spirilla"</code> (<a href="https://github.com/msberends/AMR/issues/352" class="external-link">#352</a>)</li>
 <li>Fixed returning e.g. <code>"Gram-negative NA"</code> for bacteria without a morphology (<a href="https://github.com/msberends/AMR/issues/352" class="external-link">#352</a>)</li>
+</ul></li>
+<li>Translations
+<ul><li>Fixed Japanese translations that were shifted against their terms, e.g., <code><a href="../reference/mo_property.html">mo_gramstain()</a></code> returned “bacteria” with regular expression characters for Gram-negative and CoNS were described as Gram-negative</li>
+<li>Corrected the Japanese names of several antimicrobials, e.g., trimethoprim was translated as trimethoprim/sulfamethoxazole</li>
+<li>Fixed many Chinese translations that named a different antimicrobial or were not a drug name, e.g., colistin and vancomycin were both given the same incorrect name and levofloxacin was shown as ofloxacin, and replaced other names by the customary ones</li>
 </ul></li>
 <li>
 <code><a href="../reference/mo_property.html">mo_synonyms()</a></code>
 <ul><li>Fixed not returning synonyms of which the renaming is recorded in MycoBank, e.g., <em>Candida auris</em> for <em>Candidozyma auris</em> (<a href="https://github.com/msberends/AMR/issues/351" class="external-link">#351</a>)</li>
+<li>Fixed not returning synonyms that were renamed in more than one step, e.g., <em>Bacillus pasteuri</em> for <em>Sporosarcina pasteurii</em>
+</li>
 </ul></li>
 <li>
 <code>intrinsic_resistant</code> data set
@@ -217,7 +224,7 @@
 <em>Morganella</em> now uses the breakpoints of Enterobacterales or Morganellaceae, not of <em>M. morganii</em> (<a href="https://github.com/msberends/AMR/issues/330" class="external-link">#330</a>)</li>
 </ul></div>
 <div class="section level4">
-<h4 id="other-3-1-0-9057">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9057"></a></h4>
+<h4 id="other-3-1-0-9060">Other<a class="anchor" aria-label="anchor" href="#other-3-1-0-9060"></a></h4>
 <ul><li>The <code><a href="../reference/as.sir.html">as.sir()</a></code> documentation now explains the use of EUCAST’s values for topical use in a new section <em>Topical Use</em> (<a href="https://github.com/msberends/AMR/issues/347" class="external-link">#347</a>)</li>
 <li>The <code><a href="../reference/first_isolate.html">first_isolate()</a></code> documentation now explains first isolates per additional variable (<a href="https://github.com/msberends/AMR/issues/345" class="external-link">#345</a>)</li>
 <li>Rewrote the manual index on the website</li>
