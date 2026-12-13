@@ -492,7 +492,7 @@ mo_pathogenicity <- function(x, language = get_AMR_locale(), keep_synonyms = get
 }
 
 #' @rdname mo_property
-#' @param add_morphology a [logical] to indicate whether the morphology (from [mo_morphology()]) should be added to the Gram stain result, e.g. `"Gram-negative rods"` instead of `"Gram-negative"`. The default is `FALSE`.
+#' @param add_morphology a [logical] to indicate whether the morphology (from [mo_morphology()]) should be added to the Gram stain result, e.g. `"Gram-negative rods"` instead of `"Gram-negative"`. The default is `FALSE`. A morphology that is not confirmed for the species but extrapolated from its genus is marked as such, e.g. `"Gram-negative rods (presumed)"`. The result is translated as a whole, so that word order and inflection follow the language.
 #' @export
 mo_gramstain <- function(x, language = get_AMR_locale(), keep_synonyms = getOption("AMR_keep_synonyms", FALSE), add_morphology = FALSE, ...) {
   if (missing(x)) {
@@ -529,9 +529,10 @@ mo_gramstain <- function(x, language = get_AMR_locale(), keep_synonyms = getOpti
   | x.mo %in% c("B_GRAMP", "B_ANAER-POS")] <- "Gram-positive"
 
   if (isTRUE(add_morphology)) {
-    morphs <- mo_morphology(x.mo, language = NULL)
-    morphs[is.na(x)] <- ""
-    x[!is.na(x)] <- paste(x[!is.na(x)], tolower(morphs[!is.na(x)]))
+    morphs <- tolower(mo_morphology(x.mo, language = NULL))
+    has_morph <- !is.na(x) & !is.na(morphs)
+    presumed <- ifelse(morphs[has_morph] %like% "^likely ", " (presumed)", "")
+    x[has_morph] <- paste0(x[has_morph], " ", gsub("^likely ", "", morphs[has_morph]), presumed)
   }
 
   load_mo_uncertainties(metadata)
@@ -686,7 +687,8 @@ mo_morphology <- function(x, language = get_AMR_locale(), keep_synonyms = getOpt
   meet_criteria(keep_synonyms, allow_class = "logical", has_length = 1)
 
   out <- mo_validate(x = x, property = "morphology", language = language, keep_synonyms = keep_synonyms, ...)
-  gsub("^(\\w)", "\\U\\1", out, perl = TRUE)
+  out <- gsub("^(\\w)", "\\U\\1", out, perl = TRUE)
+  translate_into_language(out, language = language, only_unknown = FALSE)
 }
 
 #' @rdname mo_property

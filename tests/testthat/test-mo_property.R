@@ -111,6 +111,24 @@ test_that("test-mo_property.R", {
   expect_equal(mo_subspecies("Escherichia coli"), "")
   expect_equal(mo_type("Escherichia coli", language = "en"), "Bacteria")
   expect_equal(mo_gramstain("Escherichia coli", language = "en"), "Gram-negative")
+  # Gram stain with morphology is translated as a whole, #352
+  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "en"), "Gram-negative rods")
+  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "nl"), "Gramnegatieve staven")
+  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "fr"), "Bacilles \u00e0 Gram n\u00e9gatif")
+  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "es"), "Bacilos gramnegativos")
+  expect_identical(mo_gramstain("B_TRPNM_PLLD", add_morphology = TRUE, language = "en"), "Gram-negative spirilla (presumed)")
+  expect_identical(mo_morphology("B_ESCHR_COLI", language = "nl"), "Staven")
+  # every combination in the data has a translation in every language
+  bacteria <- AMR::microorganisms$mo[which(AMR::microorganisms$domain == "Bacteria" & !is.na(AMR::microorganisms$morphology))]
+  bacteria <- bacteria[!duplicated(paste(mo_gramstain(bacteria, language = NULL, keep_synonyms = TRUE), mo_morphology(bacteria, language = NULL, keep_synonyms = TRUE)))]
+  english <- mo_gramstain(bacteria, add_morphology = TRUE, language = "en", keep_synonyms = TRUE)
+  for (lang in setdiff(AMR:::LANGUAGES_SUPPORTED, "en")) {
+    translated <- mo_gramstain(bacteria, add_morphology = TRUE, language = lang, keep_synonyms = TRUE)
+    expect_false(any(translated == english | translated %like% "presumed"), info = lang)
+  }
+  # a missing morphology is not pasted as "NA"
+  no_morphology <- AMR::microorganisms$mo[which(AMR::microorganisms$domain == "Bacteria" & is.na(AMR::microorganisms$morphology))]
+  expect_false(any(mo_gramstain(no_morphology, add_morphology = TRUE, keep_synonyms = TRUE) %like% " NA$"))
   expect_inherits(mo_taxonomy("Escherichia coli"), "list")
   expect_equal(names(mo_taxonomy("Escherichia coli")), c(
     "domain", "kingdom", "phylum", "class", "order",
