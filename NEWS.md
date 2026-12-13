@@ -1,4 +1,4 @@
-# AMR 3.1.0.9057
+# AMR 3.1.0.9058
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -71,9 +71,12 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
   * Added SNOMED CT codes to 1,398 *Salmonella* serovars and some other species (#343)
   * Fixed the SNOMED CT code of *Salmonella* Bulgaria being given to the fungal genus *Bulgaria* (#343)
 * `mo_gramstain()` and `mo_morphology()`
-  * The morphology is now translated, and with `add_morphology = TRUE` the Gram stain and morphology are translated as a whole with the word order and inflection of the language, e.g., `"Gramnegatieve staven"` in Dutch (#352)
+  * The morphology is now translated, and with `add_morphology = TRUE` the Gram stain and morphology are translated as a whole with the word order and inflection of the language, e.g., `"Gram-negatieve staven"` in Dutch (#352)
   * Morphologies extrapolated from the genus are now returned as e.g. `"Gram-negative spirilla (presumed)"` instead of `"Gram-negative likely spirilla"` (#352)
   * Fixed returning e.g. `"Gram-negative NA"` for bacteria without a morphology (#352)
+* Translations
+  * Fixed Japanese translations that were shifted against their terms, e.g., `mo_gramstain()` returned "bacteria" with regular expression characters for Gram-negative and CoNS were described as Gram-negative
+  * Corrected the Japanese names of several antimicrobials, e.g., trimethoprim was translated as trimethoprim/sulfamethoxazole
 * `mo_synonyms()`
   * Fixed not returning synonyms of which the renaming is recorded in MycoBank, e.g., *Candida auris* for *Candidozyma auris* (#351)
 * `intrinsic_resistant` data set

@@ -113,11 +113,12 @@ test_that("test-mo_property.R", {
   expect_equal(mo_gramstain("Escherichia coli", language = "en"), "Gram-negative")
   # Gram stain with morphology is translated as a whole, #352
   expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "en"), "Gram-negative rods")
-  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "nl"), "Gramnegatieve staven")
+  expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "nl"), "Gram-negatieve staven")
   expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "fr"), "Bacilles \u00e0 Gram n\u00e9gatif")
   expect_identical(mo_gramstain("B_ESCHR_COLI", add_morphology = TRUE, language = "es"), "Bacilos gramnegativos")
   expect_identical(mo_gramstain("B_TRPNM_PLLD", add_morphology = TRUE, language = "en"), "Gram-negative spirilla (presumed)")
   expect_identical(mo_morphology("B_ESCHR_COLI", language = "nl"), "Staven")
+  expect_identical(mo_gramstain(c("B_ESCHR_COLI", "B_STPHY_AURS"), language = "ja"), c("\u30b0\u30e9\u30e0\u9670\u6027", "\u30b0\u30e9\u30e0\u967d\u6027"))
   # every combination in the data has a translation in every language
   bacteria <- AMR::microorganisms$mo[which(AMR::microorganisms$domain == "Bacteria" & !is.na(AMR::microorganisms$morphology))]
   bacteria <- bacteria[!duplicated(paste(mo_gramstain(bacteria, language = NULL, keep_synonyms = TRUE), mo_morphology(bacteria, language = NULL, keep_synonyms = TRUE)))]
