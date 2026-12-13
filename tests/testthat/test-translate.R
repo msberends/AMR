@@ -55,6 +55,10 @@ test_that("test-translate.R", {
 
   expect_error(mo_fullname("CoNS", "aa"))
 
+  # different antimicrobials never share a translated name in Chinese
+  agents <- c("Vancomycin", "Colistin", "Levofloxacin", "Ofloxacin", "Ceftazidime", "Cefotaxime", "Meticillin", "Mecillinam", "Azithromycin", "Azidocillin", "Bacitracin")
+  expect_identical(anyDuplicated(AMR:::translate_into_language(agents, language = "zh")), 0L)
+
   # a translation is never translated again, such as "Ticarcillin" to "Ticarcilline" and then to "Ticarcillinee"
   expect_identical(ab_name("TCC", language = "nl"), "Ticarcilline/clavulaanzuur")
   expect_identical(ab_name("TCC", language = "fr"), "Ticarcilline/acide clavulanique")

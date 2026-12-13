@@ -1,4 +1,4 @@
-# AMR 3.1.0.9058
+# AMR 3.1.0.9059
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -77,6 +77,7 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
 * Translations
   * Fixed Japanese translations that were shifted against their terms, e.g., `mo_gramstain()` returned "bacteria" with regular expression characters for Gram-negative and CoNS were described as Gram-negative
   * Corrected the Japanese names of several antimicrobials, e.g., trimethoprim was translated as trimethoprim/sulfamethoxazole
+  * Fixed many Chinese translations that named a different antimicrobial or were not a drug name, e.g., colistin and vancomycin were both given the same incorrect name and levofloxacin was shown as ofloxacin, and replaced other names by the customary ones
 * `mo_synonyms()`
   * Fixed not returning synonyms of which the renaming is recorded in MycoBank, e.g., *Candida auris* for *Candidozyma auris* (#351)
 * `intrinsic_resistant` data set
