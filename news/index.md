@@ -1,6 +1,6 @@
 # Changelog
 
-## AMR 3.1.0.9060
+## AMR 3.1.1
 
 This release addresses two severe issues: WISCA underestimated all
 coverages, and Enterobacterales were interpreted with the wrong
@@ -326,6 +326,9 @@ breakpoints to screening agents, and fixes many smaller issues.
   [`first_isolate()`](https://amr-for-r.org/reference/first_isolate.md)
   documentation now explains first isolates per additional variable
   ([\#345](https://github.com/msberends/AMR/issues/345))
+- The `clinical_breakpoints` documentation now states that the EUCAST
+  antifungal breakpoints from 2018 onwards come from EUCAST and not from
+  WHONET
 - Rewrote the manual index on the website
 - Fixed a link and added MycoBank in the *Welcome to AMR* vignette
   ([\#325](https://github.com/msberends/AMR/issues/325))

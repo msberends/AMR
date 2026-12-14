@@ -33,7 +33,7 @@ new version
 `DESCRIPTION`: `Version: X.Y.Z` and `Date:` set to the submission date
 
 `NEWS.md`: line 1 replaced by `# AMR X.Y.Z`, the line about the planned
-release removed, and the intro paragraph written in past tense,
+release removed, and the intro paragraph written in present tense,
 summarising the main changes (see *NEWS.md style* in `CLAUDE.md`)
 
 `NEWS.md`: the *Breaking* section mentions every change that can alter

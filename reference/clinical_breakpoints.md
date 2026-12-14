@@ -191,13 +191,13 @@ From WHONET, imported were:
 
 - All non-human EUCAST breakpoints, including ECOFF
 
-- Human EUCAST breakpoints between 2011 and 2018
-
-- Human EUCAST antifungal breakpoints between 2019 and 2025
+- Human EUCAST breakpoints between 2011 and 2018, except the antifungal
+  breakpoints of 2018
 
 Human EUCAST breakpoints from 2019 onwards (antifungal breakpoints from
-2026 onwards) were retrieved directly from the EUCAST Clinical
-Breakpoint Tables published on <https://www.eucast.org>, using [this
+2018 onwards, from the EUCAST antifungal breakpoint tables v9.0 onwards)
+were retrieved directly from the EUCAST Clinical Breakpoint Tables
+published on <https://www.eucast.org>, using [this
 script](https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints_eucast.R).
 
 Our WHONET import script can be [found

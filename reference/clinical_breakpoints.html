@@ -21,7 +21,7 @@ Use as.sir() to transform MICs or disks measurements to SIR values."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.0.9060</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -128,9 +128,8 @@ Use as.sir() to transform MICs or disks measurements to SIR values."><meta prope
 <p>Some breakpoints in this package were validated through and imported from <a href="https://whonet.org" class="external-link">WHONET</a>, a free desktop Windows application developed and supported by the WHO Collaborating Centre for Surveillance of Antimicrobial Resistance. More can be read on <a href="https://whonet.org" class="external-link">their website</a>. The developers of WHONET and this <code>AMR</code> package have been in contact about sharing their work. We highly appreciate their great development on the WHONET software.</p>
 <p>From WHONET, imported were:</p><ul><li><p>All CLSI breakpoints, including ECOFF</p></li>
 <li><p>All non-human EUCAST breakpoints, including ECOFF</p></li>
-<li><p>Human EUCAST breakpoints between 2011 and 2018</p></li>
-<li><p>Human EUCAST antifungal breakpoints between 2019 and 2025</p></li>
-</ul><p>Human EUCAST breakpoints from 2019 onwards (antifungal breakpoints from 2026 onwards) were retrieved directly from the EUCAST Clinical Breakpoint Tables published on <a href="https://www.eucast.org" class="external-link">https://www.eucast.org</a>, using <a href="https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints_eucast.R" class="external-link">this script</a>.</p>
+<li><p>Human EUCAST breakpoints between 2011 and 2018, except the antifungal breakpoints of 2018</p></li>
+</ul><p>Human EUCAST breakpoints from 2019 onwards (antifungal breakpoints from 2018 onwards, from the EUCAST antifungal breakpoint tables v9.0 onwards) were retrieved directly from the EUCAST Clinical Breakpoint Tables published on <a href="https://www.eucast.org" class="external-link">https://www.eucast.org</a>, using <a href="https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints_eucast.R" class="external-link">this script</a>.</p>
 <p>Our WHONET import script can be <a href="https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints.R" class="external-link">found here</a>.</p>
 </div>
 
