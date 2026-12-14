@@ -69,11 +69,10 @@ From WHONET, imported were:
 \itemize{
 \item All CLSI breakpoints, including ECOFF
 \item All non-human EUCAST breakpoints, including ECOFF
-\item Human EUCAST breakpoints between 2011 and 2018
-\item Human EUCAST antifungal breakpoints between 2019 and 2025
+\item Human EUCAST breakpoints between 2011 and 2018, except the antifungal breakpoints of 2018
 }
 
-Human EUCAST breakpoints from 2019 onwards (antifungal breakpoints from 2026 onwards) were retrieved directly from the EUCAST Clinical Breakpoint Tables published on \url{https://www.eucast.org}, using \href{https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints_eucast.R}{this script}.
+Human EUCAST breakpoints from 2019 onwards (antifungal breakpoints from 2018 onwards, from the EUCAST antifungal breakpoint tables v9.0 onwards) were retrieved directly from the EUCAST Clinical Breakpoint Tables published on \url{https://www.eucast.org}, using \href{https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints_eucast.R}{this script}.
 
 Our WHONET import script can be \href{https://github.com/msberends/AMR/blob/main/data-raw/_reproduction_scripts/reproduction_of_clinical_breakpoints.R}{found here}.
 }

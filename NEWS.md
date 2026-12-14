@@ -1,4 +1,4 @@
-# AMR 3.1.0.9060
+# AMR 3.1.1
 
 This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a `site` argument to `as.sir()`, moves screening breakpoints to screening agents, and fixes many smaller issues.
 
@@ -110,6 +110,7 @@ This release addresses two severe issues: WISCA underestimated all coverages, an
 ### Other
 * The `as.sir()` documentation now explains the use of EUCAST's values for topical use in a new section *Topical Use* (#347)
 * The `first_isolate()` documentation now explains first isolates per additional variable (#345)
+* The `clinical_breakpoints` documentation now states that the EUCAST antifungal breakpoints from 2018 onwards come from EUCAST and not from WHONET
 * Rewrote the manual index on the website
 * Fixed a link and added MycoBank in the *Welcome to AMR* vignette (#325)
 * The AMR for R Assistant is now available at <https://amr-for-r.org/articles/chat.html>, replacing the custom GPT

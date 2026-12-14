@@ -1,6 +1,6 @@
 Package: AMR
-Version: 3.1.0.9060
-Date: 2026-12-13
+Version: 3.1.1
+Date: 2026-12-14
 Title: Antimicrobial Resistance Data Analysis
 Description: Functions to simplify and standardise antimicrobial resistance (AMR)
   data analysis and to work with microbial and antimicrobial properties by
@@ -73,4 +73,4 @@ License: GPL-2 | file LICENSE
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

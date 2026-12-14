@@ -14,7 +14,7 @@ The steps of a regular CRAN release of the `AMR` package, as followed for v3.1.0
 ## 2. Version and documentation
 
 - [ ] `DESCRIPTION`: `Version: X.Y.Z` and `Date:` set to the submission date
-- [ ] `NEWS.md`: line 1 replaced by `# AMR X.Y.Z`, the line about the planned release removed, and the intro paragraph written in past tense, summarising the main changes (see *NEWS.md style* in `CLAUDE.md`)
+- [ ] `NEWS.md`: line 1 replaced by `# AMR X.Y.Z`, the line about the planned release removed, and the intro paragraph written in present tense, summarising the main changes (see *NEWS.md style* in `CLAUDE.md`)
 - [ ] `NEWS.md`: the *Breaking* section mentions every change that can alter results or break code, with how to get the old behaviour
 - [ ] `cran-comments.md` rewritten for this release: type of release, main changes, reverse dependency results (with links to the issues of affected packages), and the note on the installation size
 - [ ] `devtools::document()` is run, so that `man/`, `NAMESPACE` and `R/sysdata.rda` are current (the pre-commit hook does this on commits with the hooks active)

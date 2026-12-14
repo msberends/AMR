@@ -30,6 +30,7 @@ README\.html
 ^\.lintr$
 ^tests/testthat/_snaps$
 ^vignettes/AMR\.Rmd$
+^vignettes/AMR_for_Python\.Rmd$
 ^vignettes/AMR_intro\.png$
 ^vignettes/AMR_with_tidymodels\.Rmd$
 ^vignettes/benchmarks\.Rmd$

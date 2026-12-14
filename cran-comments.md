@@ -1,6 +1,6 @@
-This version is a minor release (v3.1.0) following the bugfix release v3.0.1 in September 2025.The many improvements and bug fixes are in `NEWS.md`.
+This version is a patch release (v3.1.1) following the minor release v3.1.0 in October 2026. The improvements and bug fixes are in `NEWS.md`.
 
-This package has two reverse dependencies, `MIC` and `MIMER`, both checked against this version. `MIMER` passes. `MIC` is affected by a change in the output of `AMR::as.sir()` for interpretation based on epidemiological cut-off values (ECOFFs), which makes some of its unit tests fail; its maintainer has been informed [in advance through this issue](https://github.com/agerada/MIC/issues/15) in their GitHub repository.
+This package has three reverse dependencies, `AMRvalid`, `MIC` and `MIMER`, all checked against this version without problems.
 
 As with all previous >20 releases, some CHECKs may return an `INFO` for narrowly exceeding the installation size limit. The size has been reduced to a minimum in prior coordination with CRAN maintainers.
 
