@@ -136,11 +136,11 @@ eucast_dosage(ab, administration = "iv", version_breakpoints = 15)
   to not alter results for these three drugs of AmpC de-repressed
   cephalosporin-resistant mutants. Using `TRUE` is equal to using
   `"R"`.  
-  For *EUCAST Expert Rules* v3.2, this rule applies to: *Citrobacter
-  braakii*, *Citrobacter freundii*, *Citrobacter gillenii*, *Citrobacter
-  murliniae*, *Citrobacter rodenticum*, *Citrobacter sedlakii*,
-  *Citrobacter werkmanii*, *Citrobacter youngae*, *Enterobacter*,
-  *Hafnia alvei*, and *Klebsiella aerogenes*.
+  For *EUCAST Expert Rules* v3.2, this rule applies to: \*\*,
+  *Citrobacter braakii*, *Citrobacter freundii*, *Citrobacter gillenii*,
+  *Citrobacter murliniae*, *Citrobacter rodenticum*, *Citrobacter
+  sedlakii*, *Citrobacter werkmanii*, *Citrobacter youngae*,
+  *Enterobacter*, \*Hafnia alvei \*, and *Klebsiella aerogenes*.
 
 - only_sir_columns:
 
