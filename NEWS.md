@@ -1,4 +1,8 @@
-# AMR 3.1.1.9001
+# AMR 3.1.1.9002
+
+### Changed
+* Interpretive rules (`interpretive_rules()`, `eucast_rules()`)
+  * Fixed rules for Enterobacterales, *Enterobacter*, *Serratia*, *Providencia*, *Proteus*, *Klebsiella*, *Raoultella* and *Enterococcus* also applying to higher taxa such as Enterobacterales
 
 # AMR 3.1.1
 
