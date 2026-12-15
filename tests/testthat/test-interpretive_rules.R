@@ -263,3 +263,56 @@ test_that("test-interpretive_rules.R", {
     if (AMR:::pkg_is_available("tibble")) example_isolates else as.data.frame(example_isolates, stringsAsFactors = FALSE)
   )
 })
+
+test_that("regular expressions in the interpretive rules are anchored and match no higher taxa", {
+  skip_on_cran()
+  # guards 'data-raw/interpretive_rules.tsv': every 'like' value is a regular expression and must be robust, i.e.,
+  # '^(Enterobacter|Serratia)' would also match the order Enterobacterales, so it must end with '( |$)'
+  rules <- AMR:::INTERPRETIVE_RULES_DF
+  rules <- rules[which(rules$like.is.one_of == "like"), , drop = FALSE]
+  regexes <- unique(rules[, c("if_mo_property", "this_value")])
+  expect_true(nrow(regexes) > 0)
+
+  # only taxonomic names can be checked against the taxonomy
+  expect_true(all(regexes$if_mo_property %in% c("fullname", "genus_species")))
+
+  # returns the regex with everything between parentheses removed, to look for alternation at the top level only
+  top_level <- function(x) {
+    chars <- strsplit(x, "")[[1]]
+    depth <- 0
+    keep <- character(0)
+    for (ch in chars) {
+      if (ch == "(") depth <- depth + 1
+      if (depth == 0) keep <- c(keep, ch)
+      if (ch == ")") depth <- depth - 1
+    }
+    paste(keep, collapse = "")
+  }
+
+  mo_names <- list(
+    fullname = AMR::microorganisms$fullname,
+    genus_species = trimws(paste(AMR::microorganisms$genus, AMR::microorganisms$species))
+  )
+
+  for (i in seq_len(nrow(regexes))) {
+    prop <- regexes$if_mo_property[i]
+    rx <- regexes$this_value[i]
+    info <- paste0("[", prop, "] ", rx)
+
+    # must be a valid regex
+    expect_error(grepl(rx, "x", perl = TRUE), NA, info = info)
+    # must be anchored at the start
+    expect_true(grepl("^\\^", rx), info = paste("no start anchor ^:", info))
+    # must be anchored at the end: either the end of the string, or a space (i.e., the next epithet or subspecies)
+    expect_true(grepl("(\\( \\|\\$\\)|\\$)$", rx), info = paste("must end with '( |$)' or '$':", info))
+    # alternatives must be grouped, as '^A|B' would match 'B' anywhere
+    expect_false(grepl("|", top_level(rx), fixed = TRUE), info = paste("ungrouped alternation:", info))
+
+    # must match at least one taxon, and no taxon of a rank higher than genus (e.g., an order such as Enterobacterales)
+    hits <- grepl(rx, mo_names[[prop]], perl = TRUE)
+    expect_true(any(hits), info = paste("matches no taxon:", info))
+    expect_false(any(AMR::microorganisms$rank[hits] %in% c("domain", "kingdom", "phylum", "class", "order", "family")),
+      info = paste("matches a taxon above genus level:", info)
+    )
+  }
+})
