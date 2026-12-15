@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.1.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,16 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.1" id="amr-311">AMR 3.1.1<a class="anchor" aria-label="anchor" href="#amr-311"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.1.1.9002" id="amr-3119002">AMR 3.1.1.9002<a class="anchor" aria-label="anchor" href="#amr-3119002"></a></h2>
+<div class="section level4">
+<h4 id="changed-3-1-1-9002">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-1-9002"></a></h4>
+<ul><li>Interpretive rules (<code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code>, <code><a href="../reference/interpretive_rules.html">eucast_rules()</a></code>)
+<ul><li>Fixed rules for Enterobacterales, <em>Enterobacter</em>, <em>Serratia</em>, <em>Providencia</em>, <em>Proteus</em>, <em>Klebsiella</em>, <em>Raoultella</em> and <em>Enterococcus</em> also applying to higher taxa such as Enterobacterales</li>
+</ul></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="3.1.1" id="amr-311">AMR 3.1.1<a class="anchor" aria-label="anchor" href="#amr-311"></a></h2><p class="text-muted">CRAN release: 2026-12-14</p>
 <p>This release addresses two severe issues: WISCA underestimated all coverages, and Enterobacterales were interpreted with the wrong breakpoints under CLSI 2011-2019, as these breakpoints are missing from the upstream source, WHONET AMRIE. It also adds a <code>site</code> argument to <code><a href="../reference/as.sir.html">as.sir()</a></code>, moves screening breakpoints to screening agents, and fixes many smaller issues.</p>
 <div class="section level4">
 <h4 id="breaking-3-1-1">Breaking<a class="anchor" aria-label="anchor" href="#breaking-3-1-1"></a></h4>

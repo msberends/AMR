@@ -1,6 +1,19 @@
 # Changelog
 
+## AMR 3.1.1.9002
+
+#### Changed
+
+- Interpretive rules
+  ([`interpretive_rules()`](https://amr-for-r.org/reference/interpretive_rules.md),
+  [`eucast_rules()`](https://amr-for-r.org/reference/interpretive_rules.md))
+  - Fixed rules for Enterobacterales, *Enterobacter*, *Serratia*,
+    *Providencia*, *Proteus*, *Klebsiella*, *Raoultella* and
+    *Enterococcus* also applying to higher taxa such as Enterobacterales
+
 ## AMR 3.1.1
+
+CRAN release: 2026-12-14
 
 This release addresses two severe issues: WISCA underestimated all
 coverages, and Enterobacterales were interpreted with the wrong
