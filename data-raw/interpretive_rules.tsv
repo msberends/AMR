@@ -805,25 +805,64 @@ EUCAST	Breakpoints	16.1	Aerococcus sanguinicola/urinae	genus_species	one_of	Aero
 EUCAST	Breakpoints	16.1	Aerococcus sanguinicola/urinae	genus_species	one_of	Aerococcus sanguinicola, Aerococcus urinae	NOR-S	S	fluoroquinolones	S	
 EUCAST	Breakpoints	16.1	Aerococcus sanguinicola/urinae	genus_species	one_of	Aerococcus sanguinicola, Aerococcus urinae	NOR-S	I	fluoroquinolones	I	
 EUCAST	Breakpoints	16.1	Aerococcus sanguinicola/urinae	genus_species	one_of	Aerococcus sanguinicola, Aerococcus urinae	NOR-S	R	fluoroquinolones	R	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus	is	Prevotella	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == "EUCAST 2026" & mo_genus(clinical_breakpoints$mo) == "Prevotella" & clinical_breakpoints$host == "human" & (clinical_breakpoints$site != "Screen" | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus	is	Prevotella	AMP	S	AMX	S	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus	is	Prevotella	AMP	I	AMX	I	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus	is	Prevotella	AMP	R	AMX	R	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Fusobacterium necrophorum	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == "EUCAST 2026" & clinical_breakpoints$mo == as.mo("Fusibacterium necrophorum") & clinical_breakpoints$host == "human" & (clinical_breakpoints$site != "Screen" | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Fusobacterium necrophorum	AMP	S	AMX	S	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Fusobacterium necrophorum	AMP	I	AMX	I	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Fusobacterium necrophorum	AMP	R	AMX	R	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Clostridium perfringens	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == "EUCAST 2026" & clinical_breakpoints$mo == as.mo("Clostridium perfringens") & clinical_breakpoints$host == "human" & (clinical_breakpoints$site != "Screen" | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Clostridium perfringens	AMP	S	AMX	S	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Clostridium perfringens	AMP	I	AMX	I	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Clostridium perfringens	AMP	R	AMX	R	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	PEN	S	AMC, AMP, AMX, CRO, CTX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == "EUCAST 2026" & clinical_breakpoints$mo == as.mo("Cutibacterium acnes") & clinical_breakpoints$host == "human" & (clinical_breakpoints$site != "Screen" | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	AMP	S	AMX	S	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	AMP	I	AMX	I	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	AMP	R	AMX	R	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	CTX	S	CRO	S	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	CTX	I	CRO	I	
-EUCAST	Breakpoints	16.1	Anaerobic bacteria	genus_species	is	Cutibacterium acnes	CTX	R	CRO	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus	is	Prevotella	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & mo_genus(clinical_breakpoints$mo) == Prevotella & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus	is	Prevotella	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus	is	Prevotella	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus	is	Prevotella	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus_species	is	Fusobacterium necrophorum, Fusobacterium nucleatum	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Fusibacterium necrophorum) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus_species	is	Fusobacterium necrophorum, Fusobacterium nucleatum	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus_species	is	Fusobacterium necrophorum, Fusobacterium nucleatum	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-negative	genus_species	is	Fusobacterium necrophorum, Fusobacterium nucleatum	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium perfringens	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Clostridium perfringens) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium perfringens	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium perfringens	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium perfringens	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium innocuum	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Clostridium innocuum) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium innocuum	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium innocuum	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium innocuum	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium ramosum	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Clostridium ramosum) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium ramosum	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium ramosum	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium ramosum	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium septicum	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Clostridium septicum) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium septicum	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium septicum	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium septicum	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium tertium	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Clostridium tertium) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium tertium	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium tertium	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Clostridium tertium	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	PEN	S	AMC, AMP, AMX, CRO, CTX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Cutibacterium acnes) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	CTX	S	CRO	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	CTX	I	CRO	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium acnes	CTX	R	CRO	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	PEN	S	AMC, AMP, AMX, CRO, CTX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Cutibacterium avidum) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	CTX	S	CRO	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	CTX	I	CRO	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Cutibacterium avidum	CTX	R	CRO	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Finegoldia	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & mo_genus(clinical_breakpoints$mo) == Finegoldia & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Finegoldia	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Finegoldia	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Finegoldia	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Parvimonas micra	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Parvimonas micra) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Parvimonas micra	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Parvimonas micra	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Parvimonas micra	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptostreptococcus anaerobius	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & clinical_breakpoints$mo == as.mo(Peptostreptococcus anaerobius) & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptostreptococcus anaerobius	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptostreptococcus anaerobius	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptostreptococcus anaerobius	AMP	R	AMX	R	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptoniphilus 	PEN	S	AMC, AMP, AMX, ETP, IPM, MEM, PEN, SAM, TZP	S	x <- unique(clinical_breakpoints$ab[which(clinical_breakpoints$guideline == EUCAST 2026 & mo_genus(clinical_breakpoints$mo) == Peptoniphilus & clinical_breakpoints$host == human & (clinical_breakpoints$site != Screen | is.na(clinical_breakpoints$site)))]); x[x %in% betalactams()] |> sort() |> toString()
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptoniphilus 	AMP	S	AMX	S	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptoniphilus 	AMP	I	AMX	I	
+EUCAST	Breakpoints	16.1	Anaerobic bacteria_G-positive	genus_species	is	Peptoniphilus 	AMP	R	AMX	R	
 EUCAST	Breakpoints	16.1	Bacillus	genus	is	Bacillus	NOR-S	S	CIP, LVX	I	
 EUCAST	Breakpoints	16.1	Bacillus	genus	is	Bacillus	NOR-S	R	CIP, LVX	R	
 EUCAST	Breakpoints	16.1	Bacillus anthracis	genus_species	is	Bacillus anthracis	PEN	I	AMX	S	
