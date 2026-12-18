@@ -1,9 +1,15 @@
 # Changelog
 
-## AMR 3.1.1.9004
+## AMR 3.1.1.9005
 
 #### Changed
 
+- WISCA ([`wisca()`](https://amr-for-r.org/reference/antibiogram.md),
+  [`wisca_plot()`](https://amr-for-r.org/reference/antibiogram.md))
+  - Fixed
+    [`wisca_plot()`](https://amr-for-r.org/reference/antibiogram.md)
+    showing regimens with the wrong labels
+    ([\#353](https://github.com/msberends/AMR/issues/353))
 - Interpretive rules
   ([`interpretive_rules()`](https://amr-for-r.org/reference/interpretive_rules.md),
   [`eucast_rules()`](https://amr-for-r.org/reference/interpretive_rules.md))

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AMR (for R)</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.1.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.1.1.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,10 +49,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="3.1.1.9004" id="amr-3119004">AMR 3.1.1.9004<a class="anchor" aria-label="anchor" href="#amr-3119004"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.1.1.9005" id="amr-3119005">AMR 3.1.1.9005<a class="anchor" aria-label="anchor" href="#amr-3119005"></a></h2>
 <div class="section level4">
-<h4 id="changed-3-1-1-9004">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-1-9004"></a></h4>
-<ul><li>Interpretive rules (<code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code>, <code><a href="../reference/interpretive_rules.html">eucast_rules()</a></code>)
+<h4 id="changed-3-1-1-9005">Changed<a class="anchor" aria-label="anchor" href="#changed-3-1-1-9005"></a></h4>
+<ul><li>WISCA (<code><a href="../reference/antibiogram.html">wisca()</a></code>, <code><a href="../reference/antibiogram.html">wisca_plot()</a></code>)
+<ul><li>Fixed <code><a href="../reference/antibiogram.html">wisca_plot()</a></code> showing regimens with the wrong labels (<a href="https://github.com/msberends/AMR/issues/353" class="external-link">#353</a>)</li>
+</ul></li>
+<li>Interpretive rules (<code><a href="../reference/interpretive_rules.html">interpretive_rules()</a></code>, <code><a href="../reference/interpretive_rules.html">eucast_rules()</a></code>)
 <ul><li>Fixed rules for Enterobacterales, <em>Enterobacter</em>, <em>Serratia</em>, <em>Providencia</em>, <em>Proteus</em>, <em>Klebsiella</em>, <em>Raoultella</em> and <em>Enterococcus</em> also applying to higher taxa such as Enterobacterales</li>
 <li>Fixed rules for anaerobic bacteria in EUCAST 16.1</li>
 </ul></li>
