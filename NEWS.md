@@ -1,6 +1,8 @@
-# AMR 3.1.1.9004
+# AMR 3.1.1.9005
 
 ### Changed
+* WISCA (`wisca()`, `wisca_plot()`)
+  * Fixed `wisca_plot()` showing regimens with the wrong labels (#353)
 * Interpretive rules (`interpretive_rules()`, `eucast_rules()`)
   * Fixed rules for Enterobacterales, *Enterobacter*, *Serratia*, *Providencia*, *Proteus*, *Klebsiella*, *Raoultella* and *Enterococcus* also applying to higher taxa such as Enterobacterales
   * Fixed rules for anaerobic bacteria in EUCAST 16.1

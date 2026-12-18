@@ -1137,8 +1137,10 @@ antibiogram.default <- function(x,
   }
 
   if (wisca) {
-    names(wisca_draws) <- out$ab[!is.na(out$out_value)]
-    names(wisca_components) <- out$ab[!is.na(out$out_value)]
+    # draws are stored by group; match on name, as their order can differ from the rows of the output (#353)
+    draws_ab <- out_wisca$ab[match(names(wisca_draws), out_wisca$group)]
+    names(wisca_draws) <- ab_naming_function(draws_ab, t = ab_transform, l = language, s = sep)
+    names(wisca_components) <- names(wisca_draws)
   }
   if (!is.null(attr(x, "antibiogram_groups", exact = TRUE))) {
     new_df <- as.data.frame(new_df)

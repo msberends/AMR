@@ -85,6 +85,11 @@ test_that("test-antibiogram.R", {
     }
   )
   expect_false(any(grepl("prior weight", wisca_warnings)))
+  # the simulation draws must be named after their own regimen, also when their order differs from the output (#353)
+  wisca_draws_test <- suppressWarnings(wisca(example_isolates, antimicrobials = c("AMP", "AMC", "MEM", "GEN", "AMP + GEN"), simulations = 100, info = FALSE))
+  draws_means <- vapply(attributes(wisca_draws_test)$wisca_draws, mean, FUN.VALUE = double(1))
+  wisca_cov <- attributes(wisca_draws_test)$long_numeric
+  expect_equal(unname(draws_means[wisca_cov$ab]), wisca_cov$coverage)
   if (AMR:::pkg_is_available("dplyr", min_version = "1.0.0", also_load = TRUE)) {
     ab_grouped <- tryCatch(
       # pathogen names are translated, so test in English, which must also hold on systems in another language

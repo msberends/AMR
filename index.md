@@ -27,9 +27,12 @@
 <div style="display: flex; font-size: 0.8em;">
 
 <p style="text-align:left; width: 50%;">
+
 <small><a href="https://amr-for-r.org/">amr-for-r.org</a></small>
 </p>
+
 <p style="text-align:right; width: 50%;">
+
 <small><a href="https://doi.org/10.18637/jss.v104.i03" target="_blank">doi.org/10.18637/jss.v104.i03</a></small>
 </p>
 
@@ -224,8 +227,8 @@ example_isolates |>
 ```
 
 | Piperacillin/tazobactam | Piperacillin/tazobactam + Gentamicin | Piperacillin/tazobactam + Tobramycin |
-|:------------------------|:-------------------------------------|:-------------------------------------|
-| 73% (67.7-79%)          | 98.7% (98-99.2%)                     | 93.8% (90.5-96.6%)                   |
+|:---|:---|:---|
+| 73% (67.7-79%) | 98.7% (98-99.2%) | 93.8% (90.5-96.6%) |
 
 WISCA supports stratification by any clinical variable, so you can
 generate syndrome-specific or ward-specific coverage estimates:
@@ -245,10 +248,10 @@ example_isolates |>
 ```
 
 | Syndromic Group | Piperacillin/tazobactam | Piperacillin/tazobactam + Gentamicin | Piperacillin/tazobactam + Tobramycin |
-|:----------------|:------------------------|:-------------------------------------|:-------------------------------------|
-| Clinical        | 78.9% (72.8-85.6%)      | 98.7% (97.8-99.3%)                   | 94.5% (90.3-97.6%)                   |
-| ICU             | 57.3% (48.9-69.5%)      | 97.5% (95.7-98.8%)                   | 91.7% (85.8-96.3%)                   |
-| Outpatient      | 68% (49.4-88.5%)        | 95.7% (90.7-98.7%)                   | 79.3% (62.7-93.8%)                   |
+|:---|:---|:---|:---|
+| Clinical | 78.9% (72.8-85.6%) | 98.7% (97.8-99.3%) | 94.5% (90.3-97.6%) |
+| ICU | 57.3% (48.9-69.5%) | 97.5% (95.7-98.8%) | 91.7% (85.8-96.3%) |
+| Outpatient | 68% (49.4-88.5%) | 95.7% (90.7-98.7%) | 79.3% (62.7-93.8%) |
 
 **For AMR surveillance**, traditional antibiograms remain the right tool
 for tracking resistance per species over time:
@@ -260,10 +263,10 @@ example_isolates |>
 #> ℹ For `carbapenems()` using columns IPM (imipenem) and MEM (meropenem)
 ```
 
-| Pathogen      | Amoxicillin/clavulanic acid | Imipenem            | Meropenem            | Piperacillin/tazobactam |
-|:--------------|:----------------------------|:--------------------|:---------------------|:------------------------|
-| Gram-negative | 76% (73-79%,N=726)          | 99% (98-100%,N=631) | 100% (99-100%,N=626) | 88% (85-91%,N=641)      |
-| Gram-positive | 76% (74-79%,N=1138)         | 81% (75-85%,N=257)  | 77% (70-82%,N=203)   | 86% (82-89%,N=345)      |
+| Pathogen | Amoxicillin/clavulanic acid | Imipenem | Meropenem | Piperacillin/tazobactam |
+|:---|:---|:---|:---|:---|
+| Gram-negative | 76% (73-79%,N=726) | 99% (98-100%,N=631) | 100% (99-100%,N=626) | 88% (85-91%,N=641) |
+| Gram-positive | 76% (74-79%,N=1138) | 81% (75-85%,N=257) | 77% (70-82%,N=203) | 86% (82-89%,N=345) |
 
 Combination antibiograms show the additional coverage gained by adding a
 second agent, stratified by species:
@@ -274,10 +277,10 @@ example_isolates |>
               antimicrobials = c("TZP", "TZP+TOB", "TZP+GEN"))
 ```
 
-| Pathogen      | Piperacillin/tazobactam | Piperacillin/tazobactam + Gentamicin | Piperacillin/tazobactam + Tobramycin |
-|:--------------|:------------------------|:-------------------------------------|:-------------------------------------|
-| Gram-negative | 88% (85-91%,N=641)      | 99% (97-99%,N=691)                   | 98% (97-99%,N=693)                   |
-| Gram-positive | 86% (82-89%,N=345)      | 98% (96-98%,N=1044)                  | 95% (93-97%,N=550)                   |
+| Pathogen | Piperacillin/tazobactam | Piperacillin/tazobactam + Gentamicin | Piperacillin/tazobactam + Tobramycin |
+|:---|:---|:---|:---|
+| Gram-negative | 88% (85-91%,N=641) | 99% (97-99%,N=691) | 98% (97-99%,N=693) |
+| Gram-positive | 86% (82-89%,N=345) | 98% (96-98%,N=1044) | 95% (93-97%,N=550) |
 
 Like many other functions in this package, `antibiogram()` and `wisca()`
 come with support for 28 languages that are often detected automatically
@@ -509,7 +512,7 @@ to’ menu](./articles/).
 The initial development of this package was part of, related to, or made
 possible by the following non-profit organisations and initiatives:
 
-<div align="center">
+<div data-align="center">
 
 <a href="https://www.rug.nl" title="University of Groningen"><img src="./logo_rug.svg" style="max-width: 200px;"></a>
 <a href="https://www.umcg.nl" title="University Medical Center Groningen"><img src="./logo_umcg.svg" style="max-width: 200px;"></a>
